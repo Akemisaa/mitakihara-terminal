@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mitakihara Terminal // Madoka Magica & Exedra Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="madoka">
+  <!-- GLOBAL HUD: SOUL GEM METER -->
+  <header class="hud">
+    <div class="brand">
+      <span class="soul-icon" id="soulGemIcon" title="Bấm để xả phép (+15% vẩn đục)">◆</span>
+      <h1>MITAKIHARA // TERMINAL</h1>
+    </div>
+
+    <div class="soul-status">
+      <div class="meter-info">
+        <span>Soul Gem: <strong id="corruptionVal">0%</strong> <small id="gemState">(Tinh khiết)</small></span>
+        <div style="display:flex; gap:6px;">
+          <button id="griefSeedBtn" title="Tiêu hao 1 Grief Seed để thanh tẩy -50%">
+            ✦ Grief Seed (<span id="hudSeedCount">2</span>)
+          </button>
+          <button id="resetAllBtn" title="Xóa sạch dữ liệu lưu trên trình duyệt & về mặc định">↻</button>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="corruptionBar"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="timeline">1. Khiên Thời Gian</button>
+    <button class="tab-btn" data-tab="witch">2. Phù Thủy & Rune</button>
+    <button class="tab-btn" data-tab="game">3. Solo Roguelike (10 Vòng)</button>
+    <button class="tab-btn" data-tab="calc">4. Exedra Wiki</button>
+    <button class="tab-btn" data-tab="kioku">5. My Kioku Ascensions List</button>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container" id="mainContainer">
+    <!-- TAB 1: TIMELINE -->
+    <section id="timeline" class="tab-panel active">
+      <h2>Dòng Thời Gian Của Homura</h2>
+      <p id="timelineDesc">Timeline 1: Khởi đầu tại bệnh viện Mitakihara. Madoka cứu Homura khỏi Walpurgisnacht.</p>
+      <div class="timeline-controls">
+        <button class="loop-btn" data-loop="0">Vòng 1 (Madoka)</button>
+        <button class="loop-btn" data-loop="1">Vòng 2 (Mami)</button>
+        <button class="loop-btn" data-loop="2">Vòng 3 (Sayaka)</button>
+        <button class="loop-btn" data-loop="3">Vòng Cuối (Homura)</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: WITCH & RUNE -->
+    <section id="witch" class="tab-panel">
+      <h2>Máy Dịch Chữ Rune Cổ</h2>
+      <div class="rune-box">
+        <input type="text" id="runeInput" placeholder="Nhập văn bản tiếng Việt không dấu hoặc tiếng Anh..." />
+        <button id="copyRuneBtn" title="Sao chép chữ Rune">Copy</button>
+      </div>
+      <div class="rune-output" id="runeOutput">✧ ✦ ✧</div>
+      <small>* Mỗi lần dịch phép thuật sẽ làm Soul Gem đục thêm +5%</small>
+
+      <hr class="divider" />
+
+      <h3>Hồ Sơ Phù Thủy (Bấm giải mã lần đầu nhận +1 Grief Seed)</h3>
+      <div class="witch-grid">
+        <div class="witch-card">
+          <div class="witch-rune">ᚷᛖᚱᛏᚱᚢᛞ</div>
+          <div class="witch-info">
+            <strong>GERTRUD</strong>
+            <span>Phù thủy Vườn Hồng • Bản chất: Hoài nghi</span>
+          </div>
+        </div>
+        <div class="witch-card">
+          <div class="witch-rune">ᚲᚺᚨᚱᛚᛟᛏᛏᛖ</div>
+          <div class="witch-info">
+            <strong>CHARLOTTE</strong>
+            <span>Phù thủy Đồ Ngọt • Bản chất: Cố chấp</span>
+          </div>
+        </div>
+        <div class="witch-card">
+          <div class="witch-rune">ᛟᚴᛏᚨᚡᛁᚨ</div>
+          <div class="witch-info">
+            <strong>OKTAVIA VON SECKENDORFF</strong>
+            <span>Phù thủy Nhân Ngư • Bản chất: Lụy tình</span>
+          </div>
+        </div>
+        <div class="witch-card">
+          <div class="witch-rune">ᚹᚨᛚᛈᚢᚱᚷᛁᛊ</div>
+          <div class="witch-info">
+            <strong>WALPURGISNACHT</strong>
+            <span>Phù thủy Sân Khấu • Bản chất: Vô định</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SOLO ROGUELIKE (LUẬT 4 BƯỚC) -->
+    <section id="game" class="tab-panel">
+      <div class="game-header">
+        <h2>Vòng Lặp Homura: Diệt Walpurgisnacht</h2>
+        <span class="badge" id="loopCount">Lần lặp thứ: 1</span>
+      </div>
+
+      <div class="game-stats">
+        <span>Vòng: <strong id="roundNum">1 / 10</strong></span>
+        <span>Hy vọng (Hope): <strong id="hopeVal">50</strong> / 100</span>
+        <span>Grief Seed dự trữ: <strong id="seedCount">1</strong></span>
+      </div>
+
+      <div class="log-box" id="eventLog">
+        <p><strong>Mục tiêu:</strong> Sống sót qua 10 vòng và tích đủ <strong>75 Hy vọng</strong> để đánh bại Walpurgisnacht.</p>
+        <p>Bấm nút bên dưới để thực hiện 1 vòng lặp (Rút sự kiện → Hành động → Hao mòn Soul Gem).</p>
+      </div>
+
+      <div class="game-actions">
+        <button id="playTurnBtn" class="primary-btn">▶ Thực hiện Vòng Lượt</button>
+        <button id="useStoredSeedBtn">✦ Dùng Grief Seed (-40% Vẩn đục)</button>
+        <button id="rewindBtn" style="display:none;">↺ Xoay Khiên Lặp Lại Vòng Thời Gian</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: MAGIA EXEDRA WIKI (WIDE MODE) -->
+    <section id="calc" class="tab-panel calc-panel">
+      <div class="calc-toolbar">
+        <span><strong>📖 Magia Exedra Wiki</strong></span>
+
+        <form id="wikiSearchForm" class="wiki-search">
+          <input type="text" id="wikiQuery" placeholder="Tra nhanh Wiki (vd: Darc, Kyoko)..." />
+          <button type="submit">Tìm ↗</button>
+        </form>
+
+        <a href="https://exedra.wiki/wiki/Magia_Exedra_Wiki" target="_blank" rel="noopener" class="ext-link">
+          Mở tab mới ↗
+        </a>
+      </div>
+
+      <iframe
+        id="exedraFrame"
+        src="https://exedra.wiki/wiki/Magia_Exedra_Wiki"
+        title="Magia Exedra Wiki"
+        class="calc-frame"
+        loading="lazy">
+      </iframe>
+    </section>
+
+    <!-- TAB 5: MY KIOKU ASCENSIONS LIST (TFF TOOLBOX - WIDE MODE) -->
+    <section id="kioku" class="tab-panel calc-panel">
+      <div class="calc-toolbar">
+        <span><strong>✦ My Kioku Ascensions List (TFF's Exedra Toolbox)</strong></span>
+        <a href="https://thefrozenfishy.github.io/exedra-dmg-calc/#/my-kioku" target="_blank" rel="noopener" class="ext-link">
+          Mở tab mới ↗
+        </a>
+      </div>
+
+      <iframe
+        src="https://thefrozenfishy.github.io/exedra-dmg-calc/#/my-kioku"
+        title="My Kioku Ascensions List"
+        class="calc-frame"
+        loading="lazy">
+      </iframe>
+    </section>
+  </main>
+
+  <!-- DRAGGABLE SPOTIFY MINI WINDOW -->
+  <div class="spotify-dock" id="spotifyDock">
+    <div class="spotify-bar" id="spotifyBar" title="Nắm thanh này để kéo thả đi đâu cũng được">
+      <span>♫ Madoka OST Playlist</span>
+      <button id="toggleSpotifyBtn" title="Thu gọn / Mở trình phát">_</button>
+    </div>
+    <iframe
+      src="https://open.spotify.com/embed/playlist/2YrDFrNBtIQKAYjRc0DCKs?utm_source=generator&theme=0"
+      width="100%"
+      height="152"
+      frameborder="0"
+      allowfullscreen=""
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
