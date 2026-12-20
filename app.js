@@ -161,65 +161,426 @@ document.querySelectorAll('.witch-card').forEach(card => {
 });
 
 // =====================================================
-// 6. TAB 3: TRẮC NGHIỆM KHẾ ƯỚC KYUBEY
+// 6. TAB 3: BẠN SẼ LÀ AI TRONG MADOKA MAGICA? (25 CÂU)
 // =====================================================
 const quizProfiles = {
   madoka: {
     name: 'Madoka Kaname',
+    color: '#ff7aa2',
+    title: 'Biểu Tượng Của Hy Vọng',
     weapon: 'Cung Ánh Sáng',
-    desc: 'Bạn mang năng lượng hy vọng lớn, luôn ưu tiên che chở và gắn kết mọi người xung quanh.'
+    witch: 'Kriemhild Gretchen (Phù thủy Cứu Rỗi)',
+    desc: 'Bạn tốt bụng, giàu lòng trắc ẩn và luôn tìm thấy tia sáng giữa tuyệt vọng. Sức mạnh lớn nhất của bạn không nằm ở sự lạnh lùng, mà ở khả năng thấu hiểu và gắn kết mọi người.'
   },
   homura: {
     name: 'Homura Akemi',
-    weapon: 'Khiên Thời Gian',
-    desc: 'Bạn kiên định, kín đáo và sẵn sàng âm thầm gánh vác mọi thứ vì mục tiêu quan trọng nhất.'
+    color: '#9d65ff',
+    title: 'Người Canh Giữ Thời Gian',
+    weapon: 'Khiên Thời Gian & Kho Vũ Khí',
+    witch: 'Homulilly (Phù thủy Hồ Sơ / Quả Hạch)',
+    desc: 'Bạn sống nội tâm, kiên định và cực kỳ thực tế. Khi đã đặt ra một mục tiêu hoặc quyết định bảo vệ ai đó, bạn sẵn sàng âm thầm gánh hết khó khăn mà không cần ai biết.'
   },
   mami: {
     name: 'Mami Tomoe',
-    weapon: 'Súng Hỏa Mai & Ruy-băng',
-    desc: 'Bạn chín chắn, tinh tế và thích giữ mọi thứ trong tầm kiểm soát một cách chỉn chu.'
+    color: '#ffd166',
+    title: 'Tiền Bối Thanh Lịch',
+    weapon: 'Súng Hỏa Mai & Ruy-băng Vàng',
+    witch: 'Candeloro (Phù thủy Đón Tiếp)',
+    desc: 'Bạn chín chắn, chu đáo và có phong thái đáng tin cậy. Tuy bề ngoài luôn mạnh mẽ và kiểm soát tốt mọi thứ, sâu bên trong bạn lại rất trân trọng sự đồng hành ấm áp.'
   },
   sayaka: {
     name: 'Sayaka Miki',
+    color: '#4cc9f0',
+    title: 'Hiệp Sĩ Công Lý',
     weapon: 'Thanh Kiếm Hiệp Sĩ',
-    desc: 'Bạn nhiệt thành, thẳng thắn và luôn sẵn sàng đứng ra bảo vệ những gì mình tin là đúng.'
+    witch: 'Oktavia von Seckendorff (Phù thủy Nhân Ngư)',
+    desc: 'Bạn thẳng thắn, nhiệt huyết và sống trọn vẹn theo trái tim mình. Bạn ghét sự bất công và luôn sẵn sàng lao vào giúp người mình yêu quý trước khi nghĩ tới bản thân.'
   },
   kyoko: {
     name: 'Kyoko Sakura',
+    color: '#ff4d6d',
+    title: 'Sói Cô Độc Độc Lập',
     weapon: 'Ngọn Giáo Xích',
-    desc: 'Bạn thực tế, độc lập và cực kỳ quyết đoán — đã chọn làm gì là làm tới cùng.'
+    witch: 'Ophelia (Phù thủy Vũ Công)',
+    desc: 'Bạn độc lập, bộc trực và không thích phụ thuộc vào ai. Bạn ghét sự lãng phí và giả tạo, nhưng khi đã thật sự coi ai là bạn, bạn sẽ trung thành đến cùng.'
   }
 };
 
-document.getElementById('submitQuizBtn')?.addEventListener('click', () => {
-  const answers = ['q1', 'q2', 'q3'].map(name => document.querySelector(`input[name="${name}"]:checked`)?.value);
-  const resultBox = document.getElementById('quizResult');
-
-  if (answers.includes(undefined)) {
-    resultBox.style.display = 'block';
-    resultBox.innerHTML = `<p style="color:#ff7aa2">⚠ Bạn hãy chọn đủ cả 3 câu hỏi trước khi xem kết quả nhé!</p>`;
-    return;
+const quizQuestions = [
+  {
+    q: 'Nếu Kyubey cho bạn 1 điều ước đổi lấy việc làm Ma pháp thiếu nữ, bạn sẽ ước:',
+    opts: [
+      { k: 'madoka', t: 'Xóa bỏ mọi nỗi đau và tuyệt vọng của tất cả mọi người.' },
+      { k: 'homura', t: 'Quay ngược thời gian để sửa lại một sai lầm không thể quên.' },
+      { k: 'mami', t: 'Được sống tiếp bình yên và không còn cô độc nữa.' },
+      { k: 'sayaka', t: 'Chữa lành / thực hiện ước mơ cho người mình quan tâm nhất.' },
+      { k: 'kyoko', t: 'Giúp gia đình có một cuộc sống tốt hơn và người khác lắng nghe họ.' }
+    ]
+  },
+  {
+    q: 'Trong một nhóm bạn, vai trò tự nhiên của bạn thường là gì?',
+    opts: [
+      { k: 'madoka', t: 'Người lắng nghe và hòa giải khi cả nhóm cãi nhau.' },
+      { k: 'homura', t: 'Người ít nói nhưng âm thầm để ý từng chi tiết và lo hậu phương.' },
+      { k: 'mami', t: 'Người dẫn dắt, lên kế hoạch và nhắc nhở mọi người.' },
+      { k: 'sayaka', t: 'Người khuấy động không khí và bênh vực bạn bè hết mình.' },
+      { k: 'kyoko', t: 'Người độc lập, thẳng tính và giải quyết nhanh gọn phần việc của mình.' }
+    ]
+  },
+  {
+    q: 'Vũ khí nào khiến bạn thấy hợp với mình nhất?',
+    opts: [
+      { k: 'madoka', t: 'Cung tên ánh sáng — thanh thoát và bao quát.' },
+      { k: 'homura', t: 'Khiên điều khiển thời gian + vũ khí hiện đại.' },
+      { k: 'mami', t: 'Súng hỏa mai & dải ruy-băng trói buộc.' },
+      { k: 'sayaka', t: 'Thanh kiếm sắc bén đánh cận chiến.' },
+      { k: 'kyoko', t: 'Ngọn giáo xích có thể kéo dài và chia nhánh.' }
+    ]
+  },
+  {
+    q: 'Khi gặp một vấn đề cực kỳ khó giải quyết, bạn sẽ làm gì đầu tiên?',
+    opts: [
+      { k: 'madoka', t: 'Tin rằng vẫn còn cách khác tốt đẹp hơn nếu mọi người cùng cố gắng.' },
+      { k: 'homura', t: 'Bình tĩnh phân tích rủi ro và lặp lại thử nghiệm cho tới khi thành công.' },
+      { k: 'mami', t: 'Giữ vẻ ngoài điềm tĩnh để mọi người xung quanh không hoang mang.' },
+      { k: 'sayaka', t: 'Hành động ngay lập tức vì đứng yên chờ đợi khiến mình phát điên.' },
+      { k: 'kyoko', t: 'Cân nhắc xem việc đó có đáng để mình tốn sức hay không.' }
+    ]
+  },
+  {
+    q: 'Buổi chiều cuối tuần lý tưởng của bạn là:',
+    opts: [
+      { k: 'madoka', t: 'Trò chuyện cùng gia đình hoặc đi dạo nhẹ nhàng với bạn thân.' },
+      { k: 'homura', t: 'Ở một mình trong phòng, nghe nhạc và đọc sách/lướt web.' },
+      { k: 'mami', t: 'Pha một tách trà nóng, ăn bánh ngọt thật thư thái.' },
+      { k: 'sayaka', t: 'Nghe nhạc sôi động hoặc đi chơi ngoài trời cùng nhóm bạn.' },
+      { k: 'kyoko', t: 'Đi ăn món mình thích và tự do lang thang không ai quản.' }
+    ]
+  },
+  {
+    q: 'Điều gì khiến bạn dễ mất bình tĩnh hoặc buồn nhất?',
+    opts: [
+      { k: 'madoka', t: 'Nhìn thấy người thân thiết với mình phải chịu tổn thương.' },
+      { k: 'homura', t: 'Mọi nỗ lực âm thầm của mình đều đổ sông đổ bể.' },
+      { k: 'mami', t: 'Cảm giác bị bỏ rơi hoặc không ai thật sự hiểu mình.' },
+      { k: 'sayaka', t: 'Bị phản bội hoặc chứng kiến chuyện bất công ngay trước mắt.' },
+      { k: 'kyoko', t: 'Sự giả tạo, lên mặt dạy đời hoặc lãng phí đồ ăn/công sức.' }
+    ]
+  },
+  {
+    q: 'Nếu phát hiện một người bạn đang giấu chuyện buồn, bạn sẽ:',
+    opts: [
+      { k: 'madoka', t: 'Nhẹ nhàng ở bên cạnh hỏi han để họ thấy an tâm.' },
+      { k: 'homura', t: 'Không ép họ nói, nhưng âm thầm giải quyết vấn đề giúp họ từ xa.' },
+      { k: 'mami', t: 'Mời họ đi uống trà/ăn uống rồi khéo léo cho lời khuyên.' },
+      { k: 'sayaka', t: 'Hỏi thẳng mặt và sẵn sàng đứng ra bảo vệ họ ngay.' },
+      { k: 'kyoko', t: 'Đưa cho họ đồ ăn ngon rồi bảo: "Kể đi nếu thấy muốn".' }
+    ]
+  },
+  {
+    q: 'Màu sắc nào bạn hay chọn nhất khi phối đồ hoặc chỉnh theme?',
+    opts: [
+      { k: 'madoka', t: 'Hồng phấn / Trắng sáng' },
+      { k: 'homura', t: 'Tím đậm / Đen' },
+      { k: 'mami', t: 'Vàng ấm / Nâu kem' },
+      { k: 'sayaka', t: 'Xanh dương / Xanh ngọc' },
+      { k: 'kyoko', t: 'Đỏ thẫm / Đỏ rượu' }
+    ]
+  },
+  {
+    q: 'Phong cách chơi game của bạn thường là:',
+    opts: [
+      { k: 'madoka', t: 'Support / Healer hoặc DPS tầm xa an toàn.' },
+      { k: 'homura', t: 'Sát thủ / Debuffer / Kiểm soát nhịp trận đấu.' },
+      { k: 'mami', t: 'Khống chế diện rộng, combo đẹp mắt và đúng timing.' },
+      { k: 'sayaka', t: 'Đấu sĩ / Tanker lao thẳng lên tuyến đầu.' },
+      { k: 'kyoko', t: 'Burst damage cao, đánh nhanh thắng nhanh.' }
+    ]
+  },
+  {
+    q: 'Bạn nghĩ sao về câu nói "Cho đi mà không cần nhận lại"?',
+    opts: [
+      { k: 'madoka', t: 'Mình tin điều đó, chỉ cần người khác vui là đủ.' },
+      { k: 'homura', t: 'Chỉ áp dụng với đúng 1–2 người thật sự quan trọng.' },
+      { k: 'mami', t: 'Nghe đẹp nhưng đôi khi người cho đi cũng rất cần được quan tâm.' },
+      { k: 'sayaka', t: 'Lúc đầu mình sẽ nghĩ vậy, nhưng nếu bị vô tâm quá thì sẽ rất đau.' },
+      { k: 'kyoko', t: 'Không thực tế, làm gì cũng phải tự bảo vệ lợi ích của mình trước.' }
+    ]
+  },
+  {
+    q: 'Khi bị người khác hiểu lầm, bạn sẽ phản ứng ra sao?',
+    opts: [
+      { k: 'madoka', t: 'Buồn một chút nhưng vẫn cố giải thích nhẹ nhàng.' },
+      { k: 'homura', t: 'Kệ đi, không cần tốn thời gian thanh minh.' },
+      { k: 'mami', t: 'Cố gắng cư xử thật lịch sự để không làm mất hình tượng.' },
+      { k: 'sayaka', t: 'Phản bác ngay lập tức vì không chịu được sự oan ức.' },
+      { k: 'kyoko', t: 'Cười nhạt bỏ qua, ai hiểu được thì hiểu.' }
+    ]
+  },
+  {
+    q: 'Trong cuộc sống, điều bạn coi trọng nhất là:',
+    opts: [
+      { k: 'madoka', t: 'Sự đồng cảm và kết nối giữa người với người.' },
+      { k: 'homura', t: 'Sự kiên trì và lời hứa đã đặt ra.' },
+      { k: 'mami', t: 'Sự tôn trọng, phẩm giá và bình yên.' },
+      { k: 'sayaka', t: 'Lẽ phải và tình bạn chân thành.' },
+      { k: 'kyoko', t: 'Sự tự do và tính thực tế.' }
+    ]
+  },
+  {
+    q: 'Khi bước vào một kết giới Phù thủy mới tinh, bạn sẽ:',
+    opts: [
+      { k: 'madoka', t: 'Quan sát cẩn thận và tìm cách bảo vệ đồng đội đi cùng.' },
+      { k: 'homura', t: 'Tính sẵn đường lui và chuẩn bị vũ khí trước khi bước vào.' },
+      { k: 'mami', t: 'Hóa thân gọn gàng và tiến vào với phong thái tự tin.' },
+      { k: 'sayaka', t: 'Xông vào tìm mục tiêu ngay không chần chừ.' },
+      { k: 'kyoko', t: 'Kiểm tra xem có Grief Seed xịn không rồi mới tính tiếp.' }
+    ]
+  },
+  {
+    q: 'Thứ nào mô tả đúng nhất điểm yếu của bạn?',
+    opts: [
+      { k: 'madoka', t: 'Đôi khi thiếu tự tin vào chính bản thân mình.' },
+      { k: 'homura', t: 'Quá khép kín và tự ôm mọi gánh nặng một mình.' },
+      { k: 'mami', t: 'Dễ sụp đổ khi áp lực vượt quá sức chịu đựng.' },
+      { k: 'sayaka', t: 'Hành động nóng vội theo cảm xúc nhất thời.' },
+      { k: 'kyoko', t: 'Cứng đầu và khó mở lòng tin tưởng người khác.' }
+    ]
+  },
+  {
+    q: 'Nếu được chọn một món ăn ăn ngay lúc này:',
+    opts: [
+      { k: 'madoka', t: 'Bánh ngọt dễ thương hoặc đồ uống dâu.' },
+      { k: 'homura', t: 'Cà phê đen / đồ uống ít ngọt gọn lẹ.' },
+      { k: 'mami', t: 'Trà chiều kèm bánh quy bơ thơm lừng.' },
+      { k: 'sayaka', t: 'Mì ramen nóng hổi hoặc đồ ăn nhanh.' },
+      { k: 'kyoko', t: 'Táo, snack hoặc đồ ăn vặt cầm tay.' }
+    ]
+  },
+  {
+    q: 'Bạn có thường xuyên giữ bí mật cho riêng mình không?',
+    opts: [
+      { k: 'madoka', t: 'Không lắm, mình thích tâm sự với người tin tưởng.' },
+      { k: 'homura', t: 'Rất thường xuyên, gần như không bao giờ kể hết.' },
+      { k: 'mami', t: 'Có, đặc biệt là những chuyện yếu lòng của bản thân.' },
+      { k: 'sayaka', t: 'Khó giấu lắm, có chuyện gì là hiện hết lên mặt.' },
+      { k: 'kyoko', t: 'Chuyện quá khứ của mình thì chẳng liên quan tới ai.' }
+    ]
+  },
+  {
+    q: 'Nếu có cỗ máy thời gian, bạn sẽ làm gì?',
+    opts: [
+      { k: 'madoka', t: 'Không dùng đâu, vì hiện tại mới là thứ quý giá nhất.' },
+      { k: 'homura', t: 'Dùng ngay lập tức để quay lại thay đổi kết cục.' },
+      { k: 'mami', t: 'Quay lại một ngày bình yên hạnh phúc nhất để sống lại lần nữa.' },
+      { k: 'sayaka', t: 'Quay lại lúc mình đưa ra quyết định sai để chọn lại.' },
+      { k: 'kyoko', t: 'Chẳng muốn quay lại quá khứ, cứ sống cho hôm nay thôi.' }
+    ]
+  },
+  {
+    q: 'Khi nghe một bản nhạc OST, điều gì chạm tới bạn nhất?',
+    opts: [
+      { k: 'madoka', t: 'Giai điệu trong trẻo, ấm áp và đầy hy vọng.' },
+      { k: 'homura', t: 'Nhạc trầm buồn, da diết, có tiếng đồng hồ hoặc piano.' },
+      { k: 'mami', t: 'Nhạc cổ điển sang trọng, hào hùng và chỉn chu.' },
+      { k: 'sayaka', t: 'Nhạc violin / rock giàu cảm xúc và bùng nổ.' },
+      { k: 'kyoko', t: 'Nhạc mạnh mẽ, dứt khoát và nhịp nhanh.' }
+    ]
+  },
+  {
+    q: 'Thái độ của bạn với các quy tắc và luật lệ:',
+    opts: [
+      { k: 'madoka', t: 'Tôn trọng quy tắc nếu nó giúp mọi người an toàn.' },
+      { k: 'homura', t: 'Sẵn sàng phá luật nếu điều đó đạt được mục tiêu quan trọng nhất.' },
+      { k: 'mami', t: 'Rất coi trọng kỷ luật và làm đúng chuẩn mực.' },
+      { k: 'sayaka', t: 'Tuân theo lương tâm hơn là quy tắc cứng nhắc.' },
+      { k: 'kyoko', t: 'Luật lệ do mình tự đặt ra cho bản thân.' }
+    ]
+  },
+  {
+    q: 'Khi một dự án nhóm bị trễ deadline, bạn sẽ:',
+    opts: [
+      { k: 'madoka', t: 'Động viên mọi người bình tĩnh và chia lại việc hợp lý.' },
+      { k: 'homura', t: 'Tự thức đêm làm luôn phần còn thiếu cho xong.' },
+      { k: 'mami', t: 'Đứng ra điều phối từng người để chốt kịp giờ.' },
+      { k: 'sayaka', t: 'Hơi bực nhưng vẫn cày hết sức cùng cả nhóm.' },
+      { k: 'kyoko', t: 'Làm xong thật nhanh phần của mình rồi giục mấy đứa kia.' }
+    ]
+  },
+  {
+    q: 'Nếu gặp Kyubey ngoài đường, phản ứng đầu tiên của bạn là:',
+    opts: [
+      { k: 'madoka', t: 'Thấy nó dễ thương và tò mò nghe nó nói.' },
+      { k: 'homura', t: 'Cảnh giác ngay lập tức và tránh xa (hoặc đuổi đi).' },
+      { k: 'mami', t: 'Giữ khoảng cách lịch sự và hỏi rõ mục đích của nó.' },
+      { k: 'sayaka', t: 'Hỏi dồn dập xem nó là sinh vật gì mà biết nói.' },
+      { k: 'kyoko', t: 'Lơ đẹp đi nếu nó không mang lại lợi ích gì.' }
+    ]
+  },
+  {
+    q: 'Điều gì mô tả đúng nhất phong cách làm việc của bạn?',
+    opts: [
+      { k: 'madoka', t: 'Cẩn thận, chu đáo và quan tâm tới cảm nhận của mọi người.' },
+      { k: 'homura', t: 'Tập trung cao độ, im lặng và cực kỳ chính xác.' },
+      { k: 'mami', t: 'Bài bản, gọn gàng và có tính thẩm mỹ cao.' },
+      { k: 'sayaka', t: 'Năng nổ, nhiệt tình và thích làm việc theo cảm hứng.' },
+      { k: 'kyoko', t: 'Nhanh gọn, tối giản và hiệu quả là trên hết.' }
+    ]
+  },
+  {
+    q: 'Bạn thích kết thúc của một câu chuyện như thế nào?',
+    opts: [
+      { k: 'madoka', t: 'Mọi người đều được cứu rỗi và tìm thấy bình yên.' },
+      { k: 'homura', t: 'Dù phải trả giá đắt, người quan trọng nhất vẫn an toàn.' },
+      { k: 'mami', t: 'Một cái kết đẹp, sâu lắng và để lại nhiều dư âm.' },
+      { k: 'sayaka', t: 'Công lý được thực thi, cái thiện chiến thắng.' },
+      { k: 'kyoko', t: 'Thực tế, không sến súa và mở ra tự do mới.' }
+    ]
+  },
+  {
+    q: 'Câu nói nào giống suy nghĩ của bạn nhất?',
+    opts: [
+      { k: 'madoka', t: '"Nếu có thể mang lại hy vọng cho ai đó, mình sẽ không hối hận."' },
+      { k: 'homura', t: '"Dù có phải lặp lại bao nhiêu lần, mình vẫn sẽ bảo vệ điều đó."' },
+      { k: 'mami', t: '"Chỉ cần không còn một mình, chẳng có gì đáng sợ nữa."' },
+      { k: 'sayaka', t: '"Điều kỳ diệu là có thật, và mình sẽ không quay đầu lại."' },
+      { k: 'kyoko', t: '"Đừng chiến đấu vì kẻ khác, hãy sống cho chính mình trước đi."' }
+    ]
+  },
+  {
+    q: 'Cuối cùng: Nếu Soul Gem của bạn sáng rực ngay lúc này, bạn muốn nó dùng để làm gì?',
+    opts: [
+      { k: 'madoka', t: 'Xua tan bóng tối và chữa lành mọi vết thương.' },
+      { k: 'homura', t: 'Ngưng đọng thời gian để có thêm cơ hội.' },
+      { k: 'mami', t: 'Tạo nên một màn trình diễn phép thuật hoàn hảo.' },
+      { k: 'sayaka', t: 'Bảo vệ người mình trân trọng dù phải đánh đổi tất cả.' },
+      { k: 'kyoko', t: 'Phá vỡ mọi rào cản đang kìm hãm bản thân.' }
+    ]
   }
+];
 
-  const counts = {};
-  answers.forEach(a => counts[a] = (counts[a] || 0) + 1);
-  const winner = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
-  const profile = quizProfiles[winner];
+let currentQIndex = 0;
+let quizAnswers = new Array(quizQuestions.length).fill(null);
 
-  resultBox.style.display = 'block';
-  resultBox.innerHTML = `
-    <p><strong>✦ Kết quả khế ước:</strong> Bạn giống <strong style="color:var(--accent)">${profile.name}</strong>!</p>
-    <p>• <strong>Vũ khí:</strong> ${profile.weapon}</p>
-    <p>• ${profile.desc}</p>
-    <button id="applyQuizThemeBtn" style="margin-top:0.5rem;">Đổi sang giao diện ${profile.name}</button>
+const quizCounter = document.getElementById('quizCounter');
+const quizProgressBar = document.getElementById('quizProgressBar');
+const quizQuestionText = document.getElementById('quizQuestionText');
+const quizOptions = document.getElementById('quizOptions');
+const quizPrevBtn = document.getElementById('quizPrevBtn');
+const quizRestartBtn = document.getElementById('quizRestartBtn');
+const quizCard = document.getElementById('quizCard');
+const quizResult = document.getElementById('quizResult');
+
+function renderQuizQuestion() {
+  const total = quizQuestions.length;
+  const item = quizQuestions[currentQIndex];
+
+  quizCounter.textContent = `Câu ${currentQIndex + 1} / ${total}`;
+  quizProgressBar.style.width = `${((currentQIndex) / total) * 100}%`;
+  quizQuestionText.textContent = item.q;
+  quizPrevBtn.disabled = currentQIndex === 0;
+
+  quizOptions.innerHTML = '';
+  item.opts.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option-btn';
+    if (quizAnswers[currentQIndex] === opt.k) btn.classList.add('selected');
+    btn.textContent = opt.t;
+    btn.addEventListener('click', () => {
+      quizAnswers[currentQIndex] = opt.k;
+      playTone(540 + (currentQIndex * 8), 0.05, 'triangle', 0.05);
+
+      if (currentQIndex < total - 1) {
+        currentQIndex++;
+        renderQuizQuestion();
+      } else {
+        showQuizResult();
+      }
+    });
+    quizOptions.appendChild(btn);
+  });
+}
+
+function showQuizResult() {
+  const total = quizQuestions.length;
+  quizProgressBar.style.width = '100%';
+  quizCounter.textContent = `Hoàn thành ${total} / ${total}`;
+  quizCard.style.display = 'none';
+  quizResult.style.display = 'block';
+
+  const counts = { madoka: 0, homura: 0, mami: 0, sayaka: 0, kyoko: 0 };
+  quizAnswers.forEach(ans => {
+    if (ans && counts[ans] !== undefined) counts[ans]++;
+  });
+
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  const winnerKey = sorted[0][0];
+  const winner = quizProfiles[winnerKey];
+  const winnerPct = Math.round((sorted[0][1] / total) * 100);
+
+  const breakdownHtml = sorted.map(([key, count]) => {
+    const p = quizProfiles[key];
+    const pct = Math.round((count / total) * 100);
+    return `
+      <div class="score-row">
+        <span>${p.name.split(' ')[0]}</span>
+        <div class="score-bar-bg">
+          <div class="score-bar-fill" style="width:${pct}%; background:${p.color};"></div>
+        </div>
+        <strong style="text-align:right;">${pct}%</strong>
+      </div>
+    `;
+  }).join('');
+
+  quizResult.innerHTML = `
+    <div class="result-banner" style="border-left-color:${winner.color};">
+      <small>✦ Kết quả khế ước (${winnerPct}% tương đồng)</small>
+      <h3 style="color:${winner.color};">${winner.name} — ${winner.title}</h3>
+    </div>
+    <p>• <strong>Vũ khí:</strong> ${winner.weapon}</p>
+    <p>• <strong>Phù thủy tương ứng:</strong> ${winner.witch}</p>
+    <p>• ${winner.desc}</p>
+
+    <hr class="divider" />
+    <strong>Phân tích mức độ tương đồng:</strong>
+    <div class="score-breakdown">${breakdownHtml}</div>
+
+    <div class="result-actions">
+      <button id="applyQuizThemeBtn">Đổi sang giao diện ${winner.name.split(' ')[0]}</button>
+      <button id="retakeQuizBtn">↻ Làm lại bài trắc nghiệm</button>
+    </div>
   `;
 
-  document.getElementById('applyQuizThemeBtn')?.addEventListener('click', () => {
-    applyTheme(winner);
-    playTone(660, 0.12, 'sine', 0.07);
+  playTone(660, 0.14, 'sine', 0.08);
+  setTimeout(() => playTone(880, 0.22, 'sine', 0.06), 110);
+  updateSoulGem(10);
+
+  document.getElementById('applyQuizThemeBtn').addEventListener('click', () => {
+    applyTheme(winnerKey);
+    playTone(580, 0.08, 'triangle', 0.06);
   });
-  updateSoulGem(5);
+
+  document.getElementById('retakeQuizBtn').addEventListener('click', restartQuiz);
+}
+
+function restartQuiz() {
+  currentQIndex = 0;
+  quizAnswers = new Array(quizQuestions.length).fill(null);
+  quizResult.style.display = 'none';
+  quizCard.style.display = 'block';
+  renderQuizQuestion();
+}
+
+quizPrevBtn.addEventListener('click', () => {
+  if (currentQIndex > 0) {
+    currentQIndex--;
+    renderQuizQuestion();
+  }
 });
+
+quizRestartBtn.addEventListener('click', restartQuiz);
+
+renderQuizQuestion();
 
 // =====================================================
 // 7. TAB 4: MAGIA EXEDRA WIKI
