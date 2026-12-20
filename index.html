@@ -119,43 +119,28 @@
       </div>
     </section>
 
-    <!-- TAB 3: TRẮC NGHIỆM KHẾ ƯỚC KYUBEY -->
+    <!-- TAB 3: BẠN SẼ LÀ AI TRONG MADOKA MAGICA? (25 CÂU HỎI) -->
     <section id="game" class="tab-panel">
-      <h2>Trắc Nghiệm Khế Ước: Bạn Là Ai Trong Holy Quintet?</h2>
-      <p>Trả lời 3 câu hỏi ngắn để xem màu Soul Gem và sức mạnh phù hợp với bạn nhất.</p>
-
-      <div id="quizBox" class="quiz-box">
-        <div class="quiz-q">
-          <strong>1. Nếu được ước 1 điều với Kyubey, bạn sẽ chọn gì?</strong>
-          <label><input type="radio" name="q1" value="madoka" /> Cứu giúp tất cả mọi người, dù phải hy sinh bản thân.</label>
-          <label><input type="radio" name="q1" value="homura" /> Quay ngược thời gian để bảo vệ một người duy nhất.</label>
-          <label><input type="radio" name="q1" value="mami" /> Sống sót và tìm thấy một nơi bình yên không cô đơn.</label>
-          <label><input type="radio" name="q1" value="sayaka" /> Thực hiện ước mơ cho người mình quan tâm nhất.</label>
-          <label><input type="radio" name="q1" value="kyoko" /> Thay đổi cuộc sống cho gia đình và tự lo cho bản thân.</label>
-        </div>
-
-        <div class="quiz-q">
-          <strong>2. Phong cách chiến đấu bạn thích nhất là gì?</strong>
-          <label><input type="radio" name="q2" value="madoka" /> Bắn tầm xa, diện rộng và dứt điểm dứt khoát.</label>
-          <label><input type="radio" name="q2" value="homura" /> Kiểm soát nhịp độ, tính toán kỹ và đánh bất ngờ.</label>
-          <label><input type="radio" name="q2" value="mami" /> Tạo bẫy, khống chế đối thủ từ xa một cách nghệ thuật.</label>
-          <label><input type="radio" name="q2" value="sayaka" /> Lao thẳng vào tiền tuyến, bền bỉ không lùi bước.</label>
-          <label><input type="radio" name="q2" value="kyoko" /> Tấn công dồn dập, tốc độ và áp đảo bằng sức mạnh.</label>
-        </div>
-
-        <div class="quiz-q">
-          <strong>3. Khi gặp bế tắc, phản xạ đầu tiên của bạn là:</strong>
-          <label><input type="radio" name="q3" value="madoka" /> Tin tưởng vào hy vọng và tìm cách gắn kết mọi người.</label>
-          <label><input type="radio" name="q3" value="homura" /> Âm thầm tự gánh hết và thử lại phương án khác.</label>
-          <label><input type="radio" name="q3" value="mami" /> Giữ bình tĩnh bên ngoài để không ai lo lắng.</label>
-          <label><input type="radio" name="q3" value="sayaka" /> Hành động ngay theo cảm xúc và lẽ phải của mình.</label>
-          <label><input type="radio" name="q3" value="kyoko" /> Thực tế, giữ năng lượng cho thứ thật sự đáng giá.</label>
-        </div>
-
-        <button id="submitQuizBtn" class="primary-btn">✦ Xem Kết Quả Khế Ước</button>
+      <div class="quiz-header">
+        <h2>Bạn Sẽ Là Ai Trong Madoka Magica?</h2>
+        <span class="quiz-counter" id="quizCounter">Câu 1 / 25</span>
       </div>
 
-      <div id="quizResult" class="log-box" style="display:none; margin-top:1rem;"></div>
+      <div class="progress-bar quiz-progress">
+        <div class="progress-fill" id="quizProgressBar"></div>
+      </div>
+
+      <div id="quizCard" class="quiz-card">
+        <h3 id="quizQuestionText">Đang tải câu hỏi...</h3>
+        <div id="quizOptions" class="quiz-options"></div>
+
+        <div class="quiz-nav">
+          <button id="quizPrevBtn" disabled>← Câu trước</button>
+          <button id="quizRestartBtn">↻ Làm lại từ đầu</button>
+        </div>
+      </div>
+
+      <div id="quizResult" class="quiz-result" style="display:none;"></div>
     </section>
 
     <!-- TAB 4: MAGIA EXEDRA WIKI (WIDE MODE) -->
