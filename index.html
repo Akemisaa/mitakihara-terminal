@@ -34,7 +34,7 @@
   <nav class="tabs">
     <button class="tab-btn active" data-tab="timeline">1. Giao Diện (Themes)</button>
     <button class="tab-btn" data-tab="witch">2. Phù Thủy & Rune</button>
-    <button class="tab-btn" data-tab="game">3. Trắc Nghiệm Khế Ước</button>
+    <button class="tab-btn" data-tab="game">3. Bạn Là Ai?</button>
     <button class="tab-btn" data-tab="calc">4. Exedra Wiki</button>
     <button class="tab-btn" data-tab="kioku">5. My Kioku Ascensions List</button>
   </nav>
@@ -74,49 +74,40 @@
       </div>
     </section>
 
-    <!-- TAB 2: WITCH & RUNE -->
+    <!-- TAB 2: WITCH ARCHIVE & 2-WAY RUNE TRANSLATOR -->
     <section id="witch" class="tab-panel">
-      <h2>Máy Dịch Chữ Rune Cổ</h2>
+      <div class="rune-header">
+        <h2>Máy Dịch Chữ Rune Cổ (2 Chiều)</h2>
+        <div class="rune-mode-toggle">
+          <button class="mode-btn active" id="modeEncodeBtn" data-mode="encode">Chữ ➔ Rune</button>
+          <button class="mode-btn" id="modeDecodeBtn" data-mode="decode">Rune ➔ Chữ</button>
+        </div>
+      </div>
+
       <div class="rune-box">
         <input type="text" id="runeInput" placeholder="Nhập văn bản tiếng Việt không dấu hoặc tiếng Anh..." />
-        <button id="copyRuneBtn" title="Sao chép chữ Rune">Copy</button>
+        <button id="copyRuneBtn" title="Sao chép kết quả">Copy</button>
+        <button id="clearRuneBtn" title="Xóa nhanh">Xóa</button>
       </div>
       <div class="rune-output" id="runeOutput">✧ ✦ ✧</div>
-      <small>* Mỗi lần dịch phép thuật sẽ làm Soul Gem đục thêm +5%</small>
+      <small id="runeHint">* Chế độ: Chữ thường ➔ Rune cổ • Mỗi 5 ký tự làm Soul Gem đục +5%</small>
+
+      <details class="rune-dict" open>
+        <summary>Bảng chữ cái Rune (A–Z) — Bấm vào ô bất kỳ để chèn nhanh</summary>
+        <div class="rune-dict-grid" id="runeDictGrid"></div>
+      </details>
 
       <hr class="divider" />
 
-      <h3>Hồ Sơ Phù Thủy (Bấm để giải mã)</h3>
-      <div class="witch-grid">
-        <div class="witch-card">
-          <div class="witch-rune">ᚷᛖᚱᛏᚱᚢᛞ</div>
-          <div class="witch-info">
-            <strong>GERTRUD</strong>
-            <span>Phù thủy Vườn Hồng • Bản chất: Hoài nghi</span>
-          </div>
+      <div class="archive-header">
+        <div>
+          <h3>Hồ Sơ Phù Thủy (Witch Archive)</h3>
+          <small>Bấm vào từng thẻ để giải mã tên thật & thông tin</small>
         </div>
-        <div class="witch-card">
-          <div class="witch-rune">ᚲᚺᚨᚱᛚᛟᛏᛏᛖ</div>
-          <div class="witch-info">
-            <strong>CHARLOTTE</strong>
-            <span>Phù thủy Đồ Ngọt • Bản chất: Cố chấp</span>
-          </div>
-        </div>
-        <div class="witch-card">
-          <div class="witch-rune">ᛟᚴᛏᚨᚡᛁᚨ</div>
-          <div class="witch-info">
-            <strong>OKTAVIA VON SECKENDORFF</strong>
-            <span>Phù thủy Nhân Ngư • Bản chất: Lụy tình</span>
-          </div>
-        </div>
-        <div class="witch-card">
-          <div class="witch-rune">ᚹᚨᛚᛈᚢᚱᚷᛁᛊ</div>
-          <div class="witch-info">
-            <strong>WALPURGISNACHT</strong>
-            <span>Phù thủy Sân Khấu • Bản chất: Vô định</span>
-          </div>
-        </div>
+        <input type="text" id="witchSearch" placeholder="Tìm Phù thủy (vd: Charlotte, Hoa hồng...)" />
       </div>
+
+      <div class="witch-grid" id="witchGrid"></div>
     </section>
 
     <!-- TAB 3: BẠN SẼ LÀ AI TRONG MADOKA MAGICA? (25 CÂU HỎI) -->
