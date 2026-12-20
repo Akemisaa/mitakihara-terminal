@@ -18,8 +18,8 @@
       <div class="meter-info">
         <span>Soul Gem: <strong id="corruptionVal">0%</strong> <small id="gemState">(Tinh khiết)</small></span>
         <div style="display:flex; gap:6px;">
-          <button id="griefSeedBtn" title="Tiêu hao 1 Grief Seed để thanh tẩy -50%">
-            ✦ Grief Seed (<span id="hudSeedCount">2</span>)
+          <button id="griefSeedBtn" title="Thanh tẩy -50% vẩn đục (Testing: ∞)">
+            ✦ Grief Seed (∞)
           </button>
           <button id="resetAllBtn" title="Xóa sạch dữ liệu lưu trên trình duyệt & về mặc định">↻</button>
         </div>
@@ -32,24 +32,45 @@
 
   <!-- NAVIGATION TABS -->
   <nav class="tabs">
-    <button class="tab-btn active" data-tab="timeline">1. Khiên Thời Gian</button>
+    <button class="tab-btn active" data-tab="timeline">1. Giao Diện (Themes)</button>
     <button class="tab-btn" data-tab="witch">2. Phù Thủy & Rune</button>
-    <button class="tab-btn" data-tab="game">3. Solo Roguelike (10 Vòng)</button>
+    <button class="tab-btn" data-tab="game">3. Trắc Nghiệm Khế Ước</button>
     <button class="tab-btn" data-tab="calc">4. Exedra Wiki</button>
     <button class="tab-btn" data-tab="kioku">5. My Kioku Ascensions List</button>
   </nav>
 
   <!-- MAIN CONTENT -->
   <main class="container" id="mainContainer">
-    <!-- TAB 1: TIMELINE -->
+    <!-- TAB 1: HOLY QUINTET THEME SWITCHER -->
     <section id="timeline" class="tab-panel active">
-      <h2>Dòng Thời Gian Của Homura</h2>
-      <p id="timelineDesc">Timeline 1: Khởi đầu tại bệnh viện Mitakihara. Madoka cứu Homura khỏi Walpurgisnacht.</p>
-      <div class="timeline-controls">
-        <button class="loop-btn" data-loop="0">Vòng 1 (Madoka)</button>
-        <button class="loop-btn" data-loop="1">Vòng 2 (Mami)</button>
-        <button class="loop-btn" data-loop="2">Vòng 3 (Sayaka)</button>
-        <button class="loop-btn" data-loop="3">Vòng Cuối (Homura)</button>
+      <h2>Chọn Giao Diện (Holy Quintet)</h2>
+      <p>Chọn màu sắc đại diện cho cả trang web (tự động lưu lại sau khi F5):</p>
+      <div class="theme-grid">
+        <button class="theme-card" data-theme-pick="madoka" style="--swatch:#ff7aa2;">
+          <span class="swatch"></span>
+          <strong>Madoka Kaname</strong>
+          <small>Hồng Tinh Khiết</small>
+        </button>
+        <button class="theme-card" data-theme-pick="homura" style="--swatch:#9d65ff;">
+          <span class="swatch"></span>
+          <strong>Homura Akemi</strong>
+          <small>Tím Bóng Đêm</small>
+        </button>
+        <button class="theme-card" data-theme-pick="mami" style="--swatch:#ffd166;">
+          <span class="swatch"></span>
+          <strong>Mami Tomoe</strong>
+          <small>Vàng Hoàng Kim</small>
+        </button>
+        <button class="theme-card" data-theme-pick="sayaka" style="--swatch:#4cc9f0;">
+          <span class="swatch"></span>
+          <strong>Sayaka Miki</strong>
+          <small>Xanh Hải Lưu</small>
+        </button>
+        <button class="theme-card" data-theme-pick="kyoko" style="--swatch:#ff4d6d;">
+          <span class="swatch"></span>
+          <strong>Kyoko Sakura</strong>
+          <small>Đỏ Nhiệt Huyết</small>
+        </button>
       </div>
     </section>
 
@@ -65,7 +86,7 @@
 
       <hr class="divider" />
 
-      <h3>Hồ Sơ Phù Thủy (Bấm giải mã lần đầu nhận +1 Grief Seed)</h3>
+      <h3>Hồ Sơ Phù Thủy (Bấm để giải mã)</h3>
       <div class="witch-grid">
         <div class="witch-card">
           <div class="witch-rune">ᚷᛖᚱᛏᚱᚢᛞ</div>
@@ -98,29 +119,43 @@
       </div>
     </section>
 
-    <!-- TAB 3: SOLO ROGUELIKE (LUẬT 4 BƯỚC) -->
+    <!-- TAB 3: TRẮC NGHIỆM KHẾ ƯỚC KYUBEY -->
     <section id="game" class="tab-panel">
-      <div class="game-header">
-        <h2>Vòng Lặp Homura: Diệt Walpurgisnacht</h2>
-        <span class="badge" id="loopCount">Lần lặp thứ: 1</span>
+      <h2>Trắc Nghiệm Khế Ước: Bạn Là Ai Trong Holy Quintet?</h2>
+      <p>Trả lời 3 câu hỏi ngắn để xem màu Soul Gem và sức mạnh phù hợp với bạn nhất.</p>
+
+      <div id="quizBox" class="quiz-box">
+        <div class="quiz-q">
+          <strong>1. Nếu được ước 1 điều với Kyubey, bạn sẽ chọn gì?</strong>
+          <label><input type="radio" name="q1" value="madoka" /> Cứu giúp tất cả mọi người, dù phải hy sinh bản thân.</label>
+          <label><input type="radio" name="q1" value="homura" /> Quay ngược thời gian để bảo vệ một người duy nhất.</label>
+          <label><input type="radio" name="q1" value="mami" /> Sống sót và tìm thấy một nơi bình yên không cô đơn.</label>
+          <label><input type="radio" name="q1" value="sayaka" /> Thực hiện ước mơ cho người mình quan tâm nhất.</label>
+          <label><input type="radio" name="q1" value="kyoko" /> Thay đổi cuộc sống cho gia đình và tự lo cho bản thân.</label>
+        </div>
+
+        <div class="quiz-q">
+          <strong>2. Phong cách chiến đấu bạn thích nhất là gì?</strong>
+          <label><input type="radio" name="q2" value="madoka" /> Bắn tầm xa, diện rộng và dứt điểm dứt khoát.</label>
+          <label><input type="radio" name="q2" value="homura" /> Kiểm soát nhịp độ, tính toán kỹ và đánh bất ngờ.</label>
+          <label><input type="radio" name="q2" value="mami" /> Tạo bẫy, khống chế đối thủ từ xa một cách nghệ thuật.</label>
+          <label><input type="radio" name="q2" value="sayaka" /> Lao thẳng vào tiền tuyến, bền bỉ không lùi bước.</label>
+          <label><input type="radio" name="q2" value="kyoko" /> Tấn công dồn dập, tốc độ và áp đảo bằng sức mạnh.</label>
+        </div>
+
+        <div class="quiz-q">
+          <strong>3. Khi gặp bế tắc, phản xạ đầu tiên của bạn là:</strong>
+          <label><input type="radio" name="q3" value="madoka" /> Tin tưởng vào hy vọng và tìm cách gắn kết mọi người.</label>
+          <label><input type="radio" name="q3" value="homura" /> Âm thầm tự gánh hết và thử lại phương án khác.</label>
+          <label><input type="radio" name="q3" value="mami" /> Giữ bình tĩnh bên ngoài để không ai lo lắng.</label>
+          <label><input type="radio" name="q3" value="sayaka" /> Hành động ngay theo cảm xúc và lẽ phải của mình.</label>
+          <label><input type="radio" name="q3" value="kyoko" /> Thực tế, giữ năng lượng cho thứ thật sự đáng giá.</label>
+        </div>
+
+        <button id="submitQuizBtn" class="primary-btn">✦ Xem Kết Quả Khế Ước</button>
       </div>
 
-      <div class="game-stats">
-        <span>Vòng: <strong id="roundNum">1 / 10</strong></span>
-        <span>Hy vọng (Hope): <strong id="hopeVal">50</strong> / 100</span>
-        <span>Grief Seed dự trữ: <strong id="seedCount">1</strong></span>
-      </div>
-
-      <div class="log-box" id="eventLog">
-        <p><strong>Mục tiêu:</strong> Sống sót qua 10 vòng và tích đủ <strong>75 Hy vọng</strong> để đánh bại Walpurgisnacht.</p>
-        <p>Bấm nút bên dưới để thực hiện 1 vòng lặp (Rút sự kiện → Hành động → Hao mòn Soul Gem).</p>
-      </div>
-
-      <div class="game-actions">
-        <button id="playTurnBtn" class="primary-btn">▶ Thực hiện Vòng Lượt</button>
-        <button id="useStoredSeedBtn">✦ Dùng Grief Seed (-40% Vẩn đục)</button>
-        <button id="rewindBtn" style="display:none;">↺ Xoay Khiên Lặp Lại Vòng Thời Gian</button>
-      </div>
+      <div id="quizResult" class="log-box" style="display:none; margin-top:1rem;"></div>
     </section>
 
     <!-- TAB 4: MAGIA EXEDRA WIKI (WIDE MODE) -->
