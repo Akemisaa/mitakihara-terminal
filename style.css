@@ -147,6 +147,35 @@ button:hover { background: var(--accent); color: #121016; font-weight: 600; }
   color: #b8b0c8;
   font-size: 0.8rem;
 }
+/* AVATAR TRÒN CHO TAB 1 */
+.theme-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--swatch);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--swatch) 60%, transparent);
+  margin-bottom: 0.25rem;
+}
+
+.result-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-left: 4px solid var(--accent);
+  padding-left: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.result-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--accent) 55%, transparent);
+  flex-shrink: 0;
+}
 
 /* TAB 2: 2-WAY RUNE, DICTIONARY & WITCH ARCHIVE */
 .rune-header,
@@ -499,6 +528,35 @@ input[type="text"] {
   display: flex;
   gap: 0.6rem;
   flex-wrap: wrap;
+}
+/* AVATAR TRÒN CHO TAB 3 */
+.theme-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--swatch);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--swatch) 60%, transparent);
+  margin-bottom: 0.25rem;
+}
+
+.result-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-left: 4px solid var(--accent);
+  padding-left: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.result-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--accent) 55%, transparent);
+  flex-shrink: 0;
 }
 
 /* TAB 4 & TAB 5: WIDE IFRAME TOOLS */
