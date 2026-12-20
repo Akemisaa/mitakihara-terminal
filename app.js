@@ -1,10 +1,26 @@
 // =====================================================
-// 1. GLOBAL HUD: SOUL GEM & GRIEF SEED (VĨNH VIỄN ∞)
+// 1. WEB AUDIO SFX (KHÔNG CẦN FILE MP3)
+// =====================================================
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playTone(freq, duration = 0.08, type = 'sine', volume = 0.06) {
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+// =====================================================
+// 2. GLOBAL HUD: SOUL GEM & GRIEF SEED (VĨNH VIỄN ∞)
 // =====================================================
 let corruption = Number(localStorage.getItem('madoka_corruption')) || 0;
-let round = 1;
-let hope = 50;
-let loopCount = 1;
 
 const corruptionVal = document.getElementById('corruptionVal');
 const corruptionBar = document.getElementById('corruptionBar');
@@ -67,15 +83,16 @@ function updateSoulGem(delta) {
 
 soulGemIcon.addEventListener('click', () => updateSoulGem(15));
 
-// Dùng Grief Seed thoải mái không giới hạn
 griefSeedBtn.addEventListener('click', () => {
   updateSoulGem(-50);
+  playTone(660, 0.15, 'sine', 0.08);
+  setTimeout(() => playTone(880, 0.25, 'sine', 0.06), 90);
 });
 
 updateSoulGem(0);
 
 // =====================================================
-// 2. CHUYỂN TAB CHÍNH (+ TỰ NỚI RỘNG Ở TAB 4 & TAB 5)
+// 3. CHUYỂN TAB CHÍNH (+ TỰ NỚI RỘNG Ở TAB 4 & TAB 5)
 // =====================================================
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -92,25 +109,28 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 });
 
 // =====================================================
-// 3. TAB 1: TIMELINE SWITCHER
+// 4. TAB 1: HOLY QUINTET THEME SWITCHER (+ LƯU MÀU)
 // =====================================================
-const timelines = [
-  { theme: 'madoka', text: 'Timeline 1: Khởi đầu tại bệnh viện Mitakihara. Madoka cứu Homura khỏi Walpurgisnacht.' },
-  { theme: 'mami', text: 'Timeline 2: Mami phát hiện sự thật về Soul Gem và mất kiểm soát trước trận chiến.' },
-  { theme: 'sayaka', text: 'Timeline 3: Sayaka gục ngã trong tuyệt vọng và hóa thành phù thủy Oktavia.' },
-  { theme: 'homura', text: 'Timeline Cuối: Homura gánh toàn bộ ký ức vòng lặp, một mình đối đầu Walpurgisnacht.' }
-];
-document.querySelectorAll('.loop-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const data = timelines[btn.dataset.loop];
-    document.body.setAttribute('data-theme', data.theme);
-    document.getElementById('timelineDesc').textContent = data.text;
-    updateSoulGem(5);
+const themeCards = document.querySelectorAll('.theme-card');
+
+function applyTheme(themeName) {
+  document.body.setAttribute('data-theme', themeName);
+  localStorage.setItem('madoka_theme', themeName);
+  themeCards.forEach(c => c.classList.toggle('selected', c.dataset.themePick === themeName));
+}
+
+const savedTheme = localStorage.getItem('madoka_theme') || 'madoka';
+applyTheme(savedTheme);
+
+themeCards.forEach(card => {
+  card.addEventListener('click', () => {
+    applyTheme(card.dataset.themePick);
+    playTone(580, 0.08, 'triangle', 0.06);
   });
 });
 
 // =====================================================
-// 4. TAB 2: BỘ DỊCH RUNE & THẺ PHÙ THỦY
+// 5. TAB 2: BỘ DỊCH RUNE & THẺ PHÙ THỦY
 // =====================================================
 const runeMap = {
   a:'ᚨ', b:'ᛒ', c:'ᚲ', d:'ᛞ', e:'ᛖ', f:'ᚠ', g:'ᚷ', h:'ᚺ', i:'ᛁ',
@@ -141,82 +161,68 @@ document.querySelectorAll('.witch-card').forEach(card => {
 });
 
 // =====================================================
-// 5. TAB 3: SOLO ROGUELIKE 10 VÒNG (GRIEF SEED ∞)
+// 6. TAB 3: TRẮC NGHIỆM KHẾ ƯỚC KYUBEY
 // =====================================================
-const eventsPool = [
-  { text: "Đụng độ Phù thủy Charlotte trong kết giới bánh ngọt!", hope: +12, corrupt: +18 },
-  { text: "Khuyên nhủ Sayaka tránh xa cuộc chiến vô nghĩa.", hope: +15, corrupt: +10 },
-  { text: "Mami phát hiện bí mật của Soul Gem và hoảng loạn!", hope: -15, corrupt: +20 },
-  { text: "Săn lùng Familiar ban đêm cùng Kyoko.", hope: +8, corrupt: +12 },
-  { text: "Kyubey dụ dỗ Madoka lập khế ước! Bạn phải can thiệp gấp.", hope: -10, corrupt: +25 },
-  { text: "Thu thập được Grief Seed từ một kết giới vô danh.", hope: +5, corrupt: +10 }
-];
+const quizProfiles = {
+  madoka: {
+    name: 'Madoka Kaname',
+    weapon: 'Cung Ánh Sáng',
+    desc: 'Bạn mang năng lượng hy vọng lớn, luôn ưu tiên che chở và gắn kết mọi người xung quanh.'
+  },
+  homura: {
+    name: 'Homura Akemi',
+    weapon: 'Khiên Thời Gian',
+    desc: 'Bạn kiên định, kín đáo và sẵn sàng âm thầm gánh vác mọi thứ vì mục tiêu quan trọng nhất.'
+  },
+  mami: {
+    name: 'Mami Tomoe',
+    weapon: 'Súng Hỏa Mai & Ruy-băng',
+    desc: 'Bạn chín chắn, tinh tế và thích giữ mọi thứ trong tầm kiểm soát một cách chỉn chu.'
+  },
+  sayaka: {
+    name: 'Sayaka Miki',
+    weapon: 'Thanh Kiếm Hiệp Sĩ',
+    desc: 'Bạn nhiệt thành, thẳng thắn và luôn sẵn sàng đứng ra bảo vệ những gì mình tin là đúng.'
+  },
+  kyoko: {
+    name: 'Kyoko Sakura',
+    weapon: 'Ngọn Giáo Xích',
+    desc: 'Bạn thực tế, độc lập và cực kỳ quyết đoán — đã chọn làm gì là làm tới cùng.'
+  }
+};
 
-const playTurnBtn = document.getElementById('playTurnBtn');
-const rewindBtn = document.getElementById('rewindBtn');
-const eventLog = document.getElementById('eventLog');
+document.getElementById('submitQuizBtn')?.addEventListener('click', () => {
+  const answers = ['q1', 'q2', 'q3'].map(name => document.querySelector(`input[name="${name}"]:checked`)?.value);
+  const resultBox = document.getElementById('quizResult');
 
-function renderGameStats() {
-  document.getElementById('roundNum').textContent = `${round} / 10`;
-  document.getElementById('hopeVal').textContent = hope;
-  document.getElementById('seedCount').textContent = '∞';
-  document.getElementById('loopCount').textContent = `Lần lặp thứ: ${loopCount}`;
-}
-
-renderGameStats();
-
-playTurnBtn.addEventListener('click', () => {
-  if (corruption >= 100) {
-    eventLog.innerHTML = `<p style="color:#ff2a55"><strong>⚠ BẠN ĐÃ HÓA PHÙ THỦY!</strong> Soul Gem chạm 100% vẩn đục. Hãy dùng Grief Seed hoặc xoay khiên lặp lại vòng thời gian.</p>`;
-    rewindBtn.style.display = 'inline-block';
+  if (answers.includes(undefined)) {
+    resultBox.style.display = 'block';
+    resultBox.innerHTML = `<p style="color:#ff7aa2">⚠ Bạn hãy chọn đủ cả 3 câu hỏi trước khi xem kết quả nhé!</p>`;
     return;
   }
 
-  const ev = eventsPool[Math.floor(Math.random() * eventsPool.length)];
-  hope = Math.max(0, Math.min(100, hope + ev.hope));
-  updateSoulGem(ev.corrupt);
+  const counts = {};
+  answers.forEach(a => counts[a] = (counts[a] || 0) + 1);
+  const winner = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+  const profile = quizProfiles[winner];
 
-  if (corruption >= 100) {
-    eventLog.innerHTML = `<p><strong>Vòng ${round}:</strong> ${ev.text}</p>
-      <p style="color:#ff2a55">✖ Soul Gem vỡ vụn vì quá tải! Không thể tiếp tục vòng lặp này.</p>`;
-    playTurnBtn.style.display = 'none';
-    rewindBtn.style.display = 'inline-block';
-  } else if (round < 10) {
-    eventLog.innerHTML = `
-      <p><strong>[Vòng ${round}]</strong> ${ev.text}</p>
-      <p>• Hy vọng: <strong>${ev.hope >= 0 ? '+' : ''}${ev.hope}</strong> | Vẩn đục: <strong>+${ev.corrupt}%</strong></p>
-    `;
-    round++;
-  } else {
-    const win = hope >= 75;
-    eventLog.innerHTML = win
-      ? `<p style="color:#4cc9f0"><strong>★ ĐẠI THẮNG WALPURGISNACHT!</strong> Với ${hope} điểm Hy vọng, bạn đã phá vỡ định mệnh và cứu sống Madoka ở lần lặp thứ ${loopCount}!</p>`
-      : `<p style="color:#ff7aa2"><strong>✖ THẤT BẠI TRƯỚC WALPURGISNACHT:</strong> Chỉ có ${hope}/75 điểm Hy vọng. Thành phố Mitakihara sụp đổ...</p>`;
-    playTurnBtn.style.display = 'none';
-    rewindBtn.style.display = 'inline-block';
-  }
-  renderGameStats();
-});
+  resultBox.style.display = 'block';
+  resultBox.innerHTML = `
+    <p><strong>✦ Kết quả khế ước:</strong> Bạn giống <strong style="color:var(--accent)">${profile.name}</strong>!</p>
+    <p>• <strong>Vũ khí:</strong> ${profile.weapon}</p>
+    <p>• ${profile.desc}</p>
+    <button id="applyQuizThemeBtn" style="margin-top:0.5rem;">Đổi sang giao diện ${profile.name}</button>
+  `;
 
-document.getElementById('useStoredSeedBtn').addEventListener('click', () => {
-  updateSoulGem(-40);
-  renderGameStats();
-  eventLog.innerHTML += `<p style="color:#ffd166">✦ Đã dùng Grief Seed (∞), thanh tẩy -40% độ vẩn đục!</p>`;
-});
-
-rewindBtn.addEventListener('click', () => {
-  loopCount++;
-  round = 1;
-  hope = 50;
-  updateSoulGem(-100);
-  playTurnBtn.style.display = 'inline-block';
-  rewindBtn.style.display = 'none';
-  renderGameStats();
-  eventLog.innerHTML = `<p><strong>↺ Xoay Khiên Thời Gian (Lần lặp ${loopCount}):</strong> Quay lại ngày đầu tiên tại bệnh viện Mitakihara...</p>`;
+  document.getElementById('applyQuizThemeBtn')?.addEventListener('click', () => {
+    applyTheme(winner);
+    playTone(660, 0.12, 'sine', 0.07);
+  });
+  updateSoulGem(5);
 });
 
 // =====================================================
-// 6. TAB 4: MAGIA EXEDRA WIKI
+// 7. TAB 4: MAGIA EXEDRA WIKI
 // =====================================================
 document.getElementById('wikiSearchForm').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -226,7 +232,7 @@ document.getElementById('wikiSearchForm').addEventListener('submit', (e) => {
 });
 
 // =====================================================
-// 7. DRAGGABLE SPOTIFY MINI WINDOW (+ LƯU VỊ TRÍ)
+// 8. DRAGGABLE SPOTIFY MINI WINDOW (+ LƯU VỊ TRÍ)
 // =====================================================
 const spotifyDock = document.getElementById('spotifyDock');
 const spotifyBar = document.getElementById('spotifyBar');
@@ -312,40 +318,12 @@ spotifyBar.addEventListener('pointerup', stopDrag);
 spotifyBar.addEventListener('pointercancel', stopDrag);
 
 // =====================================================
-// 8. WEB AUDIO SFX & NÚT RESET DỮ LIỆU
+// 9. NÚT RESET DỮ LIỆU
 // =====================================================
-const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
-function playTone(freq, duration = 0.08, type = 'sine', volume = 0.06) {
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = type;
-  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-  gain.gain.setValueAtTime(volume, audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  osc.start();
-  osc.stop(audioCtx.currentTime + duration);
-}
-
-document.querySelectorAll('.loop-btn, #playTurnBtn, #rewindBtn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    playTone(520, 0.06, 'triangle', 0.07);
-    setTimeout(() => playTone(390, 0.08, 'triangle', 0.05), 60);
-  });
-});
-
-document.getElementById('griefSeedBtn')?.addEventListener('click', () => {
-  playTone(660, 0.15, 'sine', 0.08);
-  setTimeout(() => playTone(880, 0.25, 'sine', 0.06), 90);
-});
-
 document.getElementById('resetAllBtn')?.addEventListener('click', () => {
-  if (!confirm('Xóa toàn bộ trạng thái Soul Gem và vị trí hộp Spotify về mặc định?')) return;
+  if (!confirm('Xóa toàn bộ màu giao diện, trạng thái Soul Gem và vị trí hộp Spotify về mặc định?')) return;
   localStorage.removeItem('madoka_corruption');
-  localStorage.removeItem('madoka_hud_seeds');
+  localStorage.removeItem('madoka_theme');
   localStorage.removeItem('spotify_pos');
   localStorage.removeItem('spotify_minimized');
   location.reload();
