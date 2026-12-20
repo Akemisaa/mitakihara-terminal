@@ -130,20 +130,54 @@ themeCards.forEach(card => {
 });
 
 // =====================================================
-// 5. TAB 2: BỘ DỊCH RUNE & THẺ PHÙ THỦY
+// 5. TAB 2: BỘ DỊCH RUNE 2 CHIỀU, BẢNG A-Z & WITCH ARCHIVE
 // =====================================================
 const runeMap = {
   a:'ᚨ', b:'ᛒ', c:'ᚲ', d:'ᛞ', e:'ᛖ', f:'ᚠ', g:'ᚷ', h:'ᚺ', i:'ᛁ',
   j:'ᛃ', k:'ᚴ', l:'ᛚ', m:'ᛗ', n:'ᚾ', o:'ᛟ', p:'ᛈ', q:'ᛩ', r:'ᚱ',
   s:'ᛊ', t:'ᛏ', u:'ᚢ', v:'ᚡ', w:'ᚹ', x:'ᛪ', y:'ᛦ', z:'ᛉ'
 };
+const reverseRuneMap = Object.fromEntries(Object.entries(runeMap).map(([k, v]) => [v, k]));
+
+let runeMode = 'encode';
 const runeInput = document.getElementById('runeInput');
 const runeOutput = document.getElementById('runeOutput');
+const runeHint = document.getElementById('runeHint');
+const modeEncodeBtn = document.getElementById('modeEncodeBtn');
+const modeDecodeBtn = document.getElementById('modeDecodeBtn');
+
+function convertRuneText(text) {
+  if (!text) return '✧ ✦ ✧';
+  if (runeMode === 'encode') {
+    return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .split('').map(ch => runeMap[ch] || ch).join('');
+  }
+  return text.split('').map(ch => reverseRuneMap[ch] || ch).join('');
+}
+
+function setRuneMode(mode) {
+  runeMode = mode;
+  modeEncodeBtn.classList.toggle('active', mode === 'encode');
+  modeDecodeBtn.classList.toggle('active', mode === 'decode');
+
+  if (mode === 'encode') {
+    runeInput.placeholder = 'Nhập văn bản tiếng Việt không dấu hoặc tiếng Anh...';
+    runeHint.textContent = '* Chế độ: Chữ thường ➔ Rune cổ • Mỗi 5 ký tự làm Soul Gem đục +5%';
+  } else {
+    runeInput.placeholder = 'Dán chuỗi chữ Rune vào đây để giải mã...';
+    runeHint.textContent = '* Chế độ: Rune cổ ➔ Chữ thường';
+  }
+  runeOutput.textContent = convertRuneText(runeInput.value);
+}
+
+modeEncodeBtn.addEventListener('click', () => setRuneMode('encode'));
+modeDecodeBtn.addEventListener('click', () => setRuneMode('decode'));
 
 runeInput.addEventListener('input', (e) => {
-  const translated = e.target.value.toLowerCase().split('').map(ch => runeMap[ch] || ch).join('');
-  runeOutput.textContent = translated || '✧ ✦ ✧';
-  if (e.target.value.length > 0 && e.target.value.length % 5 === 0) updateSoulGem(5);
+  runeOutput.textContent = convertRuneText(e.target.value);
+  if (runeMode === 'encode' && e.target.value.length > 0 && e.target.value.length % 5 === 0) {
+    updateSoulGem(5);
+  }
 });
 
 document.getElementById('copyRuneBtn').addEventListener('click', () => {
@@ -153,12 +187,119 @@ document.getElementById('copyRuneBtn').addEventListener('click', () => {
   setTimeout(() => btn.textContent = 'Copy', 1200);
 });
 
-document.querySelectorAll('.witch-card').forEach(card => {
-  card.addEventListener('click', () => {
-    card.classList.toggle('revealed');
-    updateSoulGem(3);
-  });
+document.getElementById('clearRuneBtn').addEventListener('click', () => {
+  runeInput.value = '';
+  runeOutput.textContent = '✧ ✦ ✧';
 });
+
+// Render bảng chữ cái đối chiếu A-Z
+const runeDictGrid = document.getElementById('runeDictGrid');
+if (runeDictGrid) {
+  Object.entries(runeMap).forEach(([latin, rune]) => {
+    const btn = document.createElement('button');
+    btn.className = 'rune-key';
+    btn.type = 'button';
+    btn.title = `Bấm để chèn ký tự ${latin.toUpperCase()} / ${rune}`;
+    btn.innerHTML = `<span class="r-char">${rune}</span><span class="l-char">${latin}</span>`;
+    btn.addEventListener('click', () => {
+      runeInput.value += (runeMode === 'encode' ? latin : rune);
+      runeOutput.textContent = convertRuneText(runeInput.value);
+      playTone(500, 0.04, 'sine', 0.04);
+    });
+    runeDictGrid.appendChild(btn);
+  });
+}
+
+// Dữ liệu 6 Phù thủy biểu tượng
+const witchData = [
+  {
+    rune: 'ᚷᛖᚱᛏᚱᚢᛞ',
+    name: 'GERTRUD',
+    title: 'Phù thủy Vườn Hồng',
+    nature: 'Hoài nghi (Distrust)',
+    desc: 'Rất coi trọng khu vườn hoa hồng của mình và luôn nghi ngờ những kẻ xâm nhập kết giới.'
+  },
+  {
+    rune: 'ᚲᚺᚨᚱᛚᛟᛏᛏᛖ',
+    name: 'CHARLOTTE',
+    title: 'Phù thủy Đồ Ngọt',
+    nature: 'Cố chấp (Tenacity)',
+    desc: 'Ẩn sau hình dáng búp bê dễ thương là một sinh vật tham lam bánh kẹo và không bao giờ bỏ cuộc.'
+  },
+  {
+    rune: 'ᛟᚴᛏᚨᚡᛁᚨ',
+    name: 'OKTAVIA VON SECKENDORFF',
+    title: 'Phù thủy Nhân Ngư',
+    nature: 'Lụy tình (Love)',
+    desc: 'Hình thái phù thủy của Sayaka Miki. Kết giới là một khán phòng hòa nhạc ngập tràn giai điệu violin.'
+  },
+  {
+    rune: 'ᚹᚨᛚᛈᚢᚱᚷᛁᛊ',
+    name: 'WALPURGISNACHT',
+    title: 'Phù thủy Sân Khấu',
+    nature: 'Vô định (Helplessness)',
+    desc: 'Bão phù thủy khổng lồ xoay vòng trên bầu trời Mitakihara, tượng trưng cho bi kịch lặp đi lặp lại.'
+  },
+  {
+    rune: 'ᚴᚱᛁᛖᛗᚺᛁᛚᛞ',
+    name: 'KRIEMHILD GRETCHEN',
+    title: 'Phù thủy Cứu Rỗi',
+    nature: 'Từ bi (Mercy)',
+    desc: 'Hình thái phù thủy mang sức mạnh đủ để hấp thụ toàn bộ tuyệt vọng của nhân loại trên Trái Đất.'
+  },
+  {
+    rune: 'ᚺᛟᛗᚢᛚᛁᛚᛚᛦ',
+    name: 'HOMULILLY',
+    title: 'Phù thủy Quả Hạch',
+    nature: 'Tự phủ định (Self-sufficiency)',
+    desc: 'Phù thủy xuất hiện trong Rebellion, gắn liền với ký ức, nỗi cô độc và vòng lặp thời gian của Homura.'
+  }
+];
+
+const witchGrid = document.getElementById('witchGrid');
+const witchSearch = document.getElementById('witchSearch');
+
+function renderWitches(filter = '') {
+  const q = filter.trim().toLowerCase();
+  const list = witchData.filter(w =>
+    w.name.toLowerCase().includes(q) ||
+    w.title.toLowerCase().includes(q) ||
+    w.nature.toLowerCase().includes(q) ||
+    w.desc.toLowerCase().includes(q)
+  );
+
+  witchGrid.innerHTML = '';
+  if (list.length === 0) {
+    witchGrid.innerHTML = `<p style="color:#9e95b0; grid-column:1/-1;">Không tìm thấy phù thủy nào khớp với "${filter}".</p>`;
+    return;
+  }
+
+  list.forEach(w => {
+    const card = document.createElement('div');
+    card.className = 'witch-card';
+    card.innerHTML = `
+      <div class="witch-front">
+        <div class="witch-rune">${w.rune}</div>
+        <div class="witch-sub-hint">Bấm để giải mã hồ sơ</div>
+      </div>
+      <div class="witch-info">
+        <span class="witch-tag">${w.nature}</span>
+        <strong>${w.name}</strong>
+        <span><em>${w.title}</em></span>
+        <span style="color:#d8d1e6;">${w.desc}</span>
+      </div>
+    `;
+    card.addEventListener('click', () => {
+      card.classList.toggle('revealed');
+      playTone(460, 0.06, 'sine', 0.05);
+      updateSoulGem(3);
+    });
+    witchGrid.appendChild(card);
+  });
+}
+
+witchSearch.addEventListener('input', (e) => renderWitches(e.target.value));
+renderWitches();
 
 // =====================================================
 // 6. TAB 3: BẠN SẼ LÀ AI TRONG MADOKA MAGICA? (25 CÂU)
@@ -177,7 +318,7 @@ const quizProfiles = {
     color: '#9d65ff',
     title: 'Người Canh Giữ Thời Gian',
     weapon: 'Khiên Thời Gian & Kho Vũ Khí',
-    witch: 'Homulilly (Phù thủy Hồ Sơ / Quả Hạch)',
+    witch: 'Homulilly (Phù thủy Quả Hạch)',
     desc: 'Bạn sống nội tâm, kiên định và cực kỳ thực tế. Khi đã đặt ra một mục tiêu hoặc quyết định bảo vệ ai đó, bạn sẵn sàng âm thầm gánh hết khó khăn mà không cần ai biết.'
   },
   mami: {
