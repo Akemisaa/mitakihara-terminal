@@ -675,8 +675,11 @@ function showQuizResult() {
 
   quizResult.innerHTML = `
     <div class="result-banner" style="border-left-color:${winner.color};">
-      <small>✦ Kết quả khế ước (${winnerPct}% tương đồng)</small>
-      <h3 style="color:${winner.color};">${winner.name} — ${winner.title}</h3>
+      <img src="images/${winnerKey}.jpg" alt="${winner.name}" class="result-avatar" style="border-color:${winner.color};" onerror="this.style.display='none';" />
+      <div>
+        <small>✦ Kết quả khế ước (${winnerPct}% tương đồng)</small>
+        <h3 style="color:${winner.color};">${winner.name} — ${winner.title}</h3>
+      </div>
     </div>
     <p>• <strong>Vũ khí:</strong> ${winner.weapon}</p>
     <p>• <strong>Phù thủy tương ứng:</strong> ${winner.witch}</p>
