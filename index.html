@@ -41,10 +41,10 @@
 
   <!-- MAIN CONTENT -->
   <main class="container" id="mainContainer">
-    <!-- TAB 1: HOLY QUINTET THEME SWITCHER -->
+    <!-- TAB 1: HOLY QUINTET THEME SWITCHER & HANDBOOK -->
     <section id="timeline" class="tab-panel active">
       <h2>Chọn Giao Diện (Holy Quintet)</h2>
-      <p>Chọn màu sắc đại diện cho cả trang web (tự động lưu lại sau khi F5):</p>
+      <p>Chọn màu sắc đại diện cho cả trang web & xem hồ sơ chi tiết bên dưới (tự động lưu sau khi F5):</p>
       <div class="theme-grid">
         <button class="theme-card" data-theme-pick="madoka" style="--swatch:#ff7aa2;">
           <img src="images/madoka.jpg" alt="Madoka" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
@@ -76,6 +76,13 @@
           <strong>Kyoko Sakura</strong>
           <small>Đỏ Nhiệt Huyết</small>
         </button>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- CẨM NANG HỒ SƠ HOLY QUINTET -->
+      <div id="handbookContainer" class="handbook-card">
+        <!-- Nội dung sẽ tự động render từ app.js theo nhân vật đang chọn -->
       </div>
     </section>
 
