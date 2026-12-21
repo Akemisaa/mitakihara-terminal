@@ -158,6 +158,112 @@ button:hover { background: var(--accent); color: #121016; font-weight: 600; }
   font-size: 0.8rem;
 }
 
+/* CẨM NANG HỒ SƠ HOLY QUINTET */
+.handbook-card {
+  margin-top: 1.2rem;
+  background: #0d0b10;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 1.4rem;
+  line-height: 1.55;
+}
+
+.hb-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed #2d2638;
+  margin-bottom: 1rem;
+}
+
+.hb-title-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hb-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 50%, transparent);
+  flex-shrink: 0;
+}
+
+.hb-title-group h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--accent);
+}
+
+.hb-title-group small {
+  color: #b8b0c8;
+  font-size: 0.88rem;
+}
+
+.hb-soulgem-img {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--accent);
+  background: #17131e;
+}
+
+.hb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.9rem;
+}
+
+.hb-box {
+  background: var(--surface);
+  border: 1px solid #2d2638;
+  border-radius: 10px;
+  padding: 0.95rem 1rem;
+  font-size: 0.9rem;
+}
+
+.hb-box h4 {
+  margin: 0 0 0.45rem;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+.hb-box p,
+.hb-box ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.hb-box p {
+  padding-left: 0;
+}
+
+.hb-box li {
+  margin-bottom: 0.25rem;
+}
+
+.hb-full-img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-top: 1rem;
+  border: 1px solid #2d2638;
+  background: #121016;
+}
+
+.hb-relations {
+  margin-top: 0.9rem;
+  grid-column: 1 / -1;
+}
+
 /* TAB 2: 2-WAY RUNE, DICTIONARY & WITCH ARCHIVE */
 .rune-header,
 .archive-header {
@@ -552,7 +658,7 @@ input[type="text"] {
   bottom: 16px;
   right: 16px;
   width: 320px;
-  height: 192px; /* 40px thanh bar + 152px trình phát */
+  height: 192px;
   min-width: 250px;
   min-height: 120px;
   max-width: 92vw;
@@ -605,7 +711,6 @@ input[type="text"] {
   cursor: pointer;
 }
 
-/* Góc kéo giãn ở dưới bên phải */
 .spotify-resize-handle {
   position: absolute;
   right: 0;
@@ -709,6 +814,10 @@ input[type="text"] {
     grid-template-columns: 1fr 1fr;
   }
 
+  .hb-grid {
+    grid-template-columns: 1fr;
+  }
+
   .rune-box {
     flex-direction: column;
   }
@@ -750,7 +859,7 @@ input[type="text"] {
   }
 
   .spotify-dock.minimized {
-    width: 195px;
+    width: 195px !important;
     left: auto;
     right: 12px;
   }
