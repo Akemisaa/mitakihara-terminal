@@ -181,21 +181,21 @@
     </section>
   </main>
 
-  <!-- DRAGGABLE SPOTIFY MINI WINDOW -->
+  <!-- DRAGGABLE & RESIZABLE SPOTIFY MINI WINDOW -->
   <div class="spotify-dock" id="spotifyDock">
     <div class="spotify-bar" id="spotifyBar" title="Nắm thanh này để kéo thả đi đâu cũng được">
       <span>♫ Madoka OST Playlist</span>
       <button id="toggleSpotifyBtn" title="Thu gọn / Mở trình phát">_</button>
     </div>
     <iframe
+      id="spotifyFrame"
       src="https://open.spotify.com/embed/playlist/2YrDFrNBtIQKAYjRc0DCKs?utm_source=generator&theme=0"
-      width="100%"
-      height="152"
       frameborder="0"
       allowfullscreen=""
       allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
       loading="lazy">
     </iframe>
+    <div class="spotify-resize-handle" id="spotifyResizeHandle" title="Kéo góc này để phóng to / thu nhỏ"></div>
   </div>
 
   <script src="app.js"></script>
