@@ -109,14 +109,170 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 });
 
 // =====================================================
-// 4. TAB 1: HOLY QUINTET THEME SWITCHER (+ LƯU MÀU)
+// 4. TAB 1: HOLY QUINTET THEME SWITCHER & HANDBOOK
 // =====================================================
+const handbookData = {
+  madoka: {
+    name: 'Madoka Kaname (鹿目 まどか)',
+    role: 'Biểu Tượng Của Hy Vọng • Hồng Tinh Khiết',
+    age: '14 tuổi (Học sinh lớp 8 / năm 2 Trung học cơ sở)',
+    school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
+    soulGem: 'Hình giọt nước màu hồng phấn đính hoa nhỏ ở chóp, khi biến hình nằm trên cổ áo / ngực trước.',
+    personality: 'Hiền lành, giàu lòng trắc ẩn, luôn đặt cảm xúc và sự an toàn của người khác lên trước. Ban đầu hơi thiếu tự tin nhưng sở hữu trái tim kiên cường đáng kinh ngạc.',
+    variants: [
+      'Magical Girl (Dạng gốc — Cung hoa hồng)',
+      'Ultimate Madoka / Goddess Madoka (Định luật Luân hồi — Law of Cycles)',
+      'Kriemhild Gretchen (Hình thái Phù thủy Cứu Rỗi)'
+    ],
+    combat: 'Dùng Cung Ánh Sáng bắn mưa tên phép thuật diện rộng (Squall of Arrows). Trong mọi vòng lặp thời gian của Homura, tiềm năng ma lực của Madoka cộng dồn đến mức trở thành Ma pháp thiếu nữ mạnh nhất.',
+    relations: [
+      'Homura Akemi: Người bạn bí ẩn luôn bảo vệ cô bằng mọi giá; về sau trở thành sợi dây gắn kết sâu sắc nhất.',
+      'Sayaka Miki: Bạn thân từ nhỏ, luôn thấu hiểu và đồng hành cùng nhau ở trường.',
+      'Mami Tomoe: Tiền bối đáng kính mà Madoka rất ngưỡng mộ.',
+      'Kyoko Sakura: Ban đầu có chút dè dặt nhưng nhanh chóng tin tưởng khi thấy sự chân thành của Kyoko.'
+    ]
+  },
+  homura: {
+    name: 'Homura Akemi (暁美 ほむら)',
+    role: 'Người Canh Giữ Thời Gian • Tím Bóng Đêm',
+    age: '14 tuổi (Học sinh lớp 8, thực tế đã lặp qua hàng chục vòng lặp thời gian)',
+    school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
+    soulGem: 'Hình thoi màu tím đậm viền bạc, nằm trên mu bàn tay trái (chuyển thành hình dải ruy-băng đen / vòng cổ ở dạng khác).',
+    personality: 'Lạnh lùng, ít nói, thực tế và cực kỳ lý trí ở bề ngoài; nhưng sâu bên trong lại là người sống tình cảm, kiên định và sẵn sàng âm thầm gánh hết nỗi đau để bảo vệ Madoka.',
+    variants: [
+      'Moemura (Dạng gốc đeo kính, tóc bím, dùng bom tự chế)',
+      'Coolmura (Dạng quen thuộc — Khiên Thời Gian & Kho Vũ Khí quân sự)',
+      'Akuma Homura / Devil Homura (Xuất hiện trong Rebellion)',
+      'Homulilly (Hình thái Phù thủy Quả Hạch)'
+    ],
+    combat: 'Không có phép thuật tấn công bẩm sinh mạnh, bù lại Khiên Thời Gian cho phép ngưng đọng thời gian và không gian lưu trữ vô hạn (súng ống, lựu đạn, tên lửa, bom C4). Khả năng chiến đấu một mình cực kỳ đáng gờm.',
+    relations: [
+      'Madoka Kaname: Lý do duy nhất khiến Homura lặp lại thời gian không ngừng nghỉ.',
+      'Mami Tomoe: Thường xuyên bất đồng quan điểm chiến đấu nhưng vẫn tôn trọng thực lực của nhau.',
+      'Sayaka Miki: Luôn đối đầu gay gắt về lý tưởng và sự tin tưởng.',
+      'Kyoko Sakura: Đồng minh thực dụng tốt nhất — cả hai dễ hợp tác vì đều nhìn thẳng vào sự thật.'
+    ]
+  },
+  mami: {
+    name: 'Mami Tomoe (巴 マミ)',
+    role: 'Tiền Bối Thanh Lịch • Vàng Hoàng Kim',
+    age: '15 tuổi (Học sinh lớp 9 / năm 3 Trung học cơ sở)',
+    school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
+    soulGem: 'Hình bông hoa màu vàng hổ phách, gắn ngay trên kẹp tóc bên phải.',
+    personality: 'Chín chắn, lịch thiệp, tốt bụng và luôn cố tỏ ra mạnh mẽ như một người chị đáng tin cậy. Tuy nhiên, sâu bên trong Mami rất sợ sự cô độc và dễ tổn thương khi phải chiến đấu một mình.',
+    variants: [
+      'Magical Girl (Dạng gốc — Súng hỏa mai & Ruy-băng vàng)',
+      'Holy Mami (Dạng bị dung hợp với Rumor trong Magia Record)',
+      'Candeloro (Hình thái Phù thủy Đón Tiếp)'
+    ],
+    combat: 'Kỹ năng chiến đấu điêu luyện nhất nhóm: triệu hồi hàng loạt súng hỏa mai (Flintlock), tạo ruy-băng trói mục tiêu và tung đòn kết liễu Tiro Finale cực mạnh.',
+    relations: [
+      'Madoka & Sayaka: Rất yêu quý và nhiệt tình dẫn dắt cả hai như những hậu bối thân thiết.',
+      'Homura Akemi: Cảnh giác và từng xem Homura là mối đe dọa do không hiểu rõ mục đích.',
+      'Kyoko Sakura: Từng là tiền bối — hậu bối rất thân thiết trước khi cả hai rạn nứt vì khác biệt quan điểm săn Phù thủy.'
+    ]
+  },
+  sayaka: {
+    name: 'Sayaka Miki (美樹 さやか)',
+    role: 'Hiệp Sĩ Công Lý • Xanh Hải Lưu',
+    age: '14 tuổi (Học sinh lớp 8 / năm 2 Trung học cơ sở)',
+    school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
+    soulGem: 'Hình lưỡi liềm / chữ C màu xanh biển sáng, nằm ở vùng rốn / thắt lưng.',
+    personality: 'Thẳng thắn, năng nổ, trọng nghĩa khí và ghét sự bất công. Sayaka sống trọn vẹn bằng trái tim, đôi khi nóng vội và tự áp đặt lý tưởng quá khắt khe lên bản thân.',
+    variants: [
+      'Magical Girl (Dạng gốc — Thanh kiếm hiệp sĩ)',
+      'Oktavia von Seckendorff (Hình thái Phù thủy Nhân Ngư — có thể tự triệu hồi trong Rebellion)'
+    ],
+    combat: 'Chuyên cận chiến tốc độ cao với vô số thanh kiếm có thể triệu hồi liên tục. Do điều ước gắn liền với việc chữa lành, Sayaka sở hữu khả năng hồi phục cơ thể nhanh vượt trội.',
+    relations: [
+      'Madoka Kaname: Bạn thân nhất, luôn bảo vệ Madoka hết mình.',
+      'Mami Tomoe: Rất kính trọng phong thái chính nghĩa của tiền bối.',
+      'Kyoko Sakura: Từ kẻ thù không đội trời chung trở thành cặp bạn thân thấu hiểu nhau sâu sắc.',
+      'Homura Akemi: Thường xuyên nghi ngờ và va chạm gay gắt.'
+    ]
+  },
+  kyoko: {
+    name: 'Kyoko Sakura (佐倉 杏子)',
+    role: 'Sói Cô Độc Độc Lập • Đỏ Nhiệt Huyết',
+    age: '14–15 tuổi (Bỏ học giữa chừng, sống tự lập)',
+    school: 'Từng sống tại thành phố Kazamino • Sau đó đến Mitakihara',
+    soulGem: 'Hình giọt nước / ngọn lửa đỏ thẫm, gắn ở chính giữa ngực áo.',
+    personality: 'Bộc trực, độc lập, hơi ngang tàng và ghét sự lãng phí (đặc biệt là đồ ăn). Vẻ ngoài bất cần nhưng thực chất rất giàu tình cảm và trung thành khi đã mở lòng với ai đó.',
+    variants: [
+      'Magical Girl (Dạng gốc — Ngọn giáo xích)',
+      'Rosso Fantasma (Phép ảo ảnh phân thân trước khi tự phong ấn)',
+      'Ophelia (Hình thái Phù thủy Vũ Công)'
+    ],
+    combat: 'Sức tấn công cận chiến và tầm trung linh hoạt bằng ngọn giáo xích có thể kéo dài, phân đốt và tạo rào chắn phép thuật. Kinh nghiệm thực chiến dày dạn bậc nhất.',
+    relations: [
+      'Sayaka Miki: Người bạn đặc biệt nhất khiến Kyoko thay đổi cách nhìn về thế giới.',
+      'Mami Tomoe: Từng là đồng đội gắn bó nhất thuở mới làm Ma pháp thiếu nữ.',
+      'Homura Akemi: Hợp tác ăn ý và tôn trọng sự thực tế của nhau.',
+      'Madoka Kaname: Thấy Madoka hơi ngây thơ nhưng vẫn đối xử rất tốt.'
+    ]
+  }
+};
+
+function renderHandbook(themeKey) {
+  const box = document.getElementById('handbookContainer');
+  const d = handbookData[themeKey];
+  if (!box || !d) return;
+
+  const variantsHtml = d.variants.map(v => `<li>${v}</li>`).join('');
+  const relationsHtml = d.relations.map(r => `<li>${r}</li>`).join('');
+
+  box.innerHTML = `
+    <div class="hb-header">
+      <div class="hb-title-group">
+        <img src="images/${themeKey}.jpg" alt="${d.name}" class="hb-avatar" onerror="this.style.display='none';" />
+        <div>
+          <h3>${d.name}</h3>
+          <small>${d.role}</small>
+        </div>
+      </div>
+      <img src="images/soulgem-${themeKey}.jpg" alt="Soul Gem ${themeKey}" class="hb-soulgem-img" title="Soul Gem của ${d.name}" onerror="this.style.display='none';" />
+    </div>
+
+    <div class="hb-grid">
+      <div class="hb-box">
+        <h4>Thông tin cơ bản</h4>
+        <p>• <strong>Tuổi:</strong> ${d.age}</p>
+        <p>• <strong>Trường / Thành phố:</strong> ${d.school}</p>
+        <p>• <strong>Soul Gem:</strong> ${d.soulGem}</p>
+      </div>
+
+      <div class="hb-box">
+        <h4>Tính cách</h4>
+        <p>${d.personality}</p>
+      </div>
+
+      <div class="hb-box">
+        <h4>Các biến thể & Hình thái</h4>
+        <ul>${variantsHtml}</ul>
+      </div>
+
+      <div class="hb-box">
+        <h4>Sức mạnh thực chiến</h4>
+        <p>${d.combat}</p>
+      </div>
+
+      <div class="hb-box hb-relations">
+        <h4>Mối quan hệ trong Holy Quintet</h4>
+        <ul>${relationsHtml}</ul>
+      </div>
+    </div>
+
+    <img src="images/full-${themeKey}.jpg" alt="Minh họa ${d.name}" class="hb-full-img" onerror="this.style.display='none';" />
+  `;
+}
+
 const themeCards = document.querySelectorAll('.theme-card');
 
 function applyTheme(themeName) {
   document.body.setAttribute('data-theme', themeName);
   localStorage.setItem('madoka_theme', themeName);
   themeCards.forEach(c => c.classList.toggle('selected', c.dataset.themePick === themeName));
+  renderHandbook(themeName);
 }
 
 const savedTheme = localStorage.getItem('madoka_theme') || 'madoka';
@@ -192,7 +348,6 @@ document.getElementById('clearRuneBtn').addEventListener('click', () => {
   runeOutput.textContent = '✧ ✦ ✧';
 });
 
-// Render bảng chữ cái đối chiếu A-Z
 const runeDictGrid = document.getElementById('runeDictGrid');
 if (runeDictGrid) {
   Object.entries(runeMap).forEach(([latin, rune]) => {
@@ -210,7 +365,6 @@ if (runeDictGrid) {
   });
 }
 
-// Dữ liệu 6 Phù thủy biểu tượng
 const witchData = [
   {
     rune: 'ᚷᛖᚱᛏᚱᚢᛞ',
@@ -744,14 +898,12 @@ const spotifyBar = document.getElementById('spotifyBar');
 const toggleSpotifyBtn = document.getElementById('toggleSpotifyBtn');
 const spotifyResizeHandle = document.getElementById('spotifyResizeHandle');
 
-// Khôi phục kích thước đã lưu
 const savedSpotifySize = JSON.parse(localStorage.getItem('spotify_size'));
 if (savedSpotifySize) {
   spotifyDock.style.width = `${Math.max(250, Math.min(savedSpotifySize.width, window.innerWidth * 0.92))}px`;
   spotifyDock.style.height = `${Math.max(120, Math.min(savedSpotifySize.height, window.innerHeight * 0.82))}px`;
 }
 
-// Khôi phục vị trí đã lưu
 const savedSpotifyPos = JSON.parse(localStorage.getItem('spotify_pos'));
 if (savedSpotifyPos) {
   const maxX = Math.max(0, window.innerWidth - spotifyDock.offsetWidth);
@@ -775,7 +927,6 @@ toggleSpotifyBtn.addEventListener('click', (e) => {
   localStorage.setItem('spotify_minimized', isMin);
 });
 
-// Kéo di chuyển cửa sổ
 let isDragging = false;
 let startX = 0;
 let startY = 0;
@@ -832,7 +983,6 @@ const stopDrag = (e) => {
 spotifyBar.addEventListener('pointerup', stopDrag);
 spotifyBar.addEventListener('pointercancel', stopDrag);
 
-// Kéo góc dưới bên phải để phóng to / thu nhỏ
 let isResizing = false;
 let rStartX = 0;
 let rStartY = 0;
@@ -894,10 +1044,11 @@ spotifyResizeHandle.addEventListener('pointercancel', stopResize);
 // 9. NÚT RESET DỮ LIỆU
 // =====================================================
 document.getElementById('resetAllBtn')?.addEventListener('click', () => {
-  if (!confirm('Xóa toàn bộ màu giao diện, trạng thái Soul Gem và vị trí hộp Spotify về mặc định?')) return;
+  if (!confirm('Xóa toàn bộ màu giao diện, trạng thái Soul Gem và vị trí/kích thước hộp Spotify về mặc định?')) return;
   localStorage.removeItem('madoka_corruption');
   localStorage.removeItem('madoka_theme');
   localStorage.removeItem('spotify_pos');
+  localStorage.removeItem('spotify_size');
   localStorage.removeItem('spotify_minimized');
   location.reload();
 });
