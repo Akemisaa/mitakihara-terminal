@@ -546,18 +546,32 @@ input[type="text"] {
   background: #fff;
 }
 
-/* DRAGGABLE SPOTIFY MINI WINDOW */
+/* DRAGGABLE & RESIZABLE SPOTIFY MINI WINDOW */
 .spotify-dock {
   position: fixed;
   bottom: 16px;
   right: 16px;
   width: 320px;
+  height: 192px; /* 40px thanh bar + 152px trình phát */
+  min-width: 250px;
+  min-height: 120px;
+  max-width: 92vw;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--accent);
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
   z-index: 9999;
+}
+
+.spotify-dock iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  border: 0;
 }
 
 .spotify-bar {
@@ -573,13 +587,15 @@ input[type="text"] {
   cursor: grab;
   user-select: none;
   touch-action: none;
+  flex-shrink: 0;
 }
 
 .spotify-bar:active {
   cursor: grabbing;
 }
 
-.spotify-dock.dragging iframe {
+.spotify-dock.dragging iframe,
+.spotify-dock.resizing iframe {
   pointer-events: none;
 }
 
@@ -589,11 +605,44 @@ input[type="text"] {
   cursor: pointer;
 }
 
-.spotify-dock.minimized iframe {
+/* Góc kéo giãn ở dưới bên phải */
+.spotify-resize-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  touch-action: none;
+  z-index: 10;
+  background: linear-gradient(
+    135deg,
+    transparent 50%,
+    var(--accent) 50%,
+    var(--accent) 62%,
+    transparent 62%,
+    transparent 76%,
+    var(--accent) 76%,
+    var(--accent) 88%,
+    transparent 88%
+  );
+  opacity: 0.75;
+}
+
+.spotify-resize-handle:hover {
+  opacity: 1;
+}
+
+.spotify-dock.minimized iframe,
+.spotify-dock.minimized .spotify-resize-handle {
   display: none;
 }
+
 .spotify-dock.minimized {
-  width: 210px;
+  width: 210px !important;
+  height: auto !important;
+  min-width: 0;
+  min-height: 0;
 }
 
 /* =====================================================
