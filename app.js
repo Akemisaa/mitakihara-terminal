@@ -737,12 +737,21 @@ document.getElementById('wikiSearchForm').addEventListener('submit', (e) => {
 });
 
 // =====================================================
-// 8. DRAGGABLE SPOTIFY MINI WINDOW (+ LƯU VỊ TRÍ)
+// 8. DRAGGABLE & RESIZABLE SPOTIFY MINI WINDOW
 // =====================================================
 const spotifyDock = document.getElementById('spotifyDock');
 const spotifyBar = document.getElementById('spotifyBar');
 const toggleSpotifyBtn = document.getElementById('toggleSpotifyBtn');
+const spotifyResizeHandle = document.getElementById('spotifyResizeHandle');
 
+// Khôi phục kích thước đã lưu
+const savedSpotifySize = JSON.parse(localStorage.getItem('spotify_size'));
+if (savedSpotifySize) {
+  spotifyDock.style.width = `${Math.max(250, Math.min(savedSpotifySize.width, window.innerWidth * 0.92))}px`;
+  spotifyDock.style.height = `${Math.max(120, Math.min(savedSpotifySize.height, window.innerHeight * 0.82))}px`;
+}
+
+// Khôi phục vị trí đã lưu
 const savedSpotifyPos = JSON.parse(localStorage.getItem('spotify_pos'));
 if (savedSpotifyPos) {
   const maxX = Math.max(0, window.innerWidth - spotifyDock.offsetWidth);
@@ -766,6 +775,7 @@ toggleSpotifyBtn.addEventListener('click', (e) => {
   localStorage.setItem('spotify_minimized', isMin);
 });
 
+// Kéo di chuyển cửa sổ
 let isDragging = false;
 let startX = 0;
 let startY = 0;
@@ -821,6 +831,64 @@ const stopDrag = (e) => {
 
 spotifyBar.addEventListener('pointerup', stopDrag);
 spotifyBar.addEventListener('pointercancel', stopDrag);
+
+// Kéo góc dưới bên phải để phóng to / thu nhỏ
+let isResizing = false;
+let rStartX = 0;
+let rStartY = 0;
+let initialWidth = 0;
+let initialHeight = 0;
+
+spotifyResizeHandle.addEventListener('pointerdown', (e) => {
+  e.stopPropagation();
+  isResizing = true;
+  spotifyDock.classList.add('resizing');
+  spotifyResizeHandle.setPointerCapture(e.pointerId);
+
+  const rect = spotifyDock.getBoundingClientRect();
+  initialWidth = rect.width;
+  initialHeight = rect.height;
+  rStartX = e.clientX;
+  rStartY = e.clientY;
+
+  spotifyDock.style.left = `${rect.left}px`;
+  spotifyDock.style.top = `${rect.top}px`;
+  spotifyDock.style.right = 'auto';
+  spotifyDock.style.bottom = 'auto';
+});
+
+spotifyResizeHandle.addEventListener('pointermove', (e) => {
+  if (!isResizing) return;
+
+  const dw = e.clientX - rStartX;
+  const dh = e.clientY - rStartY;
+
+  const maxW = window.innerWidth * 0.92;
+  const maxH = window.innerHeight * 0.82;
+
+  const newW = Math.max(250, Math.min(initialWidth + dw, maxW));
+  const newH = Math.max(120, Math.min(initialHeight + dh, maxH));
+
+  spotifyDock.style.width = `${newW}px`;
+  spotifyDock.style.height = `${newH}px`;
+});
+
+const stopResize = (e) => {
+  if (!isResizing) return;
+  isResizing = false;
+  spotifyDock.classList.remove('resizing');
+  if (spotifyResizeHandle.hasPointerCapture(e.pointerId)) {
+    spotifyResizeHandle.releasePointerCapture(e.pointerId);
+  }
+
+  localStorage.setItem('spotify_size', JSON.stringify({
+    width: spotifyDock.offsetWidth,
+    height: spotifyDock.offsetHeight
+  }));
+};
+
+spotifyResizeHandle.addEventListener('pointerup', stopResize);
+spotifyResizeHandle.addEventListener('pointercancel', stopResize);
 
 // =====================================================
 // 9. NÚT RESET DỮ LIỆU
