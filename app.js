@@ -230,7 +230,7 @@ function renderHandbook(themeKey) {
           <small>${d.role}</small>
         </div>
       </div>
-      <img src="images/soulgem-${themeKey}.jpg" alt="Soul Gem ${themeKey}" class="hb-soulgem-img" title="Soul Gem của ${d.name}" onerror="this.style.display='none';" />
+      <img src="images/soulgem-${themeKey}.png" alt="Soul Gem ${themeKey}" class="hb-soulgem-img" title="Soul Gem của ${d.name}" onerror="this.style.display='none';" />
     </div>
 
     <div class="hb-grid">
