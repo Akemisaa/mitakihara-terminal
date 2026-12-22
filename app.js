@@ -60,10 +60,10 @@ function updateSoulGem(delta) {
     gemState.textContent = '(WITCH CURSE!)';
     corruptionBar.style.background = '#111';
     if (soulGemIcon) {
-      soulGemIcon.src = 'images/Exedra-icon.png';
+      soulGemIcon.src = 'images/exedra-icon.png';
       soulGemIcon.style.filter = 'drop-shadow(0 0 10px #ff2a55)';
     }
-    if (faviconLink) faviconLink.href = 'images/Exedra-icon.png';
+    if (faviconLink) faviconLink.href = 'images/exedra-icon.png';
     tabButtons.forEach(btn => btn.textContent = toRuneText(btn.dataset.orig));
   } else {
     if (soulGemIcon) soulGemIcon.src = 'images/crystalis.png';
