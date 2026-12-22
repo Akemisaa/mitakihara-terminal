@@ -114,7 +114,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 const handbookData = {
   madoka: {
     name: 'Madoka Kaname (鹿目 まどか)',
-    role: 'Biểu Tượng Của Hy Vọng • Hồng Tinh Khiết',
+    role: 'Điều ước: "Xóa bỏ mọi Phù thủy trước khi chúng được sinh ra, ở mọi vũ trụ quá khứ và tương lai." • Hồng Tinh Khiết',
     age: '14 tuổi (Học sinh lớp 8 / năm 2 Trung học cơ sở)',
     school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
     soulGem: 'Hình giọt nước màu hồng phấn đính hoa nhỏ ở chóp, khi biến hình nằm trên cổ áo / ngực trước.',
@@ -134,7 +134,7 @@ const handbookData = {
   },
   homura: {
     name: 'Homura Akemi (暁美 ほむら)',
-    role: 'Người Canh Giữ Thời Gian • Tím Bóng Đêm',
+    role: 'Điều ước: "Được gặp lại Kaname-san một lần nữa — lần này, mình muốn trở thành người bảo vệ cậu ấy." • Tím Bóng Đêm',
     age: '14 tuổi (Học sinh lớp 8, thực tế đã lặp qua hàng chục vòng lặp thời gian)',
     school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
     soulGem: 'Hình thoi màu tím đậm viền bạc, nằm trên mu bàn tay trái (chuyển thành hình dải ruy-băng đen / vòng cổ ở dạng khác).',
@@ -155,7 +155,7 @@ const handbookData = {
   },
   mami: {
     name: 'Mami Tomoe (巴 マミ)',
-    role: 'Tiền Bối Thanh Lịch • Vàng Hoàng Kim',
+    role: 'Điều ước: "Cứu lấy mạng sống của chính mình!" (sau vụ tai nạn xe hơi cùng gia đình) • Vàng Hoàng Kim',
     age: '15 tuổi (Học sinh lớp 9 / năm 3 Trung học cơ sở)',
     school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
     soulGem: 'Hình bông hoa màu vàng hổ phách, gắn ngay trên kẹp tóc bên phải.',
@@ -174,7 +174,7 @@ const handbookData = {
   },
   sayaka: {
     name: 'Sayaka Miki (美樹 さやか)',
-    role: 'Hiệp Sĩ Công Lý • Xanh Hải Lưu',
+    role: 'Điều ước: "Chữa lành hoàn toàn bàn tay của Kamijo Kyosuke để cậu ấy có thể chơi violin trở lại." • Xanh Hải Lưu',
     age: '14 tuổi (Học sinh lớp 8 / năm 2 Trung học cơ sở)',
     school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
     soulGem: 'Hình lưỡi liềm / chữ C màu xanh biển sáng, nằm ở vùng rốn / thắt lưng.',
@@ -193,7 +193,7 @@ const handbookData = {
   },
   kyoko: {
     name: 'Kyoko Sakura (佐倉 杏子)',
-    role: 'Sói Cô Độc Độc Lập • Đỏ Nhiệt Huyết',
+    role: 'Điều ước: "Khiến mọi người chịu lắng nghe những lời giảng đạo của cha mình." • Đỏ Nhiệt Huyết',
     age: '14–15 tuổi (Bỏ học giữa chừng, sống tự lập)',
     school: 'Từng sống tại thành phố Kazamino • Sau đó đến Mitakihara',
     soulGem: 'Hình giọt nước / ngọn lửa đỏ thẫm, gắn ở chính giữa ngực áo.',
