@@ -134,7 +134,7 @@ const handbookData = {
   },
   homura: {
     name: 'Homura Akemi (暁美 ほむら)',
-    role: 'Điều ước: "Được gặp lại Kaname-san một lần nữa — lần này, mình muốn trở thành người bảo vệ cậu ấy." • Tím Bóng Đêm',
+    role: 'Điều ước: "Được gặp lại một lần nữa và bảo vệ Madoka bằng mọi giá." • Tím Bóng Đêm',
     age: '14 tuổi (Học sinh lớp 8, thực tế đã lặp qua hàng chục vòng lặp thời gian)',
     school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
     soulGem: 'Hình thoi màu tím đậm viền bạc, nằm trên mu bàn tay trái (chuyển thành hình dải ruy-băng đen / vòng cổ ở dạng khác).',
