@@ -241,12 +241,14 @@ button:hover { background: var(--accent); color: #121016; font-weight: 600; }
 }
 
 .hb-soulgem-img {
-  width: 58px;
-  height: 58px;
-  object-fit: cover;
-  border-radius: 10px;
+  width: 64px;           /* Kích thước khung đều nhau (muốn to bằng avatar thì đổi thành 72px) */
+  height: 64px;
+  object-fit: contain;   /* Giữ nguyên hình dáng viên ngọc, không bị cắt mất góc hay méo */
+  padding: 5px;          /* Chừa viền thoáng quanh viên ngọc */
+  border-radius: 12px;
   border: 1px solid var(--accent);
   background: #17131e;
+  flex-shrink: 0;        /* Chống bị bóp méo khi thu nhỏ màn hình */
 }
 
 .hb-grid {
