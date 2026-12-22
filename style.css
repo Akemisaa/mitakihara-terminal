@@ -43,8 +43,8 @@ body {
   gap: 1rem;
 }
 
-.brand { display: flex; align-items: center; gap: 0.6rem; }
-.brand { display: flex; align-items: center; gap: 0.6rem; }
+.brand { display: flex; align-items: center; gap: 0.85rem; }
+
 .soul-icon {
   font-size: 1.6rem;
   color: var(--gem);
@@ -56,20 +56,24 @@ body {
 .soul-icon:hover { transform: scale(1.25) rotate(15deg); }
 
 .brand-icon {
-  width: 34px;
-  height: 34px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
   cursor: pointer;
   transition: transform 0.2s, filter 0.3s;
   user-select: none;
-  mix-blend-mode: screen; /* Tự động làm biến mất nền đen trên giao diện tối */
-  filter: drop-shadow(0 0 8px var(--gem));
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 10px var(--gem));
 }
 .brand-icon:hover {
-  transform: scale(1.18) rotate(18deg);
+  transform: scale(1.15) rotate(18deg);
 }
 
-h1 { font-size: 1.1rem; margin: 0; letter-spacing: 1px; }
+h1 {
+  font-size: 1.45rem;
+  margin: 0;
+  letter-spacing: 1.5px;
+}
 .soul-status { min-width: 280px; }
 .meter-info { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; margin-bottom: 6px; gap: 8px; }
 .progress-bar { width: 100%; height: 10px; background: #2d2638; border-radius: 99px; overflow: hidden; }
