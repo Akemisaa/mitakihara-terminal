@@ -233,36 +233,40 @@ function renderHandbook(themeKey) {
       <img src="images/soulgem-${themeKey}.png" alt="Soul Gem ${themeKey}" class="hb-soulgem-img" title="Soul Gem của ${d.name}" onerror="this.style.display='none';" />
     </div>
 
-    <div class="hb-grid">
-      <div class="hb-box">
-        <h4>Thông tin cơ bản</h4>
-        <p>• <strong>Tuổi:</strong> ${d.age}</p>
-        <p>• <strong>Trường / Thành phố:</strong> ${d.school}</p>
-        <p>• <strong>Soul Gem:</strong> ${d.soulGem}</p>
+    <div class="hb-main-layout">
+      <div class="hb-info-left">
+        <div class="hb-box">
+          <h4>Thông tin cơ bản</h4>
+          <p>• <strong>Tuổi:</strong> ${d.age}</p>
+          <p>• <strong>Trường / Thành phố:</strong> ${d.school}</p>
+          <p>• <strong>Soul Gem:</strong> ${d.soulGem}</p>
+        </div>
+
+        <div class="hb-box">
+          <h4>Tính cách</h4>
+          <p>${d.personality}</p>
+        </div>
+
+        <div class="hb-box">
+          <h4>Các biến thể & Hình thái</h4>
+          <ul>${variantsHtml}</ul>
+        </div>
+
+        <div class="hb-box">
+          <h4>Sức mạnh thực chiến</h4>
+          <p>${d.combat}</p>
+        </div>
       </div>
 
-      <div class="hb-box">
-        <h4>Tính cách</h4>
-        <p>${d.personality}</p>
-      </div>
-
-      <div class="hb-box">
-        <h4>Các biến thể & Hình thái</h4>
-        <ul>${variantsHtml}</ul>
-      </div>
-
-      <div class="hb-box">
-        <h4>Sức mạnh thực chiến</h4>
-        <p>${d.combat}</p>
-      </div>
-
-      <div class="hb-box hb-relations">
-        <h4>Mối quan hệ trong Holy Quintet</h4>
-        <ul>${relationsHtml}</ul>
+      <div class="hb-char-right">
+        <img src="images/full-${themeKey}.webp" alt="Minh họa ${d.name}" class="hb-full-img" onerror="this.style.display='none';" />
       </div>
     </div>
 
-    <img src="images/full-${themeKey}.webp" alt="Minh họa ${d.name}" class="hb-full-img" onerror="this.style.display='none';" />
+    <div class="hb-box hb-relations">
+      <h4>Mối quan hệ trong Holy Quintet</h4>
+      <ul>${relationsHtml}</ul>
+    </div>
   `;
 }
 
