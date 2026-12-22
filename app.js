@@ -146,7 +146,7 @@ function renderHandbook(themeKey) {
     box.innerHTML = `
       <div class="hb-header">
         <div class="hb-title-group">
-          <img src="images/${themeKey}.jpg" alt="${w.name}" class="hb-avatar" style="filter: grayscale(0.8) contrast(1.2);" onerror="this.style.display='none';" />
+          <img src="images/doppel-${themeKey}.png" alt="${w.name}" class="hb-avatar" onerror="this.style.display='none';" />
           <div><h3>${w.name}</h3><small>${w.role}</small></div>
         </div>
         <img src="images/exedra-icon.png" alt="Grief Seed" class="hb-soulgem-img" title="Grief Seed" onerror="this.style.display='none';" />
@@ -187,6 +187,29 @@ function renderHandbook(themeKey) {
   `;
 }
 
+const themeCardMeta = {
+  madoka: {
+    normalName: 'Madoka Kaname', normalSub: 'Hồng Tinh Khiết',
+    witchName: 'Kriemhild Gretchen', witchSub: 'Hồng Cứu Rỗi'
+  },
+  homura: {
+    normalName: 'Homura Akemi', normalSub: 'Tím Bóng Đêm',
+    witchName: 'Homulilly', witchSub: 'Tím Tự Phủ Định'
+  },
+  mami: {
+    normalName: 'Mami Tomoe', normalSub: 'Vàng Hoàng Kim',
+    witchName: 'Candeloro', witchSub: 'Vàng Đón Tiếp'
+  },
+  sayaka: {
+    normalName: 'Sayaka Miki', normalSub: 'Xanh Hải Lưu',
+    witchName: 'Oktavia', witchSub: 'Xanh Lụy Tình'
+  },
+  kyoko: {
+    normalName: 'Kyoko Sakura', normalSub: 'Đỏ Nhiệt Huyết',
+    witchName: 'Ophelia', witchSub: 'Đỏ Tự Mâu Thuẫn'
+  }
+};
+
 function updateSoulGem(delta) {
   corruption = Math.max(0, Math.min(100, corruption + delta));
   localStorage.setItem('madoka_corruption', corruption);
@@ -223,6 +246,20 @@ function updateSoulGem(delta) {
       if (soulGemIcon) soulGemIcon.style.filter = 'drop-shadow(0 0 10px var(--gem))';
     }
   }
+  const isWitchMode = corruption >= 100;
+  document.querySelectorAll('.theme-card').forEach(card => {
+    const key = card.dataset.themePick;
+    const meta = themeCardMeta[key];
+    if (!meta) return;
+
+    const img = card.querySelector('.theme-avatar');
+    const title = card.querySelector('strong');
+    const sub = card.querySelector('small');
+
+    if (img) img.src = isWitchMode ? `images/doppel-${key}.png` : `images/${key}.jpg`;
+    if (title) title.textContent = isWitchMode ? meta.witchName : meta.normalName;
+    if (sub) sub.textContent = isWitchMode ? meta.witchSub : meta.normalSub;
+  });
   renderHandbook(document.body.getAttribute('data-theme') || 'madoka');
 }
 
