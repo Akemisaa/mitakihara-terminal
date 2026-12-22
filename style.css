@@ -36,7 +36,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.3rem 2.2rem; /* Dày và thoáng hơn bản cũ (1rem 2rem) */
+  padding: 1.3rem 2.2rem;
   background: var(--surface);
   border-bottom: 2px solid var(--accent);
   flex-wrap: wrap;
@@ -44,16 +44,6 @@ body {
 }
 
 .brand { display: flex; align-items: center; gap: 0.85rem; }
-
-.soul-icon {
-  font-size: 1.6rem;
-  color: var(--gem);
-  text-shadow: 0 0 10px var(--gem);
-  cursor: pointer;
-  transition: transform 0.2s, filter 0.3s;
-  user-select: none;
-}
-.soul-icon:hover { transform: scale(1.25) rotate(15deg); }
 
 .brand-icon {
   width: 48px;
@@ -74,6 +64,7 @@ h1 {
   margin: 0;
   letter-spacing: 1.5px;
 }
+
 .soul-status { min-width: 280px; }
 .meter-info { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; margin-bottom: 6px; gap: 8px; }
 .progress-bar { width: 100%; height: 10px; background: #2d2638; border-radius: 99px; overflow: hidden; }
@@ -110,8 +101,8 @@ button:hover { background: var(--accent); color: #121016; font-weight: 600; }
 }
 
 .tab-btn {
-  padding: 0.65rem 1.2rem; /* Nút tab to và dễ bấm hơn */
-  font-size: 1rem;         /* Chữ tab to rõ hơn */
+  padding: 0.65rem 1.2rem;
+  font-size: 1rem;
 }
 
 .tab-btn.active {
@@ -119,6 +110,7 @@ button:hover { background: var(--accent); color: #121016; font-weight: 600; }
   color: #121016;
   font-weight: bold;
 }
+
 /* MAIN CONTAINER */
 .container {
   max-width: 1040px;
@@ -217,6 +209,8 @@ button:hover { background: var(--accent); color: #121016; font-weight: 600; }
   display: flex;
   align-items: center;
   gap: 1rem;
+  flex: 1;
+  min-width: 220px;
 }
 
 .hb-avatar {
@@ -241,14 +235,14 @@ button:hover { background: var(--accent); color: #121016; font-weight: 600; }
 }
 
 .hb-soulgem-img {
-  width: 64px;           /* Kích thước khung đều nhau (muốn to bằng avatar thì đổi thành 72px) */
+  width: 64px;
   height: 64px;
-  object-fit: contain;   /* Giữ nguyên hình dáng viên ngọc, không bị cắt mất góc hay méo */
-  padding: 5px;          /* Chừa viền thoáng quanh viên ngọc */
+  object-fit: contain;
+  padding: 5px;
   border-radius: 12px;
   border: 1px solid var(--accent);
   background: #17131e;
-  flex-shrink: 0;        /* Chống bị bóp méo khi thu nhỏ màn hình */
+  flex-shrink: 0;
 }
 
 /* BỐ CỤC CHÍNH: THÔNG TIN BÊN TRÁI - NHÂN VẬT BÊN PHẢI */
@@ -312,16 +306,6 @@ button:hover { background: var(--accent); color: #121016; font-weight: 600; }
 
 .hb-relations {
   margin-top: 1rem;
-}
-
-/* Tự xếp gọn trên điện thoại / màn hình nhỏ */
-@media (max-width: 768px) {
-  .hb-main-layout {
-    grid-template-columns: 1fr;
-  }
-  .hb-info-left {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* TAB 2: 2-WAY RUNE, DICTIONARY & WITCH ARCHIVE */
@@ -819,8 +803,13 @@ input[type="text"] {
     gap: 0.65rem;
   }
 
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+
   .brand h1 {
-    font-size: 0.95rem;
+    font-size: 1rem;
     letter-spacing: 0.5px;
   }
 
@@ -854,7 +843,7 @@ input[type="text"] {
   .tab-btn {
     white-space: nowrap;
     flex-shrink: 0;
-    font-size: 0.82rem;
+    font-size: 0.85rem;
     padding: 0.45rem 0.75rem;
   }
 
@@ -874,7 +863,11 @@ input[type="text"] {
     grid-template-columns: 1fr 1fr;
   }
 
-  .hb-grid {
+  .hb-main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hb-info-left {
     grid-template-columns: 1fr;
   }
 
