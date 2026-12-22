@@ -422,17 +422,198 @@ input[type="text"] {
 .spotify-dock.minimized iframe, .spotify-dock.minimized .spotify-resize-handle { display: none; }
 .spotify-dock.minimized { width: 210px !important; height: auto !important; min-width: 0; min-height: 0; }
 
-/* MOBILE */
+/* =====================================================
+   MOBILE RESPONSIVE NÂNG CẤP (<= 768px)
+   ===================================================== */
 @media (max-width: 768px) {
-  .hud { padding: 0.75rem 1rem; gap: 0.65rem; }
-  .brand-icon { width: 36px; height: 36px; }
-  .brand h1 { font-size: 1rem; }
-  .soul-status { width: 100%; min-width: 0; }
-  .tabs { padding: 0.6rem 0.75rem 0; flex-wrap: nowrap; overflow-x: auto; }
-  .tab-btn { white-space: nowrap; flex-shrink: 0; font-size: 0.85rem; padding: 0.45rem 0.75rem; }
-  .container, .container.wide-mode { max-width: 100%; margin: 0.75rem auto; padding: 0 0.5rem; }
-  .theme-grid { grid-template-columns: 1fr 1fr; }
-  .hb-main-layout, .hb-info-left, .witch-grid { grid-template-columns: 1fr; }
-  .rune-box { flex-direction: column; }
-  .spotify-dock { width: calc(100vw - 24px); max-width: 340px; left: 12px; right: 12px; bottom: 12px; margin: 0 auto; }
+  .hud {
+    padding: 0.85rem 1rem;
+    gap: 0.7rem;
+  }
+
+  .brand {
+    gap: 0.6rem;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand h1 {
+    font-size: 1.05rem;
+    letter-spacing: 0.8px;
+  }
+
+  .soul-status {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .meter-info {
+    font-size: 0.82rem;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .meter-info button {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.82rem;
+  }
+
+  .tabs {
+    padding: 0.65rem 0.75rem 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.45rem;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.88rem;
+    padding: 0.5rem 0.85rem;
+  }
+
+  .container,
+  .container.wide-mode {
+    max-width: 100%;
+    margin: 0.75rem auto;
+    padding: 0 0.6rem 90px; /* Chừa khoảng trống dưới cùng tránh Spotify che nội dung */
+  }
+
+  .tab-panel {
+    padding: 1rem;
+    border-radius: 10px;
+  }
+
+  /* 5 thẻ chọn nhân vật: 2 cột đều, thẻ thứ 5 căn giữa */
+  .theme-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+
+  .theme-card {
+    padding: 0.8rem 0.5rem;
+  }
+
+  .theme-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: 60%;
+    width: 100%;
+    justify-self: center;
+  }
+
+  .theme-avatar {
+    width: 56px;
+    height: 56px;
+  }
+
+  /* Khung tiểu sử & ảnh toàn thân / witch */
+  .handbook-card {
+    padding: 1rem;
+  }
+
+  .hb-header {
+    gap: 0.75rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .hb-avatar {
+    width: 60px;
+    height: 60px;
+  }
+
+  .hb-title-group h3 {
+    font-size: 1.1rem;
+  }
+
+  .hb-title-group small {
+    font-size: 0.82rem;
+    display: block;
+    line-height: 1.35;
+  }
+
+  .hb-soulgem-img {
+    width: 54px;
+    height: 54px;
+  }
+
+  .hb-main-layout,
+  .hb-info-left,
+  .witch-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .hb-char-right {
+    padding: 0.5rem;
+  }
+
+  .hb-full-img {
+    max-height: 320px;
+  }
+
+  /* Tab 2: Rune Translator */
+  .rune-box {
+    flex-direction: column;
+  }
+
+  .rune-output {
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+    min-height: 54px;
+  }
+
+  .rune-dict-grid {
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  }
+
+  /* Tab 4 & 5: Wiki / Toolbox */
+  .calc-panel {
+    padding: 0.5rem;
+  }
+
+  .calc-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wiki-search {
+    max-width: 100%;
+  }
+
+  .calc-frame {
+    height: 70vh;
+  }
+
+  /* Cửa sổ Spotify gọn gàng hơn trên mobile */
+  .spotify-dock {
+    width: calc(100vw - 20px) !important;
+    max-width: 360px;
+    height: 156px;
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 10px !important;
+    top: auto !important;
+    margin: 0 auto;
+  }
+
+  .spotify-dock.minimized {
+    width: 190px !important;
+    left: auto !important;
+    right: 10px !important;
+  }
+}
+
+/* Phóng to riêng icon Doppel Mami (Candeloro) cho cân đối với 4 người kia */
+img[src*="doppel-mami.png"] {
+  transform: scale(1.45);
+  transform-origin: center;
 }
