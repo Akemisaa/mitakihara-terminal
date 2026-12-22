@@ -86,6 +86,9 @@ function updateSoulGem(delta) {
       if (soulGemIcon) soulGemIcon.style.filter = 'drop-shadow(0 0 10px var(--gem))';
     }
   }
+
+  const activeTheme = document.body.getAttribute('data-theme') || 'madoka';
+  if (typeof renderHandbook === 'function') renderHandbook(activeTheme);
 }
 
 if (soulGemIcon) {
@@ -222,8 +225,134 @@ const handbookData = {
   }
 };
 
+// DỮ LIỆU CẨM NANG PHÙ THỦY (HIỆN KHI WITCH CURSE 100%)
+const witchHandbookData = {
+  madoka: {
+    name: 'Kriemhild Gretchen (救済の魔女)',
+    role: 'Phù thủy của sự Cứu Rỗi (Witch of Salvation)',
+    nature: 'Từ bi / Lòng trắc ẩn tuyệt đối (Mercy)',
+    danger: 'Cấp Độ: THẢM HỌA HÀNH TINH — Có khả năng hấp thụ toàn bộ sự sống và tuyệt vọng trên Trái Đất chỉ trong 10 ngày để tạo ra "thiên đường" không còn đau khổ.',
+    cause: 'Sinh ra khi gánh nặng tuyệt vọng và tiềm năng ma lực cộng dồn từ hàng chục vòng lặp thời gian của Homura vượt quá giới hạn chịu đựng của Soul Gem.',
+    power: 'Hấp thụ mọi sinh linh, nỗi đau và xung đột vào kết giới khổng lồ như một mái vòm cứu rỗi. Bản thân Phù thủy không tấn công bằng ác ý mà muốn xóa bỏ hoàn toàn khái niệm "bất hạnh".',
+    defeat: [
+      'Gần như không thể bị đánh bại bằng vũ lực thông thường nếu đã đạt dạng hoàn chỉnh.',
+      'Cách duy nhất được biết đến là sử dụng điều ước tối hậu (Ultimate Madoka / Định luật Luân hồi) để tự thanh tẩy và xóa bỏ sự tồn tại của chính Phù thủy trước khi nó ra đời.',
+      'Phòng ngừa bằng cách ngăn chặn Madoka ký khế ước trong các vòng lặp thời gian.'
+    ]
+  },
+  homura: {
+    name: 'Homulilly (くるみ割りの魔女)',
+    role: 'Phù thủy của sự Tự Phủ Định (Witch of Self-sufficiency)',
+    nature: 'Tự phủ định / Cô độc (Self-sufficiency)',
+    danger: 'Cấp Độ: ĐẶC BIỆT NGUY HIỂM — Tạo ra một mê cung thực tại khép kín (như một sân khấu bi kịch) có khả năng giam giữ cả Ma pháp thiếu nữ lẫn Phù thủy khác bên trong.',
+    cause: 'Ra đời khi Homura chìm sâu vào tuyệt vọng, tự trách bản thân và mất đi lý do để tiếp tục chiến đấu bên trong lồng giam tâm trí do Kyubey dựng nên (trong Rebellion).',
+    power: 'Triệu hồi đội quân lính bù nhìn (Clara Dolls) mang 14 cảm xúc tiêu cực khác nhau, thao túng không gian thành đoàn rước đám tang vĩnh cửu và sử dụng máy chém khổng lồ.',
+    defeat: [
+      'Phải phá vỡ lồng giam kết giới từ bên trong bằng sự phối hợp của toàn bộ đồng đội (như cách Madoka và các Ma pháp thiếu nữ đã làm).',
+      'Xâm nhập qua hàng phòng ngự dày đặc của Clara Dolls để tiếp cận lõi Phù thủy đang nằm trong cỗ quan tài/sân khấu.',
+      'Đánh thức lại ý chí và ký ức thật của Homura trước khi nghi lễ kết thúc.'
+    ]
+  },
+  mami: {
+    name: 'Candeloro (お招きの魔女)',
+    role: 'Phù thủy của sự Đón Tiếp (Witch of Invitation)',
+    nature: 'Tốt bụng đến mức cố chấp / Cô độc (Goodwill)',
+    danger: 'Cấp Độ: TRUNG BÌNH – CAO — Kết giới không quá hiếu chiến lúc đầu, nhưng sẽ giam giữ vĩnh viễn bất kỳ ai bước vào để không bao giờ phải ở một mình nữa.',
+    cause: 'Sinh ra từ nỗi sợ cô độc tột cùng của Mami khi phải gánh vác mọi thứ một mình, luôn tỏ ra mạnh mẽ dù sâu bên trong rất yếu đuối và dễ sụp đổ.',
+    power: 'Tạo ra một không gian tiệc trà xa hoa và những tách trà/hình nhân đồng hành bằng ruy-băng. Mọi kẻ xâm nhập đều bị "mời" ở lại vĩnh viễn trong buổi tiệc không có hồi kết.',
+    defeat: [
+      'Không bị phân tâm bởi ảo ảnh tiệc trà và lời mời gọi ấm áp trong kết giới.',
+      'Cắt đứt các dải ruy-băng điều khiển xung quanh bàn tiệc để làm suy yếu khả năng trói buộc của Phù thủy.',
+      'Tấn công dứt điểm vào lõi Phù thủy nằm ở trung tâm phòng trà trước khi bị bao vây.'
+    ]
+  },
+  sayaka: {
+    name: 'Oktavia von Seckendorff (人魚の魔女)',
+    role: 'Phù thủy của sự Lụy Tình (Witch of Love)',
+    nature: 'Si tình / Tuyệt vọng vì tình yêu (Love)',
+    danger: 'Cấp Độ: CAO — Cơ thể khổng lồ bọc giáp hiệp sĩ với sức tấn công cận chiến cực mạnh, liên tục tạo ra vô số thanh kiếm và âm thanh xé tai trong kết giới.',
+    cause: 'Sinh ra khi Sayaka kiệt quệ vì không thể chấp nhận sự thật về bản chất của Soul Gem, cộng với nỗi đau khi người mình yêu không hướng về mình và cảm giác phản bội chính lý tưởng công lý.',
+    power: 'Biến kết giới thành một khán phòng hòa nhạc ngập tràn giai điệu violin buồn bã. Tấn công bằng mưa kiếm khổng lồ, sóng âm và có lớp giáp sắt dày bảo vệ toàn thân.',
+    defeat: [
+      'Tiến qua hàng loạt tay kiếm và nhạc công bóng tối (Holger) bảo vệ phía trước sân khấu.',
+      'Tập trung hỏa lực xuyên phá lớp giáp ngực/lõi Phù thủy — điểm yếu chí mạng nằm ở phần thân người cá phía trên.',
+      'Giữ vững tinh thần vì giai điệu trong kết giới có thể làm suy giảm ý chí chiến đấu của đối phương.'
+    ]
+  },
+  kyoko: {
+    name: 'Ophelia (舞踏の魔女)',
+    role: 'Phù thủy của sự Tự Mâu Thuẫn (Witch of Self-denial)',
+    nature: 'Trống rỗng / Tự chối bỏ bản thân (Emptiness)',
+    danger: 'Cấp Độ: CAO — Sở hữu tốc độ di chuyển cực nhanh, kỹ năng dùng thương điêu luyện và các đòn tấn công liên hoàn gần như không có kẽ hở.',
+    cause: 'Xuất hiện (trong dòng thời gian phụ / Portable) khi Kyoko rơi vào tuyệt vọng sâu sắc sau bi kịch gia đình và cảm thấy mọi nỗ lực hay niềm tin của mình đều vô nghĩa.',
+    power: 'Chiến đấu với phong thái vũ điệu rực lửa cùng ngọn giáo dài và ngựa chiến (trong một số phiên bản). Kết giới mang dáng vẻ giáo đường đổ nát chìm trong ngọn lửa đỏ.',
+    defeat: [
+      'Duy trì khoảng cách an toàn vì phạm vi quét thương của Ophelia rất rộng.',
+      'Tận dụng khoảnh khắc ngay sau khi Phù thủy tung đòn kết liễu liên hoàn để phản công vào vùng ngực.',
+      'Phá hủy các ảo ảnh phân thân xung quanh trước khi dồn sát thương vào bản thể chính.'
+    ]
+  }
+};
+
 function renderHandbook(themeKey) {
   const box = document.getElementById('handbookContainer');
+  const isWitch = corruption >= 100;
+
+  if (isWitch) {
+    const w = witchHandbookData[themeKey];
+    if (!box || !w) return;
+    const defeatHtml = w.defeat.map(item => `<li>${item}</li>`).join('');
+
+    box.innerHTML = `
+      <div class="hb-header">
+        <div class="hb-title-group">
+          <img src="images/${themeKey}.jpg" alt="${w.name}" class="hb-avatar" style="filter: grayscale(0.8) contrast(1.2);" onerror="this.style.display='none';" />
+          <div>
+            <h3>${w.name}</h3>
+            <small>${w.role}</small>
+          </div>
+        </div>
+        <img src="images/exedra-icon.png" alt="Grief Seed" class="hb-soulgem-img" title="Grief Seed" onerror="this.style.display='none';" />
+      </div>
+
+      <div class="hb-main-layout">
+        <div class="hb-info-left">
+          <div class="hb-box">
+            <h4>Bản chất & Phân loại</h4>
+            <p>• <strong>Bản chất:</strong> ${w.nature}</p>
+            <p>• <strong>Trạng thái:</strong> Đã hóa Phù thủy (Witch)</p>
+          </div>
+
+          <div class="hb-box">
+            <h4>Độ nguy hiểm</h4>
+            <p>${w.danger}</p>
+          </div>
+
+          <div class="hb-box">
+            <h4>Nguyên nhân hóa Witch</h4>
+            <p>${w.cause}</p>
+          </div>
+
+          <div class="hb-box">
+            <h4>Sức mạnh & Chức năng</h4>
+            <p>${w.power}</p>
+          </div>
+        </div>
+
+        <div class="hb-char-right">
+          <img src="images/${themeKey}-witch.webp" alt="Phù thủy ${w.name}" class="hb-full-img" onerror="this.style.display='none';" />
+        </div>
+      </div>
+
+      <div class="hb-box hb-relations">
+        <h4>Cách đánh bại & Khắc chế</h4>
+        <ul>${defeatHtml}</ul>
+      </div>
+    `;
+    return;
+  }
+
+  // CHẾ ĐỘ BÌNH THƯỜNG (MA PHÁP THIẾU NỮ)
   const d = handbookData[themeKey];
   if (!box || !d) return;
 
