@@ -54,14 +54,23 @@ function updateSoulGem(delta) {
   document.body.classList.remove('witch-mode', 'high-corruption');
   soulStatusBox.classList.remove('danger');
 
+  const faviconLink = document.querySelector('link[rel="icon"]');
+
+// Ở đầu hàm updateSoulGem(delta), bên trong if (corruption >= 100):
   if (corruption >= 100) {
     document.body.classList.add('witch-mode', 'high-corruption');
     gemState.textContent = '(WITCH CURSE!)';
     corruptionBar.style.background = '#111';
-    soulGemIcon.style.filter = 'grayscale(1) brightness(0.4)';
+    soulGemIcon.src = 'images/exedra-icon.png'; // Đổi icon đầu trang
+    if (faviconLink) faviconLink.href = 'images/xedra-icon.png'; // Đổi icon tab web
+    soulGemIcon.style.filter = 'drop-shadow(0 0 10px #ff2a55)';
     tabButtons.forEach(btn => btn.textContent = toRuneText(btn.dataset.orig));
   } else {
+    soulGemIcon.src = 'images/crystalis.png'; // Trả lại icon gốc khi thanh tẩy
+    if (faviconLink) faviconLink.href = 'images/crystalis.png';
     tabButtons.forEach(btn => btn.textContent = btn.dataset.orig);
+    // ... giữ nguyên phần if (corruption >= 80) ở dưới ...
+  }
 
     if (corruption >= 80) {
       document.body.classList.add('high-corruption');
