@@ -262,7 +262,7 @@ function renderHandbook(themeKey) {
       </div>
     </div>
 
-    <img src="images/full-${themeKey}.jpg" alt="Minh họa ${d.name}" class="hb-full-img" onerror="this.style.display='none';" />
+    <img src="images/full-${themeKey}.webp" alt="Minh họa ${d.name}" class="hb-full-img" onerror="this.style.display='none';" />
   `;
 }
 
