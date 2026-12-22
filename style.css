@@ -36,11 +36,11 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 2rem;
+  padding: 1.3rem 2.2rem; /* Dày và thoáng hơn bản cũ (1rem 2rem) */
   background: var(--surface);
   border-bottom: 2px solid var(--accent);
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1.2rem;
 }
 
 .brand { display: flex; align-items: center; gap: 0.85rem; }
@@ -101,9 +101,24 @@ button {
 }
 button:hover { background: var(--accent); color: #121016; font-weight: 600; }
 
-.tabs { display: flex; gap: 0.5rem; padding: 1rem 2rem 0; border-bottom: 1px solid #2d2638; flex-wrap: wrap; }
-.tab-btn.active { background: var(--accent); color: #121016; font-weight: bold; }
+.tabs {
+  display: flex;
+  gap: 0.7rem;
+  padding: 1.15rem 2.2rem 0;
+  border-bottom: 1px solid #2d2638;
+  flex-wrap: wrap;
+}
 
+.tab-btn {
+  padding: 0.65rem 1.2rem; /* Nút tab to và dễ bấm hơn */
+  font-size: 1rem;         /* Chữ tab to rõ hơn */
+}
+
+.tab-btn.active {
+  background: var(--accent);
+  color: #121016;
+  font-weight: bold;
+}
 /* MAIN CONTAINER */
 .container {
   max-width: 1040px;
