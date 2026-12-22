@@ -28,6 +28,7 @@ const gemState = document.getElementById('gemState');
 const griefSeedBtn = document.getElementById('griefSeedBtn');
 const soulStatusBox = document.querySelector('.soul-status');
 const soulGemIcon = document.getElementById('soulGemIcon');
+const faviconLink = document.querySelector('link[rel="icon"]');
 const mainContainer = document.getElementById('mainContainer');
 
 const tabButtons = document.querySelectorAll('.tab-btn');
@@ -54,43 +55,42 @@ function updateSoulGem(delta) {
   document.body.classList.remove('witch-mode', 'high-corruption');
   soulStatusBox.classList.remove('danger');
 
-  const faviconLink = document.querySelector('link[rel="icon"]');
-
-// Ở đầu hàm updateSoulGem(delta), bên trong if (corruption >= 100):
   if (corruption >= 100) {
     document.body.classList.add('witch-mode', 'high-corruption');
     gemState.textContent = '(WITCH CURSE!)';
     corruptionBar.style.background = '#111';
-    soulGemIcon.src = 'images/exedra-icon.png'; // Đổi icon đầu trang
-    if (faviconLink) faviconLink.href = 'images/xedra-icon.png'; // Đổi icon tab web
-    soulGemIcon.style.filter = 'drop-shadow(0 0 10px #ff2a55)';
+    if (soulGemIcon) {
+      soulGemIcon.src = 'images/Exedra-icon.png';
+      soulGemIcon.style.filter = 'drop-shadow(0 0 10px #ff2a55)';
+    }
+    if (faviconLink) faviconLink.href = 'images/Exedra-icon.png';
     tabButtons.forEach(btn => btn.textContent = toRuneText(btn.dataset.orig));
   } else {
-    soulGemIcon.src = 'images/crystalis.png'; // Trả lại icon gốc khi thanh tẩy
-    if (faviconLink) faviconLink.href = 'images/crystalis.png';
+    if (soulGemIcon) soulGemIcon.src = 'images/crystalis.png';
+    if (faviconLink) faviconLink.href = 'images/crystalis.png?v=3';
     tabButtons.forEach(btn => btn.textContent = btn.dataset.orig);
-    // ... giữ nguyên phần if (corruption >= 80) ở dưới ...
-  }
 
     if (corruption >= 80) {
       document.body.classList.add('high-corruption');
       soulStatusBox.classList.add('danger');
       gemState.textContent = '(Nguy kịch!)';
       corruptionBar.style.background = '#ff2a55';
-      soulGemIcon.style.filter = 'brightness(0.5)';
+      if (soulGemIcon) soulGemIcon.style.filter = 'brightness(0.5)';
     } else if (corruption >= 40) {
       gemState.textContent = '(Vẩn đục)';
       corruptionBar.style.background = '#6b21a8';
-      soulGemIcon.style.filter = 'brightness(0.75)';
+      if (soulGemIcon) soulGemIcon.style.filter = 'brightness(0.75)';
     } else {
       gemState.textContent = '(Tinh khiết)';
       corruptionBar.style.background = 'var(--gem)';
-      soulGemIcon.style.filter = 'brightness(1.2)';
+      if (soulGemIcon) soulGemIcon.style.filter = 'drop-shadow(0 0 10px var(--gem))';
     }
   }
 }
 
-soulGemIcon.addEventListener('click', () => updateSoulGem(15));
+if (soulGemIcon) {
+  soulGemIcon.addEventListener('click', () => updateSoulGem(15));
+}
 
 griefSeedBtn.addEventListener('click', () => {
   updateSoulGem(-50);
@@ -123,7 +123,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 const handbookData = {
   madoka: {
     name: 'Madoka Kaname (鹿目 まどか)',
-    role: 'Điều ước: "Xóa bỏ mọi Phù thủy trước khi chúng được sinh ra, ở mọi vũ trụ quá khứ và tương lai." • Hồng Tinh Khiết',
+    role: 'Điều ước: "Xóa bỏ mọi Phù thủy trước khi chúng được sinh ra, ở mọi vũ trụ quá khứ và tương lai."',
     age: '14 tuổi (Học sinh lớp 8 / năm 2 Trung học cơ sở)',
     school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
     soulGem: 'Hình giọt nước màu hồng phấn đính hoa nhỏ ở chóp, khi biến hình nằm trên cổ áo / ngực trước.',
@@ -143,7 +143,7 @@ const handbookData = {
   },
   homura: {
     name: 'Homura Akemi (暁美 ほむら)',
-    role: 'Điều ước: "Được gặp lại một lần nữa và bảo vệ Madoka bằng mọi giá." • Tím Bóng Đêm',
+    role: 'Điều ước: "Gặp lại Madoka một lần nữa và trở thành người bảo vệ cậu ấy."',
     age: '14 tuổi (Học sinh lớp 8, thực tế đã lặp qua hàng chục vòng lặp thời gian)',
     school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
     soulGem: 'Hình thoi màu tím đậm viền bạc, nằm trên mu bàn tay trái (chuyển thành hình dải ruy-băng đen / vòng cổ ở dạng khác).',
@@ -164,7 +164,7 @@ const handbookData = {
   },
   mami: {
     name: 'Mami Tomoe (巴 マミ)',
-    role: 'Điều ước: "Cứu lấy mạng sống của chính mình!" (sau vụ tai nạn xe hơi cùng gia đình) • Vàng Hoàng Kim',
+    role: 'Điều ước: "Cứu lấy mạng sống của chính mình!" (sau vụ tai nạn xe hơi cùng gia đình)',
     age: '15 tuổi (Học sinh lớp 9 / năm 3 Trung học cơ sở)',
     school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
     soulGem: 'Hình bông hoa màu vàng hổ phách, gắn ngay trên kẹp tóc bên phải.',
@@ -183,7 +183,7 @@ const handbookData = {
   },
   sayaka: {
     name: 'Sayaka Miki (美樹 さやか)',
-    role: 'Điều ước: "Chữa lành hoàn toàn bàn tay của Kamijo Kyosuke để cậu ấy có thể chơi violin trở lại." • Xanh Hải Lưu',
+    role: 'Điều ước: "Chữa lành hoàn toàn bàn tay của Kamijo Kyosuke để cậu ấy có thể chơi violin trở lại."',
     age: '14 tuổi (Học sinh lớp 8 / năm 2 Trung học cơ sở)',
     school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
     soulGem: 'Hình lưỡi liềm / chữ C màu xanh biển sáng, nằm ở vùng rốn / thắt lưng.',
@@ -202,7 +202,7 @@ const handbookData = {
   },
   kyoko: {
     name: 'Kyoko Sakura (佐倉 杏子)',
-    role: 'Điều ước: "Khiến mọi người chịu lắng nghe những lời giảng đạo của cha mình." • Đỏ Nhiệt Huyết',
+    role: 'Điều ước: "Khiến mọi người chịu lắng nghe những lời giảng đạo của cha mình."',
     age: '14–15 tuổi (Bỏ học giữa chừng, sống tự lập)',
     school: 'Từng sống tại thành phố Kazamino • Sau đó đến Mitakihara',
     soulGem: 'Hình giọt nước / ngọn lửa đỏ thẫm, gắn ở chính giữa ngực áo.',
