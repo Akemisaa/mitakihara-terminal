@@ -611,9 +611,3 @@ input[type="text"] {
     right: 10px !important;
   }
 }
-
-/* Phóng to riêng icon Doppel Mami (Candeloro) cho cân đối với 4 người kia */
-img[src*="doppel-mami.png"] {
-  transform: scale(1.45);
-  transform-origin: center;
-}
