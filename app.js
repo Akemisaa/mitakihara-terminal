@@ -250,7 +250,7 @@ function renderHandbook(themeKey) {
       </div>
       <div class="hb-char-right"><img src="images/full-${themeKey}.webp" alt="Minh họa ${d.name}" class="hb-full-img" onerror="this.style.display='none';" /></div>
     </div>
-    <div class="hb-box hb-relations"><h4>Mối quan hệ trong Holy Quintet</h4><ul>${d.relations.map(r => `<li>${r}</li>`).join('')}</ul></div>
+    <div class="hb-box hb-relations"><h4>Mối quan hệ đối với Holy Quintet</h4><ul>${d.relations.map(r => `<li>${r}</li>`).join('')}</ul></div>
   `;
 }
 
