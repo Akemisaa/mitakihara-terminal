@@ -631,3 +631,24 @@ input[type="text"] {
     height: 70vh;
   }
 }
+
+.witch-flip-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.witch-flip-wrap.flipping {
+  transform: rotateY(90deg);
+  opacity: 0.4;
+}
+
+.witch-flip-hint {
+  font-size: 0.78rem;
+  color: var(--accent);
+  opacity: 0.85;
+}
