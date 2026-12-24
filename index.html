@@ -3,221 +3,257 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mitakihara Terminal // Madoka Magica Hub</title>
-  <link rel="icon" type="image/png" href="images/crystalis.png" />
-  <link rel="stylesheet" href="style.css" />
+  <title>Mitakihara Terminal // Madoka Magica & Exedra Hub</title>
+  <link rel="icon" type="image/png" href="images/crystalis.png?v=3" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body data-theme="madoka">
+  <!-- GLOBAL HUD: SOUL GEM METER -->
   <header class="hud">
     <div class="brand">
-      <img src="images/crystalis.png" alt="Soul Gem" class="brand-icon" />
-      <span>MITAKIHARA // TERMINAL</span>
+      <img src="images/crystalis.png" alt="Mitakihara Icon" class="brand-icon" id="soulGemIcon" title="Bấm để xả phép (+15% vẩn đục)" />
+      <h1>MITAKIHARA // TERMINAL</h1>
     </div>
 
-    <div class="hud-right">
-      <div class="gem-wrap">
-        <div class="gem-label">
-          Soul Gem: <strong id="corruptionVal">0%</strong>
-          <span id="gemStatus">(Tinh khiết)</span>
-        </div>
-        <div class="gem-bar">
-          <div class="gem-fill" id="gemFill"></div>
+    <div class="soul-status">
+      <div class="meter-info">
+        <span>Soul Gem: <strong id="corruptionVal">0%</strong> <small id="gemState">(Tinh khiết)</small></span>
+        <div style="display:flex; gap:6px;">
+          <button id="griefSeedBtn" title="Thanh tẩy -50% vẩn đục (Testing: ∞)">
+            ✦ Grief Seed (∞)
+          </button>
+          <button id="resetAllBtn" title="Xóa sạch dữ liệu lưu trên trình duyệt & về mặc định">↻</button>
         </div>
       </div>
-
-      <button class="btn-hud" id="btnGriefSeed" title="Tẩy uế Soul Gem">✦ Grief Seed (∞)</button>
-      <button class="btn-hud btn-icon" id="btnUseMagic" title="Dùng phép (+20% Vẩn đục)">↻</button>
+      <div class="progress-bar">
+        <div class="progress-fill" id="corruptionBar"></div>
+      </div>
     </div>
   </header>
 
+  <!-- NAVIGATION TABS -->
   <nav class="tabs">
-    <button class="tab-btn active" data-tab="handbookTab">1. Cẩm Nang</button>
-    <button class="tab-btn" data-tab="witchTab">2. Phù Thủy &amp; Rune</button>
-    <button class="tab-btn" data-tab="quizTab">3. Bạn Là Ai?</button>
-    <button class="tab-btn" data-tab="exedraTab">4. Exedra Wiki</button>
-    <button class="tab-btn" data-tab="kiokuTab">5. My Kioku Ascensions List</button>
-    <button class="tab-btn mobile-only" data-tab="spotifyTab">6. Nhạc Spotify</button>
+    <button class="tab-btn active" data-tab="timeline">1. Cẩm Nang</button>
+    <button class="tab-btn" data-tab="witch">2. Phù Thủy & Rune</button>
+    <button class="tab-btn" data-tab="game">3. Bạn Là Ai?</button>
+    <button class="tab-btn" data-tab="calc">4. Exedra Wiki</button>
+    <button class="tab-btn" data-tab="kioku">5. My Kioku Ascensions List</button>
+    <button class="tab-btn mobile-only-tab" data-tab="spotifyTab">6. ♫ Spotify</button>
   </nav>
 
-  <main class="container">
-    <!-- TAB 1: CẨM NANG -->
-    <section id="handbookTab" class="tab-panel active">
-      <div class="card">
-        <h2>Cẩm Nang Holy Quintet</h2>
-        <p class="muted">Chọn màu sắc đại diện cho cả trang web &amp; xem hồ sơ chi tiết bên dưới (tự động lưu sau khi F5):</p>
-
-        <div class="theme-grid">
-          <button class="theme-card selected" data-theme-pick="madoka" style="--swatch:#ff7fb8;">
-            <img src="images/madoka.jpg" alt="Madoka" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span class="swatch" style="display:none;"></span>
-            <strong>Madoka Kaname</strong>
-            <small>Hồng Tinh Khiết</small>
-          </button>
-
-          <button class="theme-card" data-theme-pick="homura" style="--swatch:#9b6dff;">
-            <img src="images/homura.jpg" alt="Homura" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span class="swatch" style="display:none;"></span>
-            <strong>Homura Akemi</strong>
-            <small>Tím Bóng Đêm</small>
-          </button>
-
-          <button class="theme-card" data-theme-pick="mami" style="--swatch:#f7c948;">
-            <img src="images/mami.jpg" alt="Mami" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span class="swatch" style="display:none;"></span>
-            <strong>Mami Tomoe</strong>
-            <small>Vàng Hoàng Kim</small>
-          </button>
-
-          <button class="theme-card" data-theme-pick="sayaka" style="--swatch:#4ea8ff;">
-            <img src="images/sayaka.jpg" alt="Sayaka" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span class="swatch" style="display:none;"></span>
-            <strong>Sayaka Miki</strong>
-            <small>Xanh Hải Lưu</small>
-          </button>
-
-          <button class="theme-card" data-theme-pick="kyoko" style="--swatch:#ff4d5a;">
-            <img src="images/kyoko.jpg" alt="Kyoko" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span class="swatch" style="display:none;"></span>
-            <strong>Kyoko Sakura</strong>
-            <small>Đỏ Nhiệt Huyết</small>
-          </button>
-
-          <button class="theme-card" data-theme-pick="nagisa" style="--swatch:#ef7c58;">
-            <img src="images/nagisa.jpg" alt="Nagisa" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span class="swatch" style="display:none;"></span>
-            <strong>Nagisa Momoe</strong>
-            <small>Cam San Hô</small>
-          </button>
-
-          <button class="theme-card" data-theme-pick="selema" style="--swatch:#ebc146;">
-            <img src="images/selema.jpg" alt="Selema Terez" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span class="swatch" style="display:none;"></span>
-            <strong>Selema Terez</strong>
-            <small>Vàng Nghệ</small>
-          </button>
-
-          <button class="theme-card" data-theme-pick="chouka" style="--swatch:#668040;">
-            <img src="images/chouka.jpg" alt="Zi Ding Xiang" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span class="swatch" style="display:none;"></span>
-            <strong>Zi Ding Xiang</strong>
-            <small>Xanh Rêu</small>
-          </button>
-
-          <button class="theme-card" data-theme-pick="wasu" style="--swatch: linear-gradient(135deg, #a60084 0%, #e3b593 100%); --swatch-border: #a60084;">
-            <img src="images/wasu.jpg" alt="Wasu / Marguerite" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span class="swatch" style="display:none;"></span>
-            <strong>Wasu / Marguerite</strong>
-            <small>Tím Hồng – Cam Đào</small>
-          </button>
-
-          <button class="theme-card" data-theme-pick="kyubey" style="--swatch:#e5e5e5;">
-            <img src="images/kyubey.jpg" alt="Kyubey" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <span class="swatch" style="display:none;"></span>
-            <strong>Kyubey</strong>
-            <small>Trắng Khế Ước</small>
-          </button>
-        </div>
-
-        <div id="handbookDetail" class="handbook-detail"></div>
+  <!-- MAIN CONTENT -->
+  <main class="container" id="mainContainer">
+    <!-- TAB 1: HOLY QUINTET THEME SWITCHER & HANDBOOK -->
+    <section id="timeline" class="tab-panel active">
+      <h2>Cẩm Nang Holy Quintet</h2>
+      <p>Chọn màu sắc đại diện cho cả trang web & xem hồ sơ chi tiết bên dưới (tự động lưu sau khi F5):</p>
+      <div class="theme-grid">
+        <button class="theme-card" data-theme-pick="madoka" style="--swatch:#ff7aa2;">
+          <img src="images/madoka.jpg" alt="Madoka" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="swatch" style="display:none;"></span>
+          <strong>Madoka Kaname</strong>
+          <small>Hồng Tinh Khiết</small>
+        </button>
+        <button class="theme-card" data-theme-pick="homura" style="--swatch:#9d65ff;">
+          <img src="images/homura.jpg" alt="Homura" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="swatch" style="display:none;"></span>
+          <strong>Homura Akemi</strong>
+          <small>Tím Bóng Đêm</small>
+        </button>
+        <button class="theme-card" data-theme-pick="mami" style="--swatch:#ffd166;">
+          <img src="images/mami.jpg" alt="Mami" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="swatch" style="display:none;"></span>
+          <strong>Mami Tomoe</strong>
+          <small>Vàng Hoàng Kim</small>
+        </button>
+        <button class="theme-card" data-theme-pick="sayaka" style="--swatch:#4cc9f0;">
+          <img src="images/sayaka.jpg" alt="Sayaka" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="swatch" style="display:none;"></span>
+          <strong>Sayaka Miki</strong>
+          <small>Xanh Hải Lưu</small>
+        </button>
+        <button class="theme-card" data-theme-pick="kyoko" style="--swatch:#ff4d6d;">
+          <img src="images/kyoko.jpg" alt="Kyoko" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="swatch" style="display:none;"></span>
+          <strong>Kyoko Sakura</strong>
+          <small>Đỏ Nhiệt Huyết</small>
+        </button>
+        <button class="theme-card" data-theme-pick="nagisa" style="--swatch:#ef7c58;">
+          <img src="images/nagisa.jpg" alt="Nagisa" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="swatch" style="display:none;"></span>
+          <strong>Nagisa Momoe</strong>
+          <small>Cam San Hô</small>
+        </button>
+        <button class="theme-card" data-theme-pick="selema" style="--swatch:#ebc146;">
+          <img src="images/selema.jpg" alt="Selema Terez" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="swatch" style="display:none;"></span>
+          <strong>Selema Terez</strong>
+          <small>Vàng Nghệ</small>
+        </button>
+        <button class="theme-card" data-theme-pick="chouka" style="--swatch:#668040;">
+          <img src="images/chouka.jpg" alt="Zi Ding Xiang" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="swatch" style="display:none;"></span>
+          <strong>Zi Ding Xiang</strong>
+          <small>Xanh Rêu</small>
+        </button>
+        <button class="theme-card" data-theme-pick="wasu" style="--swatch: linear-gradient(135deg, #a60084 0%, #e3b593 100%); --swatch-border: #a60084;">
+          <img src="images/wasu.jpg" alt="Wasu / Marguerite" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="swatch" style="display:none;"></span>
+          <strong>Wasu / Marguerite</strong>
+          <small>Tím Hồng – Cam Đào</small>
+        </button>
+        <button class="theme-card" data-theme-pick="kyubey" style="--swatch:#e5e5e5;">
+          <img src="images/kyubey.jpg" alt="Kyubey" class="theme-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="swatch" style="display:none;"></span>
+          <strong>Kyubey</strong>
+          <small>Trắng Khế Ước</small>
+        </button>
       </div>
+
+      <hr class="divider" />
+
+      <!-- CẨM NANG HỒ SƠ HOLY QUINTET -->
+      <div id="handbookContainer" class="handbook-card"></div>
     </section>
 
-    <!-- TAB 2: PHÙ THỦY & RUNE -->
-    <section id="witchTab" class="tab-panel">
-      <div class="card">
-        <h2>Trình Dịch Rune Phù Thủy</h2>
-        <p class="muted">Nhập văn bản tiếng Anh (không dấu) để chuyển sang ký tự cổ ngữ Madoka Magica (hoặc ngược lại):</p>
-        <div class="rune-grid">
-          <div class="hb-box">
-            <h4>Văn bản gốc (A-Z)</h4>
-            <textarea id="runeInput" rows="4" placeholder="Ví dụ: Walpurgisnacht is coming..."></textarea>
-          </div>
-          <div class="hb-box">
-            <h4>Bản dịch Rune</h4>
-            <div id="runeOutput" class="rune-output">Nhập chữ ở ô bên trái để xem bản dịch...</div>
-          </div>
+    <!-- TAB 2: WITCH ARCHIVE & 2-WAY RUNE TRANSLATOR -->
+    <section id="witch" class="tab-panel">
+      <div class="rune-header">
+        <h2>Máy Dịch Chữ Rune Cổ (2 Chiều)</h2>
+        <div class="rune-mode-toggle">
+          <button class="mode-btn active" id="modeEncodeBtn" data-mode="encode">Chữ ➔ Rune</button>
+          <button class="mode-btn" id="modeDecodeBtn" data-mode="decode">Rune ➔ Chữ</button>
         </div>
       </div>
-    </section>
 
-    <!-- TAB 3: BẠN LÀ AI? -->
-    <section id="quizTab" class="tab-panel">
-      <div class="card">
-        <h2>Bạn Là Ai Trong Mitakihara?</h2>
-        <p class="muted">Trả lời nhanh câu hỏi để xem Soul Gem của bạn tương đồng với Ma Pháp Thiếu Nữ nào nhất.</p>
-        <div id="quizContainer"></div>
+      <div class="rune-box">
+        <input type="text" id="runeInput" placeholder="Nhập văn bản tiếng Việt không dấu hoặc tiếng Anh..." />
+        <button id="copyRuneBtn" title="Sao chép kết quả">Copy</button>
+        <button id="clearRuneBtn" title="Xóa nhanh">Xóa</button>
       </div>
-    </section>
+      <div class="rune-output" id="runeOutput">✧ ✦ ✧</div>
+      <small id="runeHint">* Chế độ: Chữ thường ➔ Rune cổ • Mỗi 5 ký tự làm Soul Gem đục +5%</small>
 
-    <!-- TAB 4: EXEDRA WIKI -->
-    <section id="exedraTab" class="tab-panel">
-      <div class="card">
-        <h2>Magia Exedra // Công Cụ Tính Sát Thương</h2>
-        <p class="muted">Ước tính sát thương cơ bản nhanh trước khi vào trận:</p>
-        <div class="calc-grid">
-          <label>ATK <input type="number" id="calcAtk" value="3200" /></label>
-          <label>Skill % <input type="number" id="calcSkill" value="240" /></label>
-          <label>Crit DMG % <input type="number" id="calcCrit" value="150" /></label>
-          <label>DEF Enemy <input type="number" id="calcDef" value="1200" /></label>
+      <details class="rune-dict" open>
+        <summary>Bảng chữ cái Rune (A–Z) — Bấm vào ô bất kỳ để chèn nhanh</summary>
+        <div class="rune-dict-grid" id="runeDictGrid"></div>
+      </details>
+
+      <hr class="divider" />
+
+      <div class="archive-header">
+        <div>
+          <h3>Hồ Sơ Phù Thủy (Witch Archive)</h3>
+          <small>Bấm vào từng thẻ để giải mã tên thật & thông tin</small>
         </div>
-        <button class="btn-primary" id="btnCalcDmg">Tính Sát Thương</button>
-        <div id="calcResult" class="calc-result">Kết quả sẽ hiển thị ở đây...</div>
+        <input type="text" id="witchSearch" placeholder="Tìm Phù thủy (vd: Charlotte, Hoa hồng...)" />
       </div>
+
+      <div class="witch-grid" id="witchGrid"></div>
     </section>
 
-    <!-- TAB 5: MY KIOKU -->
-    <section id="kiokuTab" class="tab-panel">
-      <div class="card">
-        <h2>My Kioku Ascensions List</h2>
-        <p class="muted">Danh sách theo dõi đội hình Kioku yêu thích của bạn (Tart, Kyoko,...).</p>
-        <div id="kiokuList" class="kioku-list">
-          <div class="hb-box">Chưa có dữ liệu Kioku được ghim. Bạn có thể mở rộng danh sách này trong <code>app.js</code>.</div>
+    <!-- TAB 3: BẠN SẼ LÀ AI TRONG MADOKA MAGICA? (25 CÂU HỎI) -->
+    <section id="game" class="tab-panel">
+      <div class="quiz-header">
+        <h2>Bạn Sẽ Là Ai Trong Madoka Magica?</h2>
+        <span class="quiz-counter" id="quizCounter">Câu 1 / 25</span>
+      </div>
+
+      <div class="progress-bar quiz-progress">
+        <div class="progress-fill" id="quizProgressBar"></div>
+      </div>
+
+      <div id="quizCard" class="quiz-card">
+        <h3 id="quizQuestionText">Đang tải câu hỏi...</h3>
+        <div id="quizOptions" class="quiz-options"></div>
+
+        <div class="quiz-nav">
+          <button id="quizPrevBtn" disabled>← Câu trước</button>
+          <button id="quizRestartBtn">↻ Làm lại từ đầu</button>
         </div>
       </div>
+
+      <div id="quizResult" class="quiz-result" style="display:none;"></div>
     </section>
 
-    <!-- TAB 6: SPOTIFY (MOBILE ONLY) -->
+    <!-- TAB 4: MAGIA EXEDRA WIKI (WIDE MODE) -->
+    <section id="calc" class="tab-panel calc-panel">
+      <div class="calc-toolbar">
+        <span><strong>📖 Magia Exedra Wiki</strong></span>
+
+        <form id="wikiSearchForm" class="wiki-search">
+          <input type="text" id="wikiQuery" placeholder="Tra nhanh Wiki (vd: Darc, Kyoko)..." />
+          <button type="submit">Tìm ↗</button>
+        </form>
+
+        <a href="https://exedra.wiki/wiki/Magia_Exedra_Wiki" target="_blank" rel="noopener" class="ext-link">
+          Mở tab mới ↗
+        </a>
+      </div>
+
+      <iframe
+        id="exedraFrame"
+        src="https://exedra.wiki/wiki/Magia_Exedra_Wiki"
+        title="Magia Exedra Wiki"
+        class="calc-frame"
+        loading="lazy">
+      </iframe>
+    </section>
+
+    <!-- TAB 5: MY KIOKU ASCENSIONS LIST (TFF TOOLBOX - WIDE MODE) -->
+    <section id="kioku" class="tab-panel calc-panel">
+      <div class="calc-toolbar">
+        <span><strong>✦ My Kioku Ascensions List (TFF's Exedra Toolbox)</strong></span>
+        <a href="https://thefrozenfishy.github.io/exedra-dmg-calc/#/my-kioku" target="_blank" rel="noopener" class="ext-link">
+          Mở tab mới ↗
+        </a>
+      </div>
+
+      <iframe
+        src="https://thefrozenfishy.github.io/exedra-dmg-calc/#/my-kioku"
+        title="My Kioku Ascensions List"
+        class="calc-frame"
+        loading="lazy">
+      </iframe>
+    </section>
+
+    <!-- TAB 6: SPOTIFY (CHỈ HIỆN TRÊN MOBILE) -->
     <section id="spotifyTab" class="tab-panel">
-      <div class="card">
-        <h2>♫ Madoka OST Playlist</h2>
-        <p class="muted">Tự động chuyển sang playlist Phù thủy khi Soul Gem đạt 100% Vẩn đục.</p>
-        <iframe
-          style="border-radius:12px"
-          src="https://open.spotify.com/embed/playlist/2YrDFrNBtIQKAYjRc0DCKs?utm_source=generator&theme=0"
-          width="100%"
-          height="352"
-          frameBorder="0"
-          allowfullscreen=""
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy">
-        </iframe>
-        <div style="margin-top:0.75rem; text-align:right;">
-          <a class="ext-link" href="https://open.spotify.com/playlist/2YrDFrNBtIQKAYjRc0DCKs" target="_blank" rel="noopener noreferrer">
-            Mở trên app Spotify ↗
-          </a>
-        </div>
+      <div class="calc-toolbar">
+        <span><strong>♫ Madoka OST Playlist</strong></span>
+        <a href="https://open.spotify.com/playlist/2YrDFrNBtIQKAYjRc0DCKs" target="_blank" rel="noopener" class="ext-link">
+          Mở trên app Spotify ↗
+        </a>
       </div>
+      <iframe
+        src="https://open.spotify.com/embed/playlist/2YrDFrNBtIQKAYjRc0DCKs?utm_source=generator&theme=0"
+        title="Madoka OST Playlist"
+        width="100%"
+        height="520"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        style="border-radius: 12px;">
+      </iframe>
     </section>
   </main>
 
-  <!-- FLOATING SPOTIFY DOCK (DESKTOP ONLY) -->
-  <aside class="spotify-dock" id="spotifyDock">
-    <div class="spotify-dock-head">
+  <!-- DRAGGABLE & RESIZABLE SPOTIFY MINI WINDOW (DESKTOP) -->
+  <div class="spotify-dock" id="spotifyDock">
+    <div class="spotify-bar" id="spotifyBar" title="Nắm thanh này để kéo thả đi đâu cũng được">
       <span>♫ Madoka OST Playlist</span>
-      <button id="spotifyToggle" title="Thu gọn / Mở rộng">▢</button>
+      <button id="toggleSpotifyBtn" title="Thu gọn / Mở trình phát">_</button>
     </div>
     <iframe
       id="spotifyFrame"
-      style="border-radius:10px"
       src="https://open.spotify.com/embed/playlist/2YrDFrNBtIQKAYjRc0DCKs?utm_source=generator&theme=0"
-      width="100%"
-      height="152"
-      frameBorder="0"
+      frameborder="0"
       allowfullscreen=""
       allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
       loading="lazy">
     </iframe>
-  </aside>
+    <div class="spotify-resize-handle" id="spotifyResizeHandle" title="Kéo góc này để phóng to / thu nhỏ"></div>
+  </div>
 
   <script src="app.js"></script>
 </body>
