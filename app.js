@@ -122,14 +122,21 @@ const handbookData = {
   },
   kyubey: {
     name: 'Kyubey (キュゥべえ)',
-    role: 'Incubator',
-    age: '',
-    school: '',
-    soulGem: '',
-    personality: '',
-    variants: [],
-    combat: '',
-    relations: []
+    role: 'Sứ giả của Ma Pháp — Ban tặng điều ước và dẫn dắt các cô gái trở thành Ma Pháp Thiếu Nữ để bảo vệ thế giới khỏi Phù thủy.',
+    age: 'Sinh vật nhỏ bí ẩn giống mèo, lông trắng mắt đỏ',
+    school: 'Xuất hiện quanh các cô gái tiềm năng tại Mitakihara',
+    soulGem: 'Không có (giúp các cô gái tạo ra Soul Gem từ điều ước)',
+    personality: 'Hiền lành, lịch sự, luôn nói chuyện nhẹ nhàng và tận tình giúp đỡ mọi người. Thích tắm nước nóng và ăn đồ ăn của con người.',
+    variants: [
+      'Dáng vẻ nhỏ nhắn, đáng yêu với 4 tai (1 cặp tai mèo, 1 cặp tai thỏ dài có vòng vàng) và chiếc đuôi bông xù.'
+    ],
+    combat: 'Giao tiếp bằng thần giao cách cảm, tàng hình trước người thường, dịch chuyển tức thời, ban điều ước và thu thập Grief Seed sau mỗi trận chiến.',
+    relations: [
+      'Madoka Kaname: Người bạn nhỏ luôn đồng hành và mong muốn giúp Madoka tìm ra điều ước ý nghĩa nhất.',
+      'Sayaka Miki: Rất thân thiết và được Sayaka yêu quý, bảo vệ.',
+      'Mami Tomoe: Bạn đồng hành ăn ý, luôn sát cánh hỗ trợ Mami trong các trận chiến.',
+      'Homura Akemi: Không hiểu vì sao Homura luôn đề phòng và muốn xua đuổi mình.'
+    ]
   }
 };
 
@@ -195,7 +202,20 @@ const witchHandbookData = {
   selema: { name: 'Selema Terez (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
   chouka: { name: 'Shi Chouka (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
   wasu:   { name: 'Wasu / Marguerite (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
-  kyubey: { name: 'Kyubey', role: 'Incubator', nature: '', danger: '', cause: '', power: '', defeat: [] }
+  kyubey: {
+    name: 'Kyubey (インキュベーター)',
+    role: 'Kẻ Thu Hoạch Năng Lượng — "Dù cô có chết đi, chỉ cần một bản thể khác bước ra là đủ."',
+    nature: 'Incubator (Sinh vật ngoài hành tinh không có cảm xúc, không phải Phù thủy)',
+    danger: 'Thao túng ở quy mô vũ trụ. Mọi hành vi tàn nhẫn đều không xuất phát từ ác ý mà chỉ vì hiệu suất tối đa để chống lại entropy và ngăn chặn Cái chết nhiệt (Heat Death) của vũ trụ.',
+    cause: 'Cố tình lược bỏ các sự thật gây sang chấn khi lập khế ước: biến cơ thể các cô gái thành "vỏ rỗng" bằng cách tách linh hồn vào Soul Gem, và để mặc họ tuyệt vọng hóa Phù thủy vì năng lượng sinh ra lúc đó là lớn nhất.',
+    power: 'Sở hữu mạng lưới bản thể vô hạn (Hive Mind / Replication — chết lại có con khác thay thế và ăn xác cũ), kích thích cảm giác đau trực tiếp qua Soul Gem, và công nghệ ngoài hành tinh (Inhibition Field trong Rebellion).',
+    defeat: [
+      'Madoka Kaname: Mục tiêu tiềm năng lớn nhất; bị Madoka căm ghét khi sự thật phơi bày.',
+      'Homura Akemi: Kẻ thù không đội trời chung xuyên suốt mọi vòng lặp thời gian vì Homura luôn tìm cách giết nó.',
+      'Mami Tomoe: Chỉ thân thiết với nó chừng nào cô còn chưa biết sự thật tàn khốc về Soul Gem.',
+      'Sayaka Miki: Từ quý mến chuyển sang thù địch đến mức từng dùng kiếm đâm nó.'
+    ]
+  }
 };
 
 let corruption = Number(localStorage.getItem('madoka_corruption')) || 0;
@@ -219,11 +239,18 @@ function toRuneText(str) {
 function renderHandbook(themeKey) {
   const box = document.getElementById('handbookContainer');
   if (!box) return;
-  if (corruption >= 100 && themeKey !== 'kyubey') {
+  if (corruption >= 100) {
     const w = witchHandbookData[themeKey];
     if (!w) return;
 
     const isNagisaWitch = themeKey === 'nagisa';
+    const isKyubey = themeKey === 'kyubey';
+    const avatarSrc = isKyubey ? 'images/kyubey.jpg' : `images/doppel-${themeKey}.png`;
+    const defeatTitle = isKyubey ? 'Mối quan hệ thật sự với Holy Quintet' : 'Cách đánh bại &amp; Khắc chế';
+    const statusText = isKyubey ? 'Incubator (Lộ nguyên hình)' : 'Đã hóa Phù thủy (Witch)';
+    const causeTitle = isKyubey ? 'Bí mật bị che giấu' : 'Nguyên nhân hóa Witch';
+    const powerTitle = isKyubey ? 'Sức mạnh &amp; Công nghệ' : 'Sức mạnh &amp; Chức năng';
+
     const witchImgHtml = isNagisaWitch
       ? `
         <div class="witch-flip-wrap" id="nagisaWitchFlip" title="Bấm để chuyển đổi Form 1 / Form 2">
@@ -231,26 +258,28 @@ function renderHandbook(themeKey) {
           <small class="witch-flip-hint">↻ Bấm vào hình để đổi Form (1 / 2)</small>
         </div>
       `
-      : `<img src="images/${themeKey}-witch.webp" alt="Phù thủy ${w.name}" class="hb-full-img" onerror="this.onerror=null; this.src='images/sorry-madoka.webp';" />`;
+      : isKyubey
+        ? `<img src="images/full-kyubey.webp" alt="Kyubey" class="hb-full-img" onerror="this.onerror=null; this.src='images/kyubey.jpg';" />`
+        : `<img src="images/${themeKey}-witch.webp" alt="Phù thủy ${w.name}" class="hb-full-img" onerror="this.onerror=null; this.src='images/sorry-madoka.webp';" />`;
 
     box.innerHTML = `
       <div class="hb-header">
         <div class="hb-title-group">
-          <img src="images/doppel-${themeKey}.png" alt="${w.name}" class="hb-avatar" onerror="this.style.display='none';" />
+          <img src="${avatarSrc}" alt="${w.name}" class="hb-avatar" onerror="this.style.display='none';" />
           <div><h3>${w.name}</h3><small>${w.role}</small></div>
         </div>
         <img src="images/exedra-icon.png" alt="Grief Seed" class="hb-soulgem-img" title="Grief Seed" onerror="this.style.display='none';" />
       </div>
       <div class="hb-main-layout">
         <div class="hb-info-left">
-          <div class="hb-box"><h4>Bản chất &amp; Phân loại</h4><p>• <strong>Bản chất:</strong> ${w.nature}</p><p>• <strong>Trạng thái:</strong> Đã hóa Phù thủy (Witch)</p></div>
+          <div class="hb-box"><h4>Bản chất &amp; Phân loại</h4><p>• <strong>Bản chất:</strong> ${w.nature}</p><p>• <strong>Trạng thái:</strong> ${statusText}</p></div>
           <div class="hb-box"><h4>Độ nguy hiểm</h4><p>${w.danger}</p></div>
-          <div class="hb-box"><h4>Nguyên nhân hóa Witch</h4><p>${w.cause}</p></div>
-          <div class="hb-box"><h4>Sức mạnh &amp; Chức năng</h4><p>${w.power}</p></div>
+          <div class="hb-box"><h4>${causeTitle}</h4><p>${w.cause}</p></div>
+          <div class="hb-box"><h4>${powerTitle}</h4><p>${w.power}</p></div>
         </div>
         <div class="hb-char-right">${witchImgHtml}</div>
       </div>
-      <div class="hb-box hb-relations"><h4>Cách đánh bại &amp; Khắc chế</h4><ul>${w.defeat.map(i => `<li>${i}</li>`).join('')}</ul></div>
+      <div class="hb-box hb-relations"><h4>${defeatTitle}</h4><ul>${w.defeat.map(i => `<li>${i}</li>`).join('')}</ul></div>
     `;
 
     const flipWrap = document.getElementById('nagisaWitchFlip');
@@ -298,6 +327,7 @@ function renderHandbook(themeKey) {
     <div class="hb-box hb-relations"><h4>Mối quan hệ đối với Holy Quintet</h4><ul>${d.relations.map(r => `<li>${r}</li>`).join('')}</ul></div>
   `;
 }
+
 const themeCardMeta = {
   madoka: {
     normalName: 'Madoka Kaname', normalSub: 'Hồng Tinh Khiết',
