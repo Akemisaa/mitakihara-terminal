@@ -205,69 +205,34 @@ function toRuneText(str) {
 }
 
 function renderHandbook(themeKey) {
-  const box = document.getElementById('handbookDetail');
+  const box = document.getElementById('handbookContainer');
   if (!box) return;
-
-  const isWitchMode = corruption >= 100;
-
-  if (isWitchMode) {
+  if (corruption >= 100) {
     const w = witchHandbookData[themeKey];
     if (!w) return;
-
-    const isNagisaWitch = themeKey === 'nagisa';
-    const witchImgHtml = isNagisaWitch
-      ? `
-        <div class="witch-flip-wrap" id="nagisaWitchFlip" title="Bấm để chuyển đổi Form 1 / Form 2">
-          <img src="images/nagisa-witch-1.webp" alt="Charlotte Form 1" class="hb-full-img" id="nagisaWitchImg" data-form="1" />
-          <small class="witch-flip-hint">↻ Bấm vào hình để đổi Form (1 / 2)</small>
-        </div>
-      `
-      : `<img src="images/${themeKey}-witch.webp" alt="Phù thủy ${w.name}" class="hb-full-img" onerror="this.onerror=null; this.src='images/sorry-madoka.webp';" />`;
-
     box.innerHTML = `
       <div class="hb-header">
         <div class="hb-title-group">
           <img src="images/doppel-${themeKey}.png" alt="${w.name}" class="hb-avatar" onerror="this.style.display='none';" />
           <div><h3>${w.name}</h3><small>${w.role}</small></div>
         </div>
+        <img src="images/exedra-icon.png" alt="Grief Seed" class="hb-soulgem-img" title="Grief Seed" onerror="this.style.display='none';" />
       </div>
       <div class="hb-main-layout">
         <div class="hb-info-left">
-          <div class="hb-box"><h4>Bản chất &amp; Mức độ nguy hiểm</h4><p><strong>Bản chất:</strong> ${w.nature}</p><p><strong>Độ nguy hiểm:</strong> ${w.danger}</p></div>
-          <div class="hb-box"><h4>Nguyên nhân biến đổi</h4><p>${w.cause}</p></div>
-          <div class="hb-box"><h4>Sức mạnh &amp; Kết giới (Labyrinth)</h4><p>${w.power}</p></div>
-          <div class="hb-box"><h4>Cách đánh bại</h4><ul>${w.defeat.map(item => `<li>${item}</li>`).join('')}</ul></div>
+          <div class="hb-box"><h4>Bản chất & Phân loại</h4><p>• <strong>Bản chất:</strong> ${w.nature}</p><p>• <strong>Trạng thái:</strong> Đã hóa Phù thủy (Witch)</p></div>
+          <div class="hb-box"><h4>Độ nguy hiểm</h4><p>${w.danger}</p></div>
+          <div class="hb-box"><h4>Nguyên nhân hóa Witch</h4><p>${w.cause}</p></div>
+          <div class="hb-box"><h4>Sức mạnh & Chức năng</h4><p>${w.power}</p></div>
         </div>
-        <div class="hb-char-right">${witchImgHtml}</div>
+        <div class="hb-char-right"><img src="images/${themeKey}-witch.webp" alt="Phù thủy ${w.name}" class="hb-full-img" onerror="this.style.display='none';" /></div>
       </div>
+      <div class="hb-box hb-relations"><h4>Cách đánh bại & Khắc chế</h4><ul>${w.defeat.map(i => `<li>${i}</li>`).join('')}</ul></div>
     `;
-
-    const flipWrap = document.getElementById('nagisaWitchFlip');
-    if (flipWrap) {
-      flipWrap.addEventListener('click', () => {
-        const img = document.getElementById('nagisaWitchImg');
-        const hint = flipWrap.querySelector('.witch-flip-hint');
-        const isForm1 = img.getAttribute('data-form') === '1';
-
-        flipWrap.classList.add('flipping');
-        setTimeout(() => {
-          img.src = isForm1 ? 'images/nagisa-witch-2.webp' : 'images/nagisa-witch-1.webp';
-          img.setAttribute('data-form', isForm1 ? '2' : '1');
-          if (hint) {
-            hint.textContent = isForm1
-              ? '↻ Bấm vào hình để đổi Form (2 / 2)'
-              : '↻ Bấm vào hình để đổi Form (1 / 2)';
-          }
-          flipWrap.classList.remove('flipping');
-        }, 150);
-      });
-    }
     return;
   }
-
   const d = handbookData[themeKey];
   if (!d) return;
-
   box.innerHTML = `
     <div class="hb-header">
       <div class="hb-title-group">
@@ -280,10 +245,10 @@ function renderHandbook(themeKey) {
       <div class="hb-info-left">
         <div class="hb-box"><h4>Thông tin cơ bản</h4><p>• <strong>Tuổi:</strong> ${d.age}</p><p>• <strong>Trường / Thành phố:</strong> ${d.school}</p><p>• <strong>Soul Gem:</strong> ${d.soulGem}</p></div>
         <div class="hb-box"><h4>Tính cách</h4><p>${d.personality}</p></div>
-        <div class="hb-box"><h4>Các biến thể &amp; Hình thái</h4><ul>${d.variants.map(v => `<li>${v}</li>`).join('')}</ul></div>
+        <div class="hb-box"><h4>Các biến thể & Hình thái</h4><ul>${d.variants.map(v => `<li>${v}</li>`).join('')}</ul></div>
         <div class="hb-box"><h4>Sức mạnh thực chiến</h4><p>${d.combat}</p></div>
       </div>
-      <div class="hb-char-right"><img src="images/full-${themeKey}.webp" alt="Minh họa ${d.name}" class="hb-full-img" onerror="this.onerror=null; this.src='images/sorry-madoka.webp';" /></div>
+      <div class="hb-char-right"><img src="images/full-${themeKey}.webp" alt="Minh họa ${d.name}" class="hb-full-img" onerror="this.style.display='none';" /></div>
     </div>
     <div class="hb-box hb-relations"><h4>Mối quan hệ đối với Holy Quintet</h4><ul>${d.relations.map(r => `<li>${r}</li>`).join('')}</ul></div>
   `;
