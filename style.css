@@ -10,6 +10,28 @@
 [data-theme="mami"]   { --accent: #ffd166; --gem: #f4a261; }
 [data-theme="sayaka"] { --accent: #4cc9f0; --gem: #4361ee; }
 [data-theme="kyoko"]  { --accent: #ff4d6d; --gem: #c9184a; }
+[data-theme="nagisa"] { --accent: #ef7c58; --gem: #d95d39; }
+[data-theme="selema"] { --accent: #ebc146; --gem: #c99d24; }
+[data-theme="chouka"] { --accent: #668040; --gem: #4a6029; }
+[data-theme="wasu"] {
+  --accent: #a60084;
+  --gem: linear-gradient(90deg, #a60084, #e3b593);
+}
+[data-theme="kyubey"] { --accent: #e5e5e5; --gem: #ff4d6d; }
+
+/* Gradient pha 2 màu cho thẻ Wasu / Marguerite */
+.theme-card[data-theme-pick="wasu"] .swatch {
+  background: linear-gradient(135deg, #a60084 0%, #e3b593 100%);
+  box-shadow: 0 0 10px rgba(166, 0, 132, 0.7), 0 0 14px rgba(227, 181, 147, 0.55);
+}
+
+.theme-card[data-theme-pick="wasu"].selected {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#17131e, #17131e) padding-box,
+    linear-gradient(135deg, #a60084 0%, #e3b593 100%) border-box;
+  box-shadow: 0 0 12px rgba(166, 0, 132, 0.5), 0 0 16px rgba(227, 181, 147, 0.4);
+}
 
 body.witch-mode {
   --bg: #08040a;
