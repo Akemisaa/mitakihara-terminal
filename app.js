@@ -68,7 +68,7 @@ const handbookData = {
     variants: ['Magical Girl (Dạng gốc — Ngọn giáo xích)', 'Rosso Fantasma (Phép ảo ảnh phân thân trước khi tự phong ấn)', 'Ophelia (Hình thái Phù thủy Vũ Công)'],
     combat: 'Sức tấn công cận chiến và tầm trung linh hoạt bằng ngọn giáo xích có thể kéo dài, phân đốt và tạo rào chắn phép thuật. Kinh nghiệm thực chiến dày dạn bậc nhất.',
     relations: ['Sayaka Miki: Người bạn đặc biệt nhất khiến Kyoko thay đổi cách nhìn về thế giới.', 'Mami Tomoe: Từng là đồng đội gắn bó nhất thuở mới làm Ma pháp thiếu nữ.', 'Homura Akemi: Hợp tác ăn ý và tôn trọng sự thực tế của nhau.', 'Madoka Kaname: Thấy Madoka hơi ngây thơ nhưng vẫn đối xử rất tốt.']
-  }
+  },
   nagisa: {
     name: 'Nagisa Momoe (百江・なぎさ)',
     role: 'Điều ước: "..."',
@@ -171,7 +171,7 @@ const witchHandbookData = {
     cause: 'Xuất hiện khi Kyoko rơi vào tuyệt vọng sâu sắc sau bi kịch gia đình và cảm thấy mọi nỗ lực đều vô nghĩa.',
     power: 'Chiến đấu với phong thái vũ điệu rực lửa cùng ngọn giáo dài trong giáo đường đổ nát chìm trong lửa đỏ.',
     defeat: ['Duy trì khoảng cách an toàn vì phạm vi quét thương rất rộng.', 'Phá hủy các ảo ảnh phân thân trước khi dồn sát thương vào bản thể chính.']
-  }
+  },
   nagisa: { name: 'Charlotte / Bebe', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
   selema: { name: 'Selema Terez (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
   chouka: { name: 'Shi Chouka (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
@@ -267,7 +267,7 @@ const themeCardMeta = {
   kyoko: {
     normalName: 'Kyoko Sakura', normalSub: 'Đỏ Nhiệt Huyết',
     witchName: 'Ophelia', witchSub: 'Đỏ Tự Mâu Thuẫn'
-  }
+  },
   nagisa: { normalName: 'Nagisa Momoe', normalSub: 'Cam San Hô', witchName: 'Charlotte', witchSub: 'Cam Cố Chấp' },
   selema: { normalName: 'Selema Terez', normalSub: 'Vàng Nghệ', witchName: 'Selema Terez', witchSub: 'Vàng Nghệ' },
   chouka: { normalName: 'Zi Ding Xiang', normalSub: 'Xanh Rêu', witchName: 'Zi Ding Xiang', witchSub: 'Xanh Rêu' },
