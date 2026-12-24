@@ -70,15 +70,22 @@ const handbookData = {
     relations: ['Sayaka Miki: Người bạn đặc biệt nhất khiến Kyoko thay đổi cách nhìn về thế giới.', 'Mami Tomoe: Từng là đồng đội gắn bó nhất thuở mới làm Ma pháp thiếu nữ.', 'Homura Akemi: Hợp tác ăn ý và tôn trọng sự thực tế của nhau.', 'Madoka Kaname: Thấy Madoka hơi ngây thơ nhưng vẫn đối xử rất tốt.']
   },
   nagisa: {
-    name: 'Nagisa Momoe (百江・なぎさ)',
-    role: 'Điều ước: "..."',
-    age: '',
-    school: '',
-    soulGem: '',
-    personality: '',
-    variants: [],
-    combat: '',
-    relations: []
+    name: 'Nagisa Momoe (百江 なぎさ)',
+    role: 'Điều ước: "Ăn một miếng bánh phô mai cùng mẹ lần cuối" (bản Rebellion / Movie 3)',
+    age: 'Khoảng 9–10 tuổi (Học sinh tiểu học)',
+    school: 'Không rõ (Chủ yếu ở cùng Mami Tomoe)',
+    soulGem: 'Trắng / Vàng kem — Nằm ở ngực (bản gốc) hoặc ẩn dưới lớp áo',
+    personality: 'Thường ngày trẻ con, lém lỉnh, vui vẻ, hay pha trò nhưng thực ra lại rất tinh tế và sâu sắc hơn vẻ ngoài; cách nói chuyện khá lưu loát, trịnh trọng. Khi ở dạng Bebe lại càng năng động, thích nhảy nhót và dễ hoảng loạn khi nghĩ đến chuyện bị biến thành phô mai. Ở cả hai dạng đều giàu năng lượng, nói nhiều và đôi khi hơi đãng trí, ngơ ngác.',
+    variants: [
+      'Thường phục (Walpurgisnacht Rising): Tóc giữ 2 chùm nhỏ, nửa dưới buộc 2 đuôi ngựa lớn bằng dây hạt. Mặc váy mini hai dây (kiểu yếm) có chấm bi phía dưới, thắt nơ ở eo, khoác ngoài áo sơ mi trắng tay dài, đi quần tất nâu ngang gối và giày đỏ trơn.',
+      'Dạng Ma Pháp Thiếu Nữ (Walpurgisnacht Rising): Bỏ 2 chùm nhỏ, chia tóc thành 4 đuôi ngựa (2 chùm sau dài buộc 1 dây, 2 chùm trước dạng bong bóng chia 4 đoạn với 3 dây buộc và 1 chiếc nơ ở giữa). Mũ bỏ tua rua/quả bông; áo choàng ngắn bớt phía sau và có hàng cúc trước ngực; váy cam 2 lớp có 1 sọc nâu mảnh và bèo trắng; tất dài có 2 nơ trắng nhỏ mỗi bên, đi bốt nâu cổ thấp viền lông.'
+    ],
+    combat: 'Sau khi gia nhập Quy luật của Vòng lặp (Law of Cycles), Nagisa có thể tự do chuyển đổi giữa dạng Phù thủy và dạng con người. Cô sử dụng kèn trumpet để bắn ra các bong bóng cực mạnh, đủ sức làm nứt cả Kết giới (Labyrinth) của Phù thủy, đồng thời có thể triệu hồi hai thuộc hạ (Familiars) là Pyotr và Polina. Bản thân chiếc kèn trumpet cũng mang ý nghĩa giúp Nagisa trở nên "quyết đoán và tham lam hơn", xuất phát từ sự hối hận khi trước đây cô chỉ ước một miếng bánh phô mai duy nhất.',
+    relations: [
+      'Mami Tomoe: Sống chung và được Mami chăm sóc như em gái; thường đi cùng nhau trong cả sinh hoạt lẫn chiến đấu.',
+      'Madoka Kaname (Ultimate Madoka): Được Madoka giải thoát khỏi số phận Phù thủy và làm sứ giả hỗ trợ trong Rebellion.',
+      'Sayaka Miki: Cùng đóng vai trò trợ thủ cho Madoka trong thế giới Labyrinth của Homura.'
+    ]
   },
   selema: {
     name: 'Selema Terez (セルマ・テレーゼ)',
