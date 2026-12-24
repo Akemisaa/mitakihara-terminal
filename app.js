@@ -239,7 +239,7 @@ function renderHandbook(themeKey) {
         <img src="images/${themeKey}.jpg" alt="${d.name}" class="hb-avatar" onerror="this.style.display='none';" />
         <div><h3>${d.name}</h3><small>${d.role}</small></div>
       </div>
-      <img src="images/soulgem-${themeKey}.png" alt="Soul Gem ${themeKey}" class="hb-soulgem-img" title="Soul Gem của ${d.name}" onerror="this.style.display='none';" />
+      <img src="images/soulgem-${themeKey}.png" alt="Soul Gem ${themeKey}" class="hb-soulgem-img" title="Soul Gem của ${d.name}" onerror="this.onerror=null; this.src='images/sorry-madoka.webp'; this.title='Chưa có dữ liệu Soul Gem';" />
     </div>
     <div class="hb-main-layout">
       <div class="hb-info-left">
