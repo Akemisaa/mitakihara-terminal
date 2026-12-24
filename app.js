@@ -219,7 +219,7 @@ function toRuneText(str) {
 function renderHandbook(themeKey) {
   const box = document.getElementById('handbookContainer');
   if (!box) return;
-  if (corruption >= 100) {
+  if (corruption >= 100 && themeKey !== 'kyubey') {
     const w = witchHandbookData[themeKey];
     if (!w) return;
 
@@ -372,7 +372,7 @@ function updateSoulGem(delta) {
     const title = card.querySelector('strong');
     const sub = card.querySelector('small');
 
-    if (img) img.src = isWitchMode ? `images/doppel-${key}.png` : `images/${key}.jpg`;
+    if (img) img.src = (isWitchMode && key !== 'kyubey') ? `images/doppel-${key}.png` : `images/${key}.jpg`;
     if (title) title.textContent = isWitchMode ? meta.witchName : meta.normalName;
     if (sub) sub.textContent = isWitchMode ? meta.witchSub : meta.normalSub;
   });
