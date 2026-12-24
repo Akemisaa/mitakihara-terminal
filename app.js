@@ -260,6 +260,22 @@ function updateSoulGem(delta) {
     if (title) title.textContent = isWitchMode ? meta.witchName : meta.normalName;
     if (sub) sub.textContent = isWitchMode ? meta.witchSub : meta.normalSub;
   });
+  const spotifyNormalUrl = 'https://open.spotify.com/embed/playlist/2YrDFrNBtIQKAYjRc0DCKs?utm_source=generator&theme=0';
+  const spotifyWitchUrl  = 'https://open.spotify.com/embed/playlist/5m6YBv06XRGByqt0q2IsIK?utm_source=generator&theme=0';
+  const targetSpotifyUrl = corruption >= 100 ? spotifyWitchUrl : spotifyNormalUrl;
+
+  // Đổi cả iframe Desktop (#spotifyFrame) lẫn iframe Tab 6 Mobile (#spotifyTab iframe)
+  document.querySelectorAll('#spotifyFrame, #spotifyTab iframe').forEach(frame => {
+    if (frame.src !== targetSpotifyUrl) {
+      frame.src = targetSpotifyUrl;
+    }
+  });
+  const spotifyTabLink = document.querySelector('#spotifyTab .ext-link');
+  if (spotifyTabLink) {
+    spotifyTabLink.href = corruption >= 100
+      ? 'https://open.spotify.com/playlist/5m6YBv06XRGByqt0q2IsIK'
+      : 'https://open.spotify.com/playlist/2YrDFrNBtIQKAYjRc0DCKs';
+  }
   renderHandbook(document.body.getAttribute('data-theme') || 'madoka');
 }
 
