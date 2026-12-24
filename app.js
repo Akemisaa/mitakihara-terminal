@@ -15,7 +15,7 @@ function playTone(freq, duration = 0.08, type = 'sine', volume = 0.06) {
 
 const handbookData = {
   madoka: {
-    name: 'Madoka Kaname (鹿目 まどか)',
+    name: 'Madoka Kaname (鹿目・まどか)',
     role: 'Điều ước: "Xóa bỏ mọi Phù thủy trước khi chúng được sinh ra, ở mọi vũ trụ quá khứ và tương lai."',
     age: '14 tuổi (Học sinh lớp 8 / năm 2 Trung học cơ sở)',
     school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
@@ -26,7 +26,7 @@ const handbookData = {
     relations: ['Homura Akemi: Người bạn bí ẩn luôn bảo vệ cô bằng mọi giá; về sau trở thành sợi dây gắn kết sâu sắc nhất.', 'Sayaka Miki: Bạn thân từ nhỏ, luôn thấu hiểu và đồng hành cùng nhau ở trường.', 'Mami Tomoe: Tiền bối đáng kính mà Madoka rất ngưỡng mộ.', 'Kyoko Sakura: Ban đầu có chút dè dặt nhưng nhanh chóng tin tưởng khi thấy sự chân thành của Kyoko.']
   },
   homura: {
-    name: 'Homura Akemi (暁美 ほむら)',
+    name: 'Homura Akemi (暁美・ほむら)',
     role: 'Điều ước: "Gặp lại Madoka một lần nữa và trở thành người bảo vệ cậu ấy."',
     age: '14 tuổi (Học sinh lớp 8, thực tế đã lặp qua hàng chục vòng lặp thời gian)',
     school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
@@ -37,7 +37,7 @@ const handbookData = {
     relations: ['Madoka Kaname: Lý do duy nhất khiến Homura lặp lại thời gian không ngừng nghỉ.', 'Mami Tomoe: Thường xuyên bất đồng quan điểm chiến đấu nhưng vẫn tôn trọng thực lực của nhau.', 'Sayaka Miki: Luôn đối đầu gay gắt về lý tưởng và sự tin tưởng.', 'Kyoko Sakura: Đồng minh thực dụng tốt nhất — cả hai dễ hợp tác vì đều nhìn thẳng vào sự thật.']
   },
   mami: {
-    name: 'Mami Tomoe (巴 マミ)',
+    name: 'Mami Tomoe (巴・マミ)',
     role: 'Điều ước: "Cứu lấy mạng sống của chính mình!" (sau vụ tai nạn xe hơi cùng gia đình)',
     age: '15 tuổi (Học sinh lớp 9 / năm 3 Trung học cơ sở)',
     school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
@@ -48,7 +48,7 @@ const handbookData = {
     relations: ['Madoka & Sayaka: Rất yêu quý và nhiệt tình dẫn dắt cả hai như những hậu bối thân thiết.', 'Homura Akemi: Cảnh giác và từng xem Homura là mối đe dọa do không hiểu rõ mục đích.', 'Kyoko Sakura: Từng là tiền bối — hậu bối rất thân thiết trước khi cả hai rạn nứt vì khác biệt quan điểm săn Phù thủy.']
   },
   sayaka: {
-    name: 'Sayaka Miki (美樹 さやか)',
+    name: 'Sayaka Miki (美樹・さやか)',
     role: 'Điều ước: "Chữa lành hoàn toàn bàn tay của Kamijo Kyosuke để cậu ấy có thể chơi violin trở lại."',
     age: '14 tuổi (Học sinh lớp 8 / năm 2 Trung học cơ sở)',
     school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
@@ -59,7 +59,7 @@ const handbookData = {
     relations: ['Madoka Kaname: Bạn thân nhất, luôn bảo vệ Madoka hết mình.', 'Mami Tomoe: Rất kính trọng phong thái chính nghĩa của tiền bối.', 'Kyoko Sakura: Từ kẻ thù không đội trời chung trở thành cặp bạn thân thấu hiểu nhau sâu sắc.', 'Homura Akemi: Thường xuyên nghi ngờ và va chạm gay gắt.']
   },
   kyoko: {
-    name: 'Kyoko Sakura (佐倉 杏子)',
+    name: 'Kyoko Sakura (佐倉・杏子)',
     role: 'Điều ước: "Khiến mọi người chịu lắng nghe những lời giảng đạo của cha mình."',
     age: '14–15 tuổi (Bỏ học giữa chừng, sống tự lập)',
     school: 'Từng sống tại thành phố Kazamino • Sau đó đến Mitakihara',
@@ -68,6 +68,61 @@ const handbookData = {
     variants: ['Magical Girl (Dạng gốc — Ngọn giáo xích)', 'Rosso Fantasma (Phép ảo ảnh phân thân trước khi tự phong ấn)', 'Ophelia (Hình thái Phù thủy Vũ Công)'],
     combat: 'Sức tấn công cận chiến và tầm trung linh hoạt bằng ngọn giáo xích có thể kéo dài, phân đốt và tạo rào chắn phép thuật. Kinh nghiệm thực chiến dày dạn bậc nhất.',
     relations: ['Sayaka Miki: Người bạn đặc biệt nhất khiến Kyoko thay đổi cách nhìn về thế giới.', 'Mami Tomoe: Từng là đồng đội gắn bó nhất thuở mới làm Ma pháp thiếu nữ.', 'Homura Akemi: Hợp tác ăn ý và tôn trọng sự thực tế của nhau.', 'Madoka Kaname: Thấy Madoka hơi ngây thơ nhưng vẫn đối xử rất tốt.']
+  }
+  nagisa: {
+    name: 'Nagisa Momoe (百江・なぎさ)',
+    role: 'Điều ước: "..."',
+    age: '',
+    school: '',
+    soulGem: '',
+    personality: '',
+    variants: [],
+    combat: '',
+    relations: []
+  },
+  selema: {
+    name: 'Selema Terez (セルマ・テレーゼ)',
+    role: 'Điều ước: "..."',
+    age: '',
+    school: '',
+    soulGem: '',
+    personality: '',
+    variants: [],
+    combat: '',
+    relations: []
+  },
+  chouka: {
+    name: 'Shi Chouka / Zi Ding Xiang (し・ちょうか / 紫・丁香)',
+    role: 'Điều ước: "..."',
+    age: '',
+    school: '',
+    soulGem: '',
+    personality: '',
+    variants: [],
+    combat: '',
+    relations: []
+  },
+  wasu: {
+    name: 'Wasu / Marguerite (ワス / マルグリート)',
+    role: 'Điều ước: "..."',
+    age: '',
+    school: '',
+    soulGem: '',
+    personality: '',
+    variants: [],
+    combat: '',
+    relations: []
+  },
+  kyubey: {
+    name: 'Kyubey (キュゥべえ)',
+    role: 'Incubator',
+    age: '',
+    school: '',
+    soulGem: '',
+    personality: '',
+    variants: [],
+    combat: '',
+    relations: []
   }
 };
 
@@ -117,6 +172,11 @@ const witchHandbookData = {
     power: 'Chiến đấu với phong thái vũ điệu rực lửa cùng ngọn giáo dài trong giáo đường đổ nát chìm trong lửa đỏ.',
     defeat: ['Duy trì khoảng cách an toàn vì phạm vi quét thương rất rộng.', 'Phá hủy các ảo ảnh phân thân trước khi dồn sát thương vào bản thể chính.']
   }
+  nagisa: { name: 'Charlotte / Bebe', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
+  selema: { name: 'Selema Terez (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
+  chouka: { name: 'Shi Chouka (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
+  wasu:   { name: 'Wasu / Marguerite (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
+  kyubey: { name: 'Kyubey', role: 'Incubator', nature: '', danger: '', cause: '', power: '', defeat: [] }
 };
 
 let corruption = Number(localStorage.getItem('madoka_corruption')) || 0;
@@ -208,6 +268,11 @@ const themeCardMeta = {
     normalName: 'Kyoko Sakura', normalSub: 'Đỏ Nhiệt Huyết',
     witchName: 'Ophelia', witchSub: 'Đỏ Tự Mâu Thuẫn'
   }
+  nagisa: { normalName: 'Nagisa Momoe', normalSub: 'Cam San Hô', witchName: 'Charlotte', witchSub: 'Cam Cố Chấp' },
+  selema: { normalName: 'Selema Terez', normalSub: 'Vàng Nghệ', witchName: 'Selema Terez', witchSub: 'Vàng Nghệ' },
+  chouka: { normalName: 'Zi Ding Xiang', normalSub: 'Xanh Rêu', witchName: 'Zi Ding Xiang', witchSub: 'Xanh Rêu' },
+  wasu:   { normalName: 'Wasu / Marguerite', normalSub: 'Tím Hồng – Cam Đào', witchName: 'Wasu / Marguerite', witchSub: 'Tím Hồng – Cam Đào' },
+  kyubey: { normalName: 'Kyubey', normalSub: 'Trắng Khế Ước', witchName: 'Kyubey', witchSub: 'Trắng Khế Ước' }
 };
 
 function updateSoulGem(delta) {
