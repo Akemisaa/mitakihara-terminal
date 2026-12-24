@@ -2,7 +2,7 @@ let corruption = 0;
 
 const handbookData = {
   madoka: {
-    name: 'Madoka Kaname (鹿目 まどか)',
+    name: 'Madoka Kaname (鹿目・まどか)',
     role: 'Điều ước: "Xóa bỏ mọi Phù thủy trước khi chúng được sinh ra..."',
     age: '14 tuổi (Học sinh lớp 8)',
     school: 'Trường Trung học Mitakihara',
@@ -21,7 +21,7 @@ const handbookData = {
     ]
   },
   homura: {
-    name: 'Homura Akemi (暁美 ほむら)',
+    name: 'Homura Akemi (暁美・ほむら)',
     role: 'Điều ước: "Gặp lại Kaname-san và lần này trở thành người bảo vệ cô ấy"',
     age: '14 tuổi (Lặp vô số vòng thời gian)',
     school: 'Trường Trung học Mitakihara',
@@ -39,7 +39,7 @@ const handbookData = {
     ]
   },
   mami: {
-    name: 'Mami Tomoe (巴 マミ)',
+    name: 'Mami Tomoe (巴・マミ)',
     role: 'Điều ước: "Gắn kết với sự sống" (sau tai nạn giao thông cùng gia đình)',
     age: '15 tuổi (Học sinh lớp 9)',
     school: 'Trường Trung học Mitakihara',
@@ -58,7 +58,7 @@ const handbookData = {
     ]
   },
   sayaka: {
-    name: 'Sayaka Miki (美樹 さやか)',
+    name: 'Sayaka Miki (美樹・さやか)',
     role: 'Điều ước: "Chữa lành đôi tay cho Kyosuke Kamijou"',
     age: '14 tuổi (Học sinh lớp 8)',
     school: 'Trường Trung học Mitakihara',
@@ -77,7 +77,7 @@ const handbookData = {
     ]
   },
   kyoko: {
-    name: 'Kyoko Sakura (佐倉 杏子)',
+    name: 'Kyoko Sakura (佐倉・杏子)',
     role: 'Điều ước: "Mọi người sẽ lắng nghe những lời cha cô rao giảng"',
     age: '14–15 tuổi',
     school: 'Không rõ (Đến từ Kazamino)',
@@ -96,7 +96,7 @@ const handbookData = {
     ]
   },
   nagisa: {
-    name: 'Nagisa Momoe (百江 なぎさ)',
+    name: 'Nagisa Momoe (百江・なぎさ)',
     role: 'Điều ước: "Ăn một miếng bánh phô mai cùng mẹ lần cuối" (bản Rebellion / Movie 3)',
     age: 'Khoảng 9–10 tuổi (Học sinh tiểu học)',
     school: 'Không rõ (Chủ yếu ở cùng Mami Tomoe)',
@@ -114,7 +114,7 @@ const handbookData = {
     ]
   },
   selema: {
-    name: 'Selema Terez',
+    name: 'Selema Terez (セルマ・テレーゼ)',
     role: 'Điều ước: "..."',
     age: '',
     school: '',
@@ -125,7 +125,7 @@ const handbookData = {
     relations: ['Không có dữ liệu cụ thể']
   },
   chouka: {
-    name: 'Shi Chouka / Zi Ding Xiang',
+    name: 'Shi Chouka / Zi Ding Xiang (紫・丁香 / し・ちょうか)',
     role: 'Điều ước: "..."',
     age: '',
     school: '',
@@ -136,7 +136,7 @@ const handbookData = {
     relations: ['Không có dữ liệu cụ thể']
   },
   wasu: {
-    name: 'Wasu / Marguerite',
+    name: 'Wasu / Marguerite (ワス / マルグリート)',
     role: 'Điều ước: "..."',
     age: '',
     school: '',
