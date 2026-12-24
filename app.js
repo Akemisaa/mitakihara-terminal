@@ -179,7 +179,19 @@ const witchHandbookData = {
     power: 'Chiến đấu với phong thái vũ điệu rực lửa cùng ngọn giáo dài trong giáo đường đổ nát chìm trong lửa đỏ.',
     defeat: ['Duy trì khoảng cách an toàn vì phạm vi quét thương rất rộng.', 'Phá hủy các ảo ảnh phân thân trước khi dồn sát thương vào bản thể chính.']
   },
-  nagisa: { name: 'Charlotte / Bebe', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
+  nagisa: {
+    name: 'Charlotte / Bebe (お菓子の魔女)',
+    role: 'Phù thủy của Đồ Ngọt (Dessert Witch)',
+    nature: 'Cố chấp (Tenacity)',
+    danger: 'Cấp Độ: CAO — Cực kỳ nguy hiểm nếu chủ quan trước vẻ ngoài vô hại. Form 1 (búp bê nhỏ) rất dễ đánh lừa đối thủ, nhưng khi biến sang Form 2 (thực thể sâu bướm khổng lồ) sẽ có lực cắn và khả năng nuốt chửng cực mạnh.',
+    cause: 'Ra đời từ sự hối hận muộn màng và nỗi tuyệt vọng của Nagisa Momoe khi cô nhận ra mình chỉ ước một miếng bánh phô mai duy nhất thay vì ước cho người mẹ đang ốm nặng được sống.',
+    power: 'Có thể chuyển đổi giữa 2 hình thái: Form 1 (Bebe) nhỏ nhắn, nhanh nhẹn và Form 2 (Charlotte) khổng lồ với chiếc miệng đầy răng sắc nhọn. Bên trong kết giới (Labyrinth) ngập tràn bánh kẹo và phô mai, cô có thể triệu hồi các thuộc hạ (Familiars) như Pyotr và Polina để vây hãm đối thủ.',
+    defeat: [
+      'Tuyệt đối không mất cảnh giác hoặc lại gần khi Charlotte đang ở hình thái búp bê nhỏ (Form 1).',
+      'Giữ khoảng cách an toàn, dụ đối thủ lộ ra hình thái thật (Form 2) rồi tập trung hỏa lực xuyên thẳng vào phần lõi bên trong cơ thể (thực thể bên trong lớp vỏ sâu bướm).',
+      'Tránh để bị phân tâm bởi ảo ảnh bánh kẹo hoặc số lượng thuộc hạ bên trong kết giới.'
+    ]
+  },
   selema: { name: 'Selema Terez (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
   chouka: { name: 'Shi Chouka (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
   wasu:   { name: 'Wasu / Marguerite (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
