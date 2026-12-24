@@ -1,102 +1,76 @@
-let corruption = 0;
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playTone(freq, duration = 0.08, type = 'sine', volume = 0.06) {
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + duration);
+}
 
 const handbookData = {
   madoka: {
     name: 'Madoka Kaname (鹿目・まどか)',
-    role: 'Điều ước: "Xóa bỏ mọi Phù thủy trước khi chúng được sinh ra..."',
-    age: '14 tuổi (Học sinh lớp 8)',
-    school: 'Trường Trung học Mitakihara',
-    soulGem: 'Hồng phấn — Hình giọt nước (vòng cổ/ngực)',
-    personality: 'Hiền lành, tốt bụng, nhạy cảm và luôn đặt hạnh phúc của người khác lên trên bản thân. Dù đôi lúc tự ti và do dự, cô sở hữu ý chí và lòng trắc ẩn phi thường.',
-    variants: [
-      'Dạng Ma Pháp Thiếu Nữ: Váy hồng bồng bềnh xếp tầng viền ren trắng, vũ khí là cung hoa anh đào.',
-      'Ultimate Madoka (Madokami): Quy luật của Vòng lặp (Law of Cycles), mang đôi cánh ánh sáng và quyền năng tái lập vũ trụ.'
-    ],
-    combat: 'Chuyên tấn công tầm xa bằng cung tên ánh sáng. Sức mạnh tiềm ẩn tăng vọt theo mỗi vòng lặp thời gian mà Homura quay lại.',
-    relations: [
-      'Homura Akemi: Người bạn quan trọng nhất luôn chiến đấu xuyên thời gian để bảo vệ cô.',
-      'Sayaka Miki: Bạn thân từ thuở nhỏ.',
-      'Mami Tomoe: Đàn chị hướng dẫn cô bước vào thế giới Ma Pháp Thiếu Nữ.',
-      'Kyoko Sakura: Đồng đội sát cánh ở giai đoạn sau.'
-    ]
+    role: 'Điều ước: "Xóa bỏ mọi Phù thủy trước khi chúng được sinh ra, ở mọi vũ trụ quá khứ và tương lai."',
+    age: '14 tuổi (Học sinh lớp 8 / năm 2 Trung học cơ sở)',
+    school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
+    soulGem: 'Hình giọt nước màu hồng phấn đính hoa nhỏ ở chóp, khi biến hình nằm trên cổ áo / ngực trước.',
+    personality: 'Hiền lành, giàu lòng trắc ẩn, luôn đặt cảm xúc và sự an toàn của người khác lên trước. Ban đầu hơi thiếu tự tin nhưng sở hữu trái tim kiên cường đáng kinh ngạc.',
+    variants: ['Magical Girl (Dạng gốc — Cung hoa hồng)', 'Ultimate Madoka / Goddess Madoka (Định luật Luân hồi — Law of Cycles)', 'Kriemhild Gretchen (Hình thái Phù thủy Cứu Rỗi)'],
+    combat: 'Dùng Cung Ánh Sáng bắn mưa tên phép thuật diện rộng (Squall of Arrows). Trong mọi vòng lặp thời gian của Homura, tiềm năng ma lực của Madoka cộng dồn đến mức trở thành Ma pháp thiếu nữ mạnh nhất.',
+    relations: ['Homura Akemi: Người bạn bí ẩn luôn bảo vệ cô bằng mọi giá; về sau trở thành sợi dây gắn kết sâu sắc nhất.', 'Sayaka Miki: Bạn thân từ nhỏ, luôn thấu hiểu và đồng hành cùng nhau ở trường.', 'Mami Tomoe: Tiền bối đáng kính mà Madoka rất ngưỡng mộ.', 'Kyoko Sakura: Ban đầu có chút dè dặt nhưng nhanh chóng tin tưởng khi thấy sự chân thành của Kyoko.']
   },
   homura: {
     name: 'Homura Akemi (暁美・ほむら)',
-    role: 'Điều ước: "Gặp lại Kaname-san và lần này trở thành người bảo vệ cô ấy"',
-    age: '14 tuổi (Lặp vô số vòng thời gian)',
-    school: 'Trường Trung học Mitakihara',
-    soulGem: 'Tím thẫm — Nằm ở mu bàn tay trái',
-    personality: 'Trầm tĩnh, lạnh lùng, thực tế và mang vẻ ngoài khó gần. Đằng sau lớp mặt nạ cứng rắn ấy là tình cảm và sự ám ảnh sâu sắc dành cho Madoka.',
-    variants: [
-      'Moemura (Bản gốc): Đeo kính, tóc tết bím, nhút nhát và dùng bom ống tự chế.',
-      'Cool Homura: Đôi mắt sắc lạnh, sử dụng khiên ngưng đọng thời gian và kho vũ khí quân sự hiện đại.',
-      'Akuma Homura (Homucifer): Dạng Ác Quỷ tách rời phần người của Madoka khỏi Law of Cycles.'
-    ],
-    combat: 'Điều khiển và ngưng đọng thời gian nhờ chiếc khiên trên tay trái; chiến đấu bằng súng trường, lựu đạn, RPG và chất nổ dự trữ bên trong không gian khiên.',
-    relations: [
-      'Madoka Kaname: Mục tiêu sống duy nhất và lý do cho toàn bộ vòng lặp thời gian.',
-      'Sayaka Miki, Mami Tomoe, Kyoko Sakura: Giữ khoảng cách ở đầu mạch truyện nhưng dần hợp tác chặt chẽ ở các timeline sau.'
-    ]
+    role: 'Điều ước: "Gặp lại Madoka một lần nữa và trở thành người bảo vệ cậu ấy."',
+    age: '14 tuổi (Học sinh lớp 8, thực tế đã lặp qua hàng chục vòng lặp thời gian)',
+    school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
+    soulGem: 'Hình thoi màu tím đậm viền bạc, nằm trên mu bàn tay trái (chuyển thành hình dải ruy-băng đen / vòng cổ ở dạng khác).',
+    personality: 'Lạnh lùng, ít nói, thực tế và cực kỳ lý trí ở bề ngoài; nhưng sâu bên trong lại là người sống tình cảm, kiên định và sẵn sàng âm thầm gánh hết nỗi đau để bảo vệ Madoka.',
+    variants: ['Moemura (Dạng gốc đeo kính, tóc bím, dùng bom tự chế)', 'Coolmura (Dạng quen thuộc — Khiên Thời Gian & Kho Vũ Khí quân sự)', 'Akuma Homura / Devil Homura (Xuất hiện trong Rebellion)', 'Homulilly (Hình thái Phù thủy Quả Hạch)'],
+    combat: 'Không có phép thuật tấn công bẩm sinh mạnh, bù lại Khiên Thời Gian cho phép ngưng đọng thời gian và không gian lưu trữ vô hạn (súng ống, lựu đạn, tên lửa, bom C4).',
+    relations: ['Madoka Kaname: Lý do duy nhất khiến Homura lặp lại thời gian không ngừng nghỉ.', 'Mami Tomoe: Thường xuyên bất đồng quan điểm chiến đấu nhưng vẫn tôn trọng thực lực của nhau.', 'Sayaka Miki: Luôn đối đầu gay gắt về lý tưởng và sự tin tưởng.', 'Kyoko Sakura: Đồng minh thực dụng tốt nhất — cả hai dễ hợp tác vì đều nhìn thẳng vào sự thật.']
   },
   mami: {
     name: 'Mami Tomoe (巴・マミ)',
-    role: 'Điều ước: "Gắn kết với sự sống" (sau tai nạn giao thông cùng gia đình)',
-    age: '15 tuổi (Học sinh lớp 9)',
-    school: 'Trường Trung học Mitakihara',
-    soulGem: 'Vàng rực — Nằm ở kẹp tóc hình hoa bên phải',
-    personality: 'Chín chắn, thanh lịch, thích uống trà chiều và luôn cố giữ vẻ điềm tĩnh của một đàn chị mẫu mực. Thực tế cô lại rất cô đơn và dễ sụp đổ khi biết sự thật tàn khốc về Soul Gem.',
-    variants: [
-      'Dạng Ma Pháp Thiếu Nữ: Trang phục mang phong cách cổ điển phương Tây với mũ nồi và ruy-băng vàng.',
-      'Holy Mami (Magia Record): Biến thể được truyền sức mạnh Uwasa.'
-    ],
-    combat: 'Triệu hồi vô số khẩu súng hỏa mai cổ (flintlock) và ruy-băng vàng để trói giữ đối thủ. Tuyệt chiêu nổi tiếng nhất là Tiro Finale.',
-    relations: [
-      'Madoka Kaname & Sayaka Miki: Đàn chị tận tâm dẫn dắt hai người trong giai đoạn đầu.',
-      'Nagisa Momoe (Bebe): Sống chung và chăm sóc như em gái trong Rebellion.',
-      'Kyoko Sakura: Từng là đồng đội thân thiết trước khi bất đồng quan điểm.',
-      'Homura Akemi: Cảnh giác và từng giao chiến trực diện với nhau.'
-    ]
+    role: 'Điều ước: "Cứu lấy mạng sống của chính mình!" (sau vụ tai nạn xe hơi cùng gia đình)',
+    age: '15 tuổi (Học sinh lớp 9 / năm 3 Trung học cơ sở)',
+    school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
+    soulGem: 'Hình bông hoa màu vàng hổ phách, gắn ngay trên kẹp tóc bên phải.',
+    personality: 'Chín chắn, lịch thiệp, tốt bụng và luôn cố tỏ ra mạnh mẽ như một người chị đáng tin cậy. Tuy nhiên, sâu bên trong Mami rất sợ sự cô độc và dễ tổn thương khi phải chiến đấu một mình.',
+    variants: ['Magical Girl (Dạng gốc — Súng hỏa mai & Ruy-băng vàng)', 'Holy Mami (Dạng bị dung hợp với Rumor trong Magia Record)', 'Candeloro (Hình thái Phù thủy Đón Tiếp)'],
+    combat: 'Kỹ năng chiến đấu điêu luyện nhất nhóm: triệu hồi hàng loạt súng hỏa mai (Flintlock), tạo ruy-băng trói mục tiêu và tung đòn kết liễu Tiro Finale cực mạnh.',
+    relations: ['Madoka & Sayaka: Rất yêu quý và nhiệt tình dẫn dắt cả hai như những hậu bối thân thiết.', 'Homura Akemi: Cảnh giác và từng xem Homura là mối đe dọa do không hiểu rõ mục đích.', 'Kyoko Sakura: Từng là tiền bối — hậu bối rất thân thiết trước khi cả hai rạn nứt vì khác biệt quan điểm săn Phù thủy.']
   },
   sayaka: {
     name: 'Sayaka Miki (美樹・さやか)',
-    role: 'Điều ước: "Chữa lành đôi tay cho Kyosuke Kamijou"',
-    age: '14 tuổi (Học sinh lớp 8)',
-    school: 'Trường Trung học Mitakihara',
-    soulGem: 'Xanh dương — Nằm ở vùng bụng/đai lưng',
-    personality: 'Năng động, bộc trực, giàu tinh thần công lý và hết lòng vì bạn bè. Tuy nhiên sự lý tưởng hóa quá mức khiến cô dễ rơi vào tuyệt vọng khi thực tế phũ phàng.',
-    variants: [
-      'Dạng Ma Pháp Thiếu Nữ: Áo choàng trắng viền xanh dương, chiến đấu bằng thanh kiếm mảnh.',
-      'Sứ giả Law of Cycles (Rebellion): Tự do điều khiển sức mạnh Phù thủy Oktavia von Seckendorff.'
-    ],
-    combat: 'Sở hữu tốc độ hồi phục cơ thể cực nhanh nhờ điều ước chữa lành; tấn công cận chiến linh hoạt bằng nhiều thanh kiếm tạo ra liên tục.',
-    relations: [
-      'Madoka Kaname: Bạn thân nhất.',
-      'Kyoko Sakura: Từ đối đầu gay gắt trở thành đồng đội cực kỳ ăn ý và thấu hiểu.',
-      'Homura Akemi: Ban đầu nghi ngờ và bất hòa, sau này đồng hành cùng nhóm Madoka.',
-      'Mami Tomoe: Tôn trọng như đàn chị.'
-    ]
+    role: 'Điều ước: "Chữa lành hoàn toàn bàn tay của Kamijo Kyosuke để cậu ấy có thể chơi violin trở lại."',
+    age: '14 tuổi (Học sinh lớp 8 / năm 2 Trung học cơ sở)',
+    school: 'Trường Trung học Mitakihara • Thành phố Mitakihara',
+    soulGem: 'Hình lưỡi liềm / chữ C màu xanh biển sáng, nằm ở vùng rốn / thắt lưng.',
+    personality: 'Thẳng thắn, năng nổ, trọng nghĩa khí và ghét sự bất công. Sayaka sống trọn vẹn bằng trái tim, đôi khi nóng vội và tự áp đặt lý tưởng quá khắt khe lên bản thân.',
+    variants: ['Magical Girl (Dạng gốc — Thanh kiếm hiệp sĩ)', 'Oktavia von Seckendorff (Hình thái Phù thủy Nhân Ngư — có thể tự triệu hồi trong Rebellion)'],
+    combat: 'Chuyên cận chiến tốc độ cao với vô số thanh kiếm có thể triệu hồi liên tục. Do điều ước gắn liền với việc chữa lành, Sayaka sở hữu khả năng hồi phục cơ thể nhanh vượt trội.',
+    relations: ['Madoka Kaname: Bạn thân nhất, luôn bảo vệ Madoka hết mình.', 'Mami Tomoe: Rất kính trọng phong thái chính nghĩa của tiền bối.', 'Kyoko Sakura: Từ kẻ thù không đội trời chung trở thành cặp bạn thân thấu hiểu nhau sâu sắc.', 'Homura Akemi: Thường xuyên nghi ngờ và va chạm gay gắt.']
   },
   kyoko: {
     name: 'Kyoko Sakura (佐倉・杏子)',
-    role: 'Điều ước: "Mọi người sẽ lắng nghe những lời cha cô rao giảng"',
-    age: '14–15 tuổi',
-    school: 'Không rõ (Đến từ Kazamino)',
-    soulGem: 'Đỏ thẫm — Nằm ở ngực trước',
-    personality: 'Bộc trực, hơi cộc cằn, luôn ăn vặt và tỏ ra thực dụng, chỉ sống cho bản thân. Thực chất cô có trái tim ấm áp và từng trải qua nỗi đau mất mát gia đình sâu sắc.',
-    variants: [
-      'Dạng Ma Pháp Thiếu Nữ: Váy đỏ dài, tóc đuôi ngựa cao, vũ khí là cây giáo đa khớp.',
-      'Doppel Ophelia: Hình thái giải phóng sức mạnh Phù thủy trong Magia Record.'
-    ],
-    combat: 'Chiến đấu tầm trung bằng cây giáo có thể tách rời thành nhiều đoạn xích sắc bén, kèm ảo ảnh phân thân (Rosso Fantasma).',
-    relations: [
-      'Sayaka Miki: Người khiến cô thay đổi cách sống và sẵn sàng hy sinh cùng.',
-      'Mami Tomoe: Từng là đàn chị/đồng đội cũ trước khi tách ra.',
-      'Homura Akemi: Hợp tác hiệu quả vì mục tiêu chung.',
-      'Madoka Kaname: Quan tâm và bảo vệ trong những trận chiến lớn.'
-    ]
+    role: 'Điều ước: "Khiến mọi người chịu lắng nghe những lời giảng đạo của cha mình."',
+    age: '14–15 tuổi (Bỏ học giữa chừng, sống tự lập)',
+    school: 'Từng sống tại thành phố Kazamino • Sau đó đến Mitakihara',
+    soulGem: 'Hình giọt nước / ngọn lửa đỏ thẫm, gắn ở chính giữa ngực áo.',
+    personality: 'Bộc trực, độc lập, hơi ngang tàng và ghét sự lãng phí (đặc biệt là đồ ăn). Vẻ ngoài bất cần nhưng thực chất rất giàu tình cảm và trung thành khi đã mở lòng với ai đó.',
+    variants: ['Magical Girl (Dạng gốc — Ngọn giáo xích)', 'Rosso Fantasma (Phép ảo ảnh phân thân trước khi tự phong ấn)', 'Ophelia (Hình thái Phù thủy Vũ Công)'],
+    combat: 'Sức tấn công cận chiến và tầm trung linh hoạt bằng ngọn giáo xích có thể kéo dài, phân đốt và tạo rào chắn phép thuật. Kinh nghiệm thực chiến dày dạn bậc nhất.',
+    relations: ['Sayaka Miki: Người bạn đặc biệt nhất khiến Kyoko thay đổi cách nhìn về thế giới.', 'Mami Tomoe: Từng là đồng đội gắn bó nhất thuở mới làm Ma pháp thiếu nữ.', 'Homura Akemi: Hợp tác ăn ý và tôn trọng sự thực tế của nhau.', 'Madoka Kaname: Thấy Madoka hơi ngây thơ nhưng vẫn đối xử rất tốt.']
   },
   nagisa: {
-    name: 'Nagisa Momoe (百江・なぎさ)',
+    name: 'Nagisa Momoe (百江 なぎさ)',
     role: 'Điều ước: "Ăn một miếng bánh phô mai cùng mẹ lần cuối" (bản Rebellion / Movie 3)',
     age: 'Khoảng 9–10 tuổi (Học sinh tiểu học)',
     school: 'Không rõ (Chủ yếu ở cùng Mami Tomoe)',
@@ -122,10 +96,10 @@ const handbookData = {
     personality: '',
     variants: [],
     combat: '',
-    relations: ['Không có dữ liệu cụ thể']
+    relations: []
   },
   chouka: {
-    name: 'Shi Chouka / Zi Ding Xiang (紫・丁香 / し・ちょうか)',
+    name: 'Shi Chouka / Zi Ding Xiang (し・ちょうか / 紫・丁香)',
     role: 'Điều ước: "..."',
     age: '',
     school: '',
@@ -133,7 +107,7 @@ const handbookData = {
     personality: '',
     variants: [],
     combat: '',
-    relations: ['Không có dữ liệu cụ thể']
+    relations: []
   },
   wasu: {
     name: 'Wasu / Marguerite (ワス / マルグリート)',
@@ -144,7 +118,7 @@ const handbookData = {
     personality: '',
     variants: [],
     combat: '',
-    relations: ['Không có dữ liệu cụ thể']
+    relations: []
   },
   kyubey: {
     name: 'Kyubey (キュゥべえ)',
@@ -155,148 +129,110 @@ const handbookData = {
     personality: '',
     variants: [],
     combat: '',
-    relations: ['Không có dữ liệu cụ thể']
+    relations: []
   }
 };
 
 const witchHandbookData = {
   madoka: {
-    name: 'Kriemhild Gretchen',
-    role: 'Phù thủy của Cứu Rỗi (Witch of Salvation)',
-    nature: 'Cứu rỗi nhân loại bằng cách nuốt chửng mọi đau khổ và sự sống trên hành tinh.',
-    danger: 'Cấp độ Thảm họa Toàn cầu (có thể phá hủy Trái Đất chỉ trong 10 ngày).',
-    cause: 'Tuyệt vọng tích tụ qua vô số vòng lặp thời gian của Homura.',
-    power: 'Kết giới bao phủ toàn bộ địa cầu, hấp thụ mọi nỗi buồn và sự tồn tại.',
-    defeat: ['Không thể bị đánh bại bằng lực lượng Ma Pháp Thiếu Nữ thông thường.']
+    name: 'Kriemhild Gretchen (救済の魔女)',
+    role: 'Phù thủy của sự Cứu Rỗi (Witch of Salvation)',
+    nature: 'Từ bi / Lòng trắc ẩn tuyệt đối (Mercy)',
+    danger: 'Cấp Độ: THẢM HỌA HÀNH TINH — Có khả năng hấp thụ toàn bộ sự sống và tuyệt vọng trên Trái Đất chỉ trong 10 ngày để tạo ra "thiên đường" không còn đau khổ.',
+    cause: 'Sinh ra khi gánh nặng tuyệt vọng và tiềm năng ma lực cộng dồn từ hàng chục vòng lặp thời gian của Homura vượt quá giới hạn chịu đựng của Soul Gem.',
+    power: 'Hấp thụ mọi sinh linh, nỗi đau và xung đột vào kết giới khổng lồ như một mái vòm cứu rỗi.',
+    defeat: ['Gần như không thể bị đánh bại bằng vũ lực thông thường nếu đã đạt dạng hoàn chỉnh.', 'Cách duy nhất là dùng điều ước tối hậu (Ultimate Madoka / Định luật Luân hồi) để tự thanh tẩy và xóa bỏ sự tồn tại của chính Phù thủy.']
   },
   homura: {
-    name: 'Homulilly',
-    role: 'Phù thủy của Hồ Đồ (Nutcracker Witch)',
-    nature: 'Tự dày vò và trừng phạt bản thân trong vòng lặp vô tận của ký ức.',
-    danger: 'Rất cao — giam giữ toàn bộ thành phố Mitakihara giả lập.',
-    cause: 'Sự bất lực và mong muốn bảo vệ Madoka vượt quá giới hạn của Soul Gem.',
-    power: 'Triệu hồi hàng loạt thuộc hạ (Clara Dolls) và kiểm soát toàn bộ Labyrinth nội tại.',
-    defeat: ['Phá vỡ phong ấn từ bên ngoài nhờ sự phối hợp của Holy Quintet.']
+    name: 'Homulilly (くるみ割りの魔女)',
+    role: 'Phù thủy của sự Tự Phủ Định (Witch of Self-sufficiency)',
+    nature: 'Tự phủ định / Cô độc (Self-sufficiency)',
+    danger: 'Cấp Độ: ĐẶC BIỆT NGUY HIỂM — Tạo ra một mê cung thực tại khép kín có khả năng giam giữ cả Ma pháp thiếu nữ lẫn Phù thủy khác bên trong.',
+    cause: 'Ra đời khi Homura chìm sâu vào tuyệt vọng bên trong lồng giam tâm trí do Kyubey dựng nên (trong Rebellion).',
+    power: 'Triệu hồi đội quân Clara Dolls mang 14 cảm xúc tiêu cực khác nhau, thao túng không gian thành đoàn rước đám tang vĩnh cửu.',
+    defeat: ['Phá vỡ lồng giam kết giới từ bên trong bằng sự phối hợp của toàn bộ đồng đội.', 'Xâm nhập qua Clara Dolls để đánh thức lại ý chí và ký ức thật của Homura.']
   },
   mami: {
-    name: 'Candeloro',
-    role: 'Phù thủy của Mời Chào (Dress-up Witch)',
-    nature: 'Mơ ước giữ lại những người bạn mãi mãi bên cạnh mình trong buổi tiệc trà.',
-    danger: 'Cao đối với những ai bị mắc kẹt trong kết giới tiệc trà.',
-    cause: 'Nỗi cô đơn sâu sắc và sợ bị bỏ lại một mình.',
-    power: 'Ruy-băng vàng và búp bê thuộc hạ trói giữ mục tiêu.',
-    defeat: ['Tấn công trực diện vào cơ thể chính bên trong nhà hát tiệc trà.']
+    name: 'Candeloro (お招きの魔女)',
+    role: 'Phù thủy của sự Đón Tiếp (Witch of Invitation)',
+    nature: 'Tốt bụng đến mức cố chấp / Cô độc (Goodwill)',
+    danger: 'Cấp Độ: TRUNG BÌNH – CAO — Giam giữ vĩnh viễn bất kỳ ai bước vào kết giới để không bao giờ phải ở một mình nữa.',
+    cause: 'Sinh ra từ nỗi sợ cô độc tột cùng của Mami khi phải gánh vác mọi thứ một mình.',
+    power: 'Tạo ra không gian tiệc trà xa hoa và những hình nhân đồng hành bằng ruy-băng.',
+    defeat: ['Không bị phân tâm bởi ảo ảnh tiệc trà và cắt đứt các dải ruy-băng điều khiển.', 'Tấn công dứt điểm vào lõi Phù thủy nằm ở trung tâm phòng trà.']
   },
   sayaka: {
-    name: 'Oktavia von Seckendorff',
-    role: 'Phù thủy của Nàng Tiên Cá (Mermaid Witch)',
-    nature: 'Đắm chìm trong nỗi nhớ về âm nhạc và tình yêu không được đáp lại.',
-    danger: 'Cao — phòng thủ tốt và tấn công mạnh bằng thanh kiếm khổng lồ.',
-    cause: 'Sụp đổ tinh thần vì không thể bảo vệ điều mình tin tưởng.',
-    power: 'Tạo ra vô số bánh xe, nốt nhạc và kiếm khổng lồ tấn công trên sân khấu hòa nhạc.',
-    defeat: ['Kết hợp sức mạnh tầm xa và đột kích thẳng vào lõi.']
+    name: 'Oktavia von Seckendorff (人魚の魔女)',
+    role: 'Phù thủy của sự Lụy Tình (Witch of Love)',
+    nature: 'Si tình / Tuyệt vọng vì tình yêu (Love)',
+    danger: 'Cấp Độ: CAO — Cơ thể khổng lồ bọc giáp hiệp sĩ với sức tấn công cận chiến cực mạnh.',
+    cause: 'Sinh ra khi Sayaka kiệt quệ vì sự thật về Soul Gem và nỗi đau khi cảm thấy lý tưởng công lý bị phản bội.',
+    power: 'Biến kết giới thành khán phòng hòa nhạc ngập tràn giai điệu violin buồn bã và tấn công bằng mưa kiếm khổng lồ.',
+    defeat: ['Vượt qua hàng loạt nhạc công bóng tối (Holger) bảo vệ trước sân khấu.', 'Tập trung hỏa lực xuyên phá lớp giáp ngực/lõi Phù thủy ở phần thân người cá phía trên.']
   },
   kyoko: {
-    name: 'Ophelia',
-    role: 'Phù thủy của Võ Sĩ Đạo (Martial Witch)',
-    nature: 'Liên tục lang thang tìm kiếm thứ gì đó đã mất trong ảo ảnh sương mù.',
-    danger: 'Cao — tốc độ di chuyển và tấn công tầm trung rất nhanh.',
-    cause: 'Tuyệt vọng vì sự mất mát của quá khứ và cảm giác trống rỗng.',
-    power: 'Sử dụng giáo dài và ảo ảnh sương mù đánh lừa đối thủ.',
-    defeat: ['Gây choáng và phản đòn vào khoảng hở sau đòn lao.']
+    name: 'Ophelia (舞踏の魔女)',
+    role: 'Phù thủy của sự Tự Mâu Thuẫn (Witch of Self-denial)',
+    nature: 'Trống rỗng / Tự chối bỏ bản thân (Emptiness)',
+    danger: 'Cấp Độ: CAO — Sở hữu tốc độ di chuyển cực nhanh và các đòn tấn công liên hoàn bằng thương.',
+    cause: 'Xuất hiện khi Kyoko rơi vào tuyệt vọng sâu sắc sau bi kịch gia đình và cảm thấy mọi nỗ lực đều vô nghĩa.',
+    power: 'Chiến đấu với phong thái vũ điệu rực lửa cùng ngọn giáo dài trong giáo đường đổ nát chìm trong lửa đỏ.',
+    defeat: ['Duy trì khoảng cách an toàn vì phạm vi quét thương rất rộng.', 'Phá hủy các ảo ảnh phân thân trước khi dồn sát thương vào bản thể chính.']
   },
-  nagisa: {
-    name: 'Charlotte / Bebe',
-    role: 'Phù thủy của Đồ Ngọt (Dessert Witch)',
-    nature: 'Khao khát mãnh liệt mọi thứ ngọt ngào và phô mai, mang bản chất cố chấp trẻ con.',
-    danger: 'Cao — chuyển đổi bất ngờ giữa hai hình thái (Bebe / Charlotte khổng lồ).',
-    cause: 'Hối hận vì chỉ ước một miếng bánh phô mai duy nhất thay vì điều ước cho mẹ.',
-    power: 'Chuyển đổi giữa Form 1 (búp bê nhỏ dễ thương) và Form 2 (thực thể sâu bướm khổng lồ).',
-    defeat: ['Không chủ quan khi thấy hình thái nhỏ đầu tiên; tấn công vào phần lõi bên trong.']
-  },
+  nagisa: { name: 'Charlotte / Bebe', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
   selema: { name: 'Selema Terez (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
   chouka: { name: 'Shi Chouka (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
   wasu:   { name: 'Wasu / Marguerite (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
   kyubey: { name: 'Kyubey', role: 'Incubator', nature: '', danger: '', cause: '', power: '', defeat: [] }
 };
 
-const themeCardMeta = {
-  madoka: { normalName: 'Madoka Kaname', normalSub: 'Hồng Tinh Khiết', witchName: 'Kriemhild Gretchen', witchSub: 'Hồng Hủy Diệt' },
-  homura: { normalName: 'Homura Akemi', normalSub: 'Tím Bóng Đêm', witchName: 'Homulilly', witchSub: 'Tím Tuyệt Vọng' },
-  mami:   { normalName: 'Mami Tomoe', normalSub: 'Vàng Hoàng Kim', witchName: 'Candeloro', witchSub: 'Vàng Cô Độc' },
-  sayaka: { normalName: 'Sayaka Miki', normalSub: 'Xanh Hải Lưu', witchName: 'Oktavia', witchSub: 'Xanh U Sầu' },
-  kyoko:  { normalName: 'Kyoko Sakura', normalSub: 'Đỏ Nhiệt Huyết', witchName: 'Ophelia', witchSub: 'Đỏ Lang Thang' },
-  nagisa: { normalName: 'Nagisa Momoe', normalSub: 'Cam San Hô', witchName: 'Charlotte / Bebe', witchSub: 'Cam Cố Chấp' },
-  selema: { normalName: 'Selema Terez', normalSub: 'Vàng Nghệ', witchName: 'Selema Terez', witchSub: 'Vàng Nghệ' },
-  chouka: { normalName: 'Zi Ding Xiang', normalSub: 'Xanh Rêu', witchName: 'Zi Ding Xiang', witchSub: 'Xanh Rêu' },
-  wasu:   { normalName: 'Wasu / Marguerite', normalSub: 'Tím Hồng – Cam Đào', witchName: 'Wasu / Marguerite', witchSub: 'Tím Hồng – Cam Đào' },
-  kyubey: { normalName: 'Kyubey', normalSub: 'Trắng Khế Ước', witchName: 'Kyubey', witchSub: 'Trắng Khế Ước' }
-};
+let corruption = Number(localStorage.getItem('madoka_corruption')) || 0;
+const corruptionVal = document.getElementById('corruptionVal');
+const corruptionBar = document.getElementById('corruptionBar');
+const gemState = document.getElementById('gemState');
+const griefSeedBtn = document.getElementById('griefSeedBtn');
+const soulStatusBox = document.querySelector('.soul-status');
+const soulGemIcon = document.getElementById('soulGemIcon');
+const faviconLink = document.querySelector('link[rel="icon"]');
+const mainContainer = document.getElementById('mainContainer');
+
+const tabButtons = document.querySelectorAll('.tab-btn');
+tabButtons.forEach(btn => btn.dataset.orig = btn.textContent);
+
+function toRuneText(str) {
+  const map = { a:'ᚨ', b:'ᛒ', c:'ᚲ', d:'ᛞ', e:'ᛖ', f:'ᚠ', g:'ᚷ', h:'ᚺ', i:'ᛁ', j:'ᛃ', k:'ᚴ', l:'ᛚ', m:'ᛗ', n:'ᚾ', o:'ᛟ', p:'ᛈ', q:'ᛩ', r:'ᚱ', s:'ᛊ', t:'ᛏ', u:'ᚢ', v:'ᚡ', w:'ᚹ', x:'ᛪ', y:'ᛦ', z:'ᛉ' };
+  return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split('').map(c => map[c] || c).join('');
+}
 
 function renderHandbook(themeKey) {
-  const box = document.getElementById('handbookDetail');
+  const box = document.getElementById('handbookContainer');
   if (!box) return;
-
-  const isWitchMode = corruption >= 100;
-
-  if (isWitchMode) {
+  if (corruption >= 100) {
     const w = witchHandbookData[themeKey];
     if (!w) return;
-
-    const isNagisaWitch = themeKey === 'nagisa';
-    const witchImgHtml = isNagisaWitch
-      ? `
-        <div class="witch-flip-wrap" id="nagisaWitchFlip" title="Bấm để chuyển đổi Form 1 / Form 2">
-          <img src="images/nagisa-witch-1.webp" alt="Charlotte Form 1" class="hb-full-img" id="nagisaWitchImg" data-form="1" />
-          <small class="witch-flip-hint">↻ Bấm vào hình để đổi Form (1 / 2)</small>
-        </div>
-      `
-      : `<img src="images/${themeKey}-witch.webp" alt="Phù thủy ${w.name}" class="hb-full-img" onerror="this.onerror=null; this.src='images/sorry-madoka.webp';" />`;
-
     box.innerHTML = `
       <div class="hb-header">
         <div class="hb-title-group">
           <img src="images/doppel-${themeKey}.png" alt="${w.name}" class="hb-avatar" onerror="this.style.display='none';" />
           <div><h3>${w.name}</h3><small>${w.role}</small></div>
         </div>
+        <img src="images/exedra-icon.png" alt="Grief Seed" class="hb-soulgem-img" title="Grief Seed" onerror="this.style.display='none';" />
       </div>
       <div class="hb-main-layout">
         <div class="hb-info-left">
-          <div class="hb-box"><h4>Bản chất &amp; Mức độ nguy hiểm</h4><p><strong>Bản chất:</strong> ${w.nature}</p><p><strong>Độ nguy hiểm:</strong> ${w.danger}</p></div>
-          <div class="hb-box"><h4>Nguyên nhân biến đổi</h4><p>${w.cause}</p></div>
-          <div class="hb-box"><h4>Sức mạnh &amp; Kết giới (Labyrinth)</h4><p>${w.power}</p></div>
-          <div class="hb-box"><h4>Cách đánh bại</h4><ul>${w.defeat.map(item => `<li>${item}</li>`).join('')}</ul></div>
+          <div class="hb-box"><h4>Bản chất & Phân loại</h4><p>• <strong>Bản chất:</strong> ${w.nature}</p><p>• <strong>Trạng thái:</strong> Đã hóa Phù thủy (Witch)</p></div>
+          <div class="hb-box"><h4>Độ nguy hiểm</h4><p>${w.danger}</p></div>
+          <div class="hb-box"><h4>Nguyên nhân hóa Witch</h4><p>${w.cause}</p></div>
+          <div class="hb-box"><h4>Sức mạnh & Chức năng</h4><p>${w.power}</p></div>
         </div>
-        <div class="hb-char-right">${witchImgHtml}</div>
+        <div class="hb-char-right"><img src="images/${themeKey}-witch.webp" alt="Phù thủy ${w.name}" class="hb-full-img" onerror="this.style.display='none';" /></div>
       </div>
+      <div class="hb-box hb-relations"><h4>Cách đánh bại & Khắc chế</h4><ul>${w.defeat.map(i => `<li>${i}</li>`).join('')}</ul></div>
     `;
-
-    const flipWrap = document.getElementById('nagisaWitchFlip');
-    if (flipWrap) {
-      flipWrap.addEventListener('click', () => {
-        const img = document.getElementById('nagisaWitchImg');
-        const hint = flipWrap.querySelector('.witch-flip-hint');
-        const isForm1 = img.getAttribute('data-form') === '1';
-
-        flipWrap.classList.add('flipping');
-        setTimeout(() => {
-          img.src = isForm1 ? 'images/nagisa-witch-2.webp' : 'images/nagisa-witch-1.webp';
-          img.setAttribute('data-form', isForm1 ? '2' : '1');
-          if (hint) {
-            hint.textContent = isForm1
-              ? '↻ Bấm vào hình để đổi Form (2 / 2)'
-              : '↻ Bấm vào hình để đổi Form (1 / 2)';
-          }
-          flipWrap.classList.remove('flipping');
-        }, 150);
-      });
-    }
     return;
   }
-
   const d = handbookData[themeKey];
   if (!d) return;
-
   box.innerHTML = `
     <div class="hb-header">
       <div class="hb-title-group">
@@ -309,152 +245,233 @@ function renderHandbook(themeKey) {
       <div class="hb-info-left">
         <div class="hb-box"><h4>Thông tin cơ bản</h4><p>• <strong>Tuổi:</strong> ${d.age}</p><p>• <strong>Trường / Thành phố:</strong> ${d.school}</p><p>• <strong>Soul Gem:</strong> ${d.soulGem}</p></div>
         <div class="hb-box"><h4>Tính cách</h4><p>${d.personality}</p></div>
-        <div class="hb-box"><h4>Các biến thể &amp; Hình thái</h4><ul>${d.variants.map(v => `<li>${v}</li>`).join('')}</ul></div>
+        <div class="hb-box"><h4>Các biến thể & Hình thái</h4><ul>${d.variants.map(v => `<li>${v}</li>`).join('')}</ul></div>
         <div class="hb-box"><h4>Sức mạnh thực chiến</h4><p>${d.combat}</p></div>
       </div>
-      <div class="hb-char-right"><img src="images/full-${themeKey}.webp" alt="Minh họa ${d.name}" class="hb-full-img" onerror="this.onerror=null; this.src='images/sorry-madoka.webp';" /></div>
+      <div class="hb-char-right"><img src="images/full-${themeKey}.webp" alt="Minh họa ${d.name}" class="hb-full-img" onerror="this.style.display='none';" /></div>
     </div>
     <div class="hb-box hb-relations"><h4>Mối quan hệ đối với Holy Quintet</h4><ul>${d.relations.map(r => `<li>${r}</li>`).join('')}</ul></div>
   `;
 }
 
-function updateThemeCardsMeta() {
-  const isWitch = corruption >= 100;
-  document.querySelectorAll('.theme-card').forEach(btn => {
-    const key = btn.getAttribute('data-theme-pick');
-    const meta = themeCardMeta[key];
-    if (!meta) return;
-    const strong = btn.querySelector('strong');
-    const small = btn.querySelector('small');
-    const img = btn.querySelector('.theme-avatar');
-    if (strong) strong.textContent = isWitch ? meta.witchName : meta.normalName;
-    if (small) small.textContent = isWitch ? meta.witchSub : meta.normalSub;
-    if (img) {
-      img.style.display = 'block';
-      img.src = isWitch ? `images/doppel-${key}.png` : `images/${key}.jpg`;
-    }
-  });
-}
-
-function applyTheme(themeKey) {
-  document.body.setAttribute('data-theme', themeKey);
-  localStorage.setItem('mitakihara_theme', themeKey);
-  document.querySelectorAll('.theme-card').forEach(btn => {
-    btn.classList.toggle('selected', btn.getAttribute('data-theme-pick') === themeKey);
-  });
-  renderHandbook(themeKey);
-}
+const themeCardMeta = {
+  madoka: {
+    normalName: 'Madoka Kaname', normalSub: 'Hồng Tinh Khiết',
+    witchName: 'Kriemhild Gretchen', witchSub: 'Hồng Cứu Rỗi'
+  },
+  homura: {
+    normalName: 'Homura Akemi', normalSub: 'Tím Bóng Đêm',
+    witchName: 'Homulilly', witchSub: 'Tím Tự Phủ Định'
+  },
+  mami: {
+    normalName: 'Mami Tomoe', normalSub: 'Vàng Hoàng Kim',
+    witchName: 'Candeloro', witchSub: 'Vàng Đón Tiếp'
+  },
+  sayaka: {
+    normalName: 'Sayaka Miki', normalSub: 'Xanh Hải Lưu',
+    witchName: 'Oktavia', witchSub: 'Xanh Lụy Tình'
+  },
+  kyoko: {
+    normalName: 'Kyoko Sakura', normalSub: 'Đỏ Nhiệt Huyết',
+    witchName: 'Ophelia', witchSub: 'Đỏ Tự Mâu Thuẫn'
+  },
+  nagisa: { normalName: 'Nagisa Momoe', normalSub: 'Cam San Hô', witchName: 'Charlotte', witchSub: 'Cam Cố Chấp' },
+  selema: { normalName: 'Selema Terez', normalSub: 'Vàng Nghệ', witchName: 'Selema Terez', witchSub: 'Vàng Nghệ' },
+  chouka: { normalName: 'Zi Ding Xiang', normalSub: 'Xanh Rêu', witchName: 'Zi Ding Xiang', witchSub: 'Xanh Rêu' },
+  wasu:   { normalName: 'Wasu / Marguerite', normalSub: 'Tím Hồng – Cam Đào', witchName: 'Wasu / Marguerite', witchSub: 'Tím Hồng – Cam Đào' },
+  kyubey: { normalName: 'Kyubey', normalSub: 'Trắng Khế Ước', witchName: 'Kyubey', witchSub: 'Trắng Khế Ước' }
+};
 
 function updateSoulGem(delta) {
   corruption = Math.max(0, Math.min(100, corruption + delta));
+  localStorage.setItem('madoka_corruption', corruption);
+  if (corruptionVal) corruptionVal.textContent = `${corruption}%`;
+  if (corruptionBar) corruptionBar.style.width = `${corruption}%`;
+  if (griefSeedBtn) griefSeedBtn.textContent = '✦ Grief Seed (∞)';
+  document.body.classList.remove('witch-mode', 'high-corruption');
+  if (soulStatusBox) soulStatusBox.classList.remove('danger');
 
-  const valEl = document.getElementById('corruptionVal');
-  const statusEl = document.getElementById('gemStatus');
-  const fillEl = document.getElementById('gemFill');
-
-  if (valEl) valEl.textContent = `${corruption}%`;
-  if (fillEl) fillEl.style.width = `${corruption}%`;
-
-  if (statusEl) {
-    if (corruption >= 100) statusEl.textContent = '(Witch Curse!)';
-    else if (corruption >= 60) statusEl.textContent = '(Vẩn đục nặng)';
-    else if (corruption >= 30) statusEl.textContent = '(Hơi vẩn đục)';
-    else statusEl.textContent = '(Tinh khiết)';
+  if (corruption >= 100) {
+    document.body.classList.add('witch-mode', 'high-corruption');
+    if (gemState) gemState.textContent = '(WITCH CURSE!)';
+    if (corruptionBar) corruptionBar.style.background = '#111';
+    if (soulGemIcon) { soulGemIcon.src = 'images/exedra-icon.png'; soulGemIcon.style.filter = 'drop-shadow(0 0 10px #ff2a55)'; }
+    if (faviconLink) faviconLink.href = 'images/exedra-icon.png';
+    tabButtons.forEach(btn => btn.textContent = toRuneText(btn.dataset.orig));
+  } else {
+    if (soulGemIcon) soulGemIcon.src = 'images/crystalis.png';
+    if (faviconLink) faviconLink.href = 'images/crystalis.png?v=3';
+    tabButtons.forEach(btn => btn.textContent = btn.dataset.orig);
+    if (corruption >= 80) {
+      document.body.classList.add('high-corruption');
+      if (soulStatusBox) soulStatusBox.classList.add('danger');
+      if (gemState) gemState.textContent = '(Nguy kịch!)';
+      if (corruptionBar) corruptionBar.style.background = '#ff2a55';
+      if (soulGemIcon) soulGemIcon.style.filter = 'brightness(0.5)';
+    } else if (corruption >= 40) {
+      if (gemState) gemState.textContent = '(Vẩn đục)';
+      if (corruptionBar) corruptionBar.style.background = '#6b21a8';
+      if (soulGemIcon) soulGemIcon.style.filter = 'brightness(0.75)';
+    } else {
+      if (gemState) gemState.textContent = '(Tinh khiết)';
+      if (corruptionBar) corruptionBar.style.background = 'var(--gem)';
+      if (soulGemIcon) soulGemIcon.style.filter = 'drop-shadow(0 0 10px var(--gem))';
+    }
   }
+  const isWitchMode = corruption >= 100;
+  document.querySelectorAll('.theme-card').forEach(card => {
+    const key = card.dataset.themePick;
+    const meta = themeCardMeta[key];
+    if (!meta) return;
 
-  document.body.classList.toggle('witch-mode', corruption >= 100);
-  updateThemeCardsMeta();
+    const img = card.querySelector('.theme-avatar');
+    const title = card.querySelector('strong');
+    const sub = card.querySelector('small');
 
+    if (img) img.src = isWitchMode ? `images/doppel-${key}.png` : `images/${key}.jpg`;
+    if (title) title.textContent = isWitchMode ? meta.witchName : meta.normalName;
+    if (sub) sub.textContent = isWitchMode ? meta.witchSub : meta.normalSub;
+  });
   const spotifyNormalUrl = 'https://open.spotify.com/embed/playlist/2YrDFrNBtIQKAYjRc0DCKs?utm_source=generator&theme=0';
   const spotifyWitchUrl  = 'https://open.spotify.com/embed/playlist/5m6YBv06XRGByqt0q2IsIK?utm_source=generator&theme=0';
   const targetSpotifyUrl = corruption >= 100 ? spotifyWitchUrl : spotifyNormalUrl;
 
+  // Đổi cả iframe Desktop (#spotifyFrame) lẫn iframe Tab 6 Mobile (#spotifyTab iframe)
   document.querySelectorAll('#spotifyFrame, #spotifyTab iframe').forEach(frame => {
     if (frame.src !== targetSpotifyUrl) {
       frame.src = targetSpotifyUrl;
     }
   });
-
   const spotifyTabLink = document.querySelector('#spotifyTab .ext-link');
   if (spotifyTabLink) {
     spotifyTabLink.href = corruption >= 100
       ? 'https://open.spotify.com/playlist/5m6YBv06XRGByqt0q2IsIK'
       : 'https://open.spotify.com/playlist/2YrDFrNBtIQKAYjRc0DCKs';
   }
-
   renderHandbook(document.body.getAttribute('data-theme') || 'madoka');
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  // Khôi phục theme đã lưu
-  const savedTheme = localStorage.getItem('mitakihara_theme') || 'madoka';
-  applyTheme(savedTheme);
+if (soulGemIcon) soulGemIcon.addEventListener('click', () => updateSoulGem(15));
+if (griefSeedBtn) griefSeedBtn.addEventListener('click', () => { updateSoulGem(-50); playTone(660, 0.15, 'sine', 0.08); setTimeout(() => playTone(880, 0.25, 'sine', 0.06), 90); });
 
-  // Chuyển tab
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-tab');
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      const panel = document.getElementById(target);
-      if (panel) panel.classList.add('active');
-    });
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn, .tab-panel').forEach(el => el.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'calc' || btn.dataset.tab === 'kioku') mainContainer.classList.add('wide-mode');
+    else mainContainer.classList.remove('wide-mode');
   });
+});
 
-  // Chọn nhân vật
-  document.querySelectorAll('.theme-card').forEach(btn => {
-    btn.addEventListener('click', () => {
-      applyTheme(btn.getAttribute('data-theme-pick'));
-    });
+const themeCards = document.querySelectorAll('.theme-card');
+function applyTheme(themeName) {
+  document.body.setAttribute('data-theme', themeName);
+  localStorage.setItem('madoka_theme', themeName);
+  themeCards.forEach(c => c.classList.toggle('selected', c.dataset.themePick === themeName));
+  renderHandbook(themeName);
+}
+applyTheme(localStorage.getItem('madoka_theme') || 'madoka');
+updateSoulGem(0);
+themeCards.forEach(card => card.addEventListener('click', () => { applyTheme(card.dataset.themePick); playTone(580, 0.08, 'triangle', 0.06); }));
+
+const runeMap = { a:'ᚨ', b:'ᛒ', c:'ᚲ', d:'ᛞ', e:'ᛖ', f:'ᚠ', g:'ᚷ', h:'ᚺ', i:'ᛁ', j:'ᛃ', k:'ᚴ', l:'ᛚ', m:'ᛗ', n:'ᚾ', o:'ᛟ', p:'ᛈ', q:'ᛩ', r:'ᚱ', s:'ᛊ', t:'ᛏ', u:'ᚢ', v:'ᚡ', w:'ᚹ', x:'ᛪ', y:'ᛦ', z:'ᛉ' };
+const reverseRuneMap = Object.fromEntries(Object.entries(runeMap).map(([k, v]) => [v, k]));
+let runeMode = 'encode';
+const runeInput = document.getElementById('runeInput');
+const runeOutput = document.getElementById('runeOutput');
+const runeHint = document.getElementById('runeHint');
+const modeEncodeBtn = document.getElementById('modeEncodeBtn');
+const modeDecodeBtn = document.getElementById('modeDecodeBtn');
+
+function convertRuneText(text) {
+  if (!text) return '✧ ✦ ✧';
+  if (runeMode === 'encode') return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split('').map(ch => runeMap[ch] || ch).join('');
+  return text.split('').map(ch => reverseRuneMap[ch] || ch).join('');
+}
+function setRuneMode(mode) {
+  runeMode = mode;
+  modeEncodeBtn.classList.toggle('active', mode === 'encode');
+  modeDecodeBtn.classList.toggle('active', mode === 'decode');
+  runeInput.placeholder = mode === 'encode' ? 'Nhập văn bản tiếng Việt không dấu hoặc tiếng Anh...' : 'Dán chuỗi chữ Rune vào đây để giải mã...';
+  runeHint.textContent = mode === 'encode' ? '* Chế độ: Chữ thường ➔ Rune cổ • Mỗi 5 ký tự làm Soul Gem đục +5%' : '* Chế độ: Rune cổ ➔ Chữ thường';
+  runeOutput.textContent = convertRuneText(runeInput.value);
+}
+if (modeEncodeBtn) modeEncodeBtn.addEventListener('click', () => setRuneMode('encode'));
+if (modeDecodeBtn) modeDecodeBtn.addEventListener('click', () => setRuneMode('decode'));
+if (runeInput) runeInput.addEventListener('input', (e) => { runeOutput.textContent = convertRuneText(e.target.value); if (runeMode === 'encode' && e.target.value.length > 0 && e.target.value.length % 5 === 0) updateSoulGem(5); });
+document.getElementById('copyRuneBtn')?.addEventListener('click', () => { navigator.clipboard.writeText(runeOutput.textContent); const btn = document.getElementById('copyRuneBtn'); btn.textContent = 'Đã chép!'; setTimeout(() => btn.textContent = 'Copy', 1200); });
+document.getElementById('clearRuneBtn')?.addEventListener('click', () => { runeInput.value = ''; runeOutput.textContent = '✧ ✦ ✧'; });
+
+const runeDictGrid = document.getElementById('runeDictGrid');
+if (runeDictGrid) {
+  Object.entries(runeMap).forEach(([latin, rune]) => {
+    const btn = document.createElement('button');
+    btn.className = 'rune-key'; btn.type = 'button';
+    btn.innerHTML = `<span class="r-char">${rune}</span><span class="l-char">${latin}</span>`;
+    btn.addEventListener('click', () => { runeInput.value += (runeMode === 'encode' ? latin : rune); runeOutput.textContent = convertRuneText(runeInput.value); playTone(500, 0.04, 'sine', 0.04); });
+    runeDictGrid.appendChild(btn);
   });
+}
 
-  // Nút Soul Gem
-  const btnMagic = document.getElementById('btnUseMagic');
-  const btnSeed = document.getElementById('btnGriefSeed');
-  if (btnMagic) btnMagic.addEventListener('click', () => updateSoulGem(20));
-  if (btnSeed) btnSeed.addEventListener('click', () => updateSoulGem(-100));
+const witchData = [
+  { rune: 'ᚷᛖᚱᛏᚱᚢᛞ', name: 'GERTRUD', title: 'Phù thủy Vườn Hồng', nature: 'Hoài nghi (Distrust)', desc: 'Rất coi trọng khu vườn hoa hồng của mình.' },
+  { rune: 'ᚲᚺᚨᚱᛚᛟᛏᛏᛖ', name: 'CHARLOTTE', title: 'Phù thủy Đồ Ngọt', nature: 'Cố chấp (Tenacity)', desc: 'Ẩn sau hình dáng búp bê dễ thương là sinh vật tham lam bánh kẹo.' },
+  { rune: 'ᛟᚴᛏᚨᚡᛁᚨ', name: 'OKTAVIA VON SECKENDORFF', title: 'Phù thủy Nhân Ngư', nature: 'Lụy tình (Love)', desc: 'Hình thái phù thủy của Sayaka Miki.' },
+  { rune: 'ᚹᚨᛚᛈᚢᚱᚷᛁᛊ', name: 'WALPURGISNACHT', title: 'Phù thủy Sân Khấu', nature: 'Vô định (Helplessness)', desc: 'Bão phù thủy khổng lồ xoay vòng trên bầu trời Mitakihara.' },
+  { rune: 'ᚴᚱᛁᛖᛗᚺᛁᛚᛞ', name: 'KRIEMHILD GRETCHEN', title: 'Phù thủy Cứu Rỗi', nature: 'Từ bi (Mercy)', desc: 'Hấp thụ toàn bộ tuyệt vọng của nhân loại.' },
+  { rune: 'ᚺᛟᛗᚢᛚᛁᛚᛚᛦ', name: 'HOMULILLY', title: 'Phù thủy Quả Hạch', nature: 'Tự phủ định (Self-sufficiency)', desc: 'Phù thủy gắn liền với vòng lặp thời gian của Homura.' }
+];
+const witchGrid = document.getElementById('witchGrid');
+const witchSearch = document.getElementById('witchSearch');
+function renderWitches(filter = '') {
+  if (!witchGrid) return;
+  const q = filter.trim().toLowerCase();
+  const list = witchData.filter(w => w.name.toLowerCase().includes(q) || w.title.toLowerCase().includes(q) || w.nature.toLowerCase().includes(q) || w.desc.toLowerCase().includes(q));
+  witchGrid.innerHTML = '';
+  list.forEach(w => {
+    const card = document.createElement('div');
+    card.className = 'witch-card';
+    card.innerHTML = `<div class="witch-front"><div class="witch-rune">${w.rune}</div><div class="witch-sub-hint">Bấm để giải mã hồ sơ</div></div><div class="witch-info"><span class="witch-tag">${w.nature}</span><strong>${w.name}</strong><span><em>${w.title}</em></span><span style="color:#d8d1e6;">${w.desc}</span></div>`;
+    card.addEventListener('click', () => { card.classList.toggle('revealed'); playTone(460, 0.06, 'sine', 0.05); updateSoulGem(3); });
+    witchGrid.appendChild(card);
+  });
+}
+if (witchSearch) witchSearch.addEventListener('input', (e) => renderWitches(e.target.value));
+renderWitches();
 
-  // Thu gọn Spotify Dock
-  const spotifyDock = document.getElementById('spotifyDock');
-  const spotifyToggle = document.getElementById('spotifyToggle');
-  if (spotifyToggle && spotifyDock) {
-    spotifyToggle.addEventListener('click', () => {
-      spotifyDock.classList.toggle('collapsed');
-    });
-  }
+document.getElementById('wikiSearchForm')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const q = document.getElementById('wikiQuery').value.trim();
+  if (!q) return;
+  window.open(`https://exedra.wiki/w/index.php?search=${encodeURIComponent(q)}`, '_blank', 'noopener');
+});
 
-  // Dịch Rune đơn giản
-  const runeInput = document.getElementById('runeInput');
-  const runeOutput = document.getElementById('runeOutput');
-  if (runeInput && runeOutput) {
-    const runeMap = {
-      a: 'ᚨ', b: 'ᛒ', c: 'ᚲ', d: 'ᛞ', e: 'ᛖ', f: 'ᚠ', g: 'ᚷ',
-      h: 'ᚺ', i: 'ᛁ', j: 'ᛃ', k: 'ᚲ', l: 'ᛚ', m: 'ᛗ', n: 'ᚾ',
-      o: 'ᛟ', p: 'ᛈ', q: 'ᛩ', r: 'ᚱ', s: 'ᛊ', t: 'ᛏ', u: 'ᚢ',
-      v: 'ᚹ', w: 'ᚹ', x: 'ᛪ', y: 'ᛇ', z: 'ᛉ'
-    };
-    runeInput.addEventListener('input', () => {
-      const txt = runeInput.value.toLowerCase();
-      if (!txt.trim()) {
-        runeOutput.textContent = 'Nhập chữ ở ô bên trái để xem bản dịch...';
-        return;
-      }
-      runeOutput.textContent = [...txt].map(ch => runeMap[ch] || ch).join('');
-    });
-  }
+const spotifyDock = document.getElementById('spotifyDock');
+const spotifyBar = document.getElementById('spotifyBar');
+const toggleSpotifyBtn = document.getElementById('toggleSpotifyBtn');
+const spotifyResizeHandle = document.getElementById('spotifyResizeHandle');
+if (spotifyDock && spotifyBar && toggleSpotifyBtn && spotifyResizeHandle) {
+  const savedSpotifySize = JSON.parse(localStorage.getItem('spotify_size'));
+  if (savedSpotifySize) { spotifyDock.style.width = `${savedSpotifySize.width}px`; spotifyDock.style.height = `${savedSpotifySize.height}px`; }
+  const savedSpotifyPos = JSON.parse(localStorage.getItem('spotify_pos'));
+  if (savedSpotifyPos) { spotifyDock.style.left = `${savedSpotifyPos.left}px`; spotifyDock.style.top = `${savedSpotifyPos.top}px`; spotifyDock.style.right = 'auto'; spotifyDock.style.bottom = 'auto'; }
+  if (localStorage.getItem('spotify_minimized') === 'true') { spotifyDock.classList.add('minimized'); toggleSpotifyBtn.textContent = '▢'; }
+  toggleSpotifyBtn.addEventListener('click', (e) => { e.stopPropagation(); spotifyDock.classList.toggle('minimized'); const isMin = spotifyDock.classList.contains('minimized'); toggleSpotifyBtn.textContent = isMin ? '▢' : '_'; localStorage.setItem('spotify_minimized', isMin); });
+  let isDragging = false, startX = 0, startY = 0, initialLeft = 0, initialTop = 0;
+  spotifyBar.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; isDragging = true; spotifyDock.classList.add('dragging'); spotifyBar.setPointerCapture(e.pointerId); const rect = spotifyDock.getBoundingClientRect(); initialLeft = rect.left; initialTop = rect.top; startX = e.clientX; startY = e.clientY; spotifyDock.style.left = `${initialLeft}px`; spotifyDock.style.top = `${initialTop}px`; spotifyDock.style.right = 'auto'; spotifyDock.style.bottom = 'auto'; });
+  spotifyBar.addEventListener('pointermove', (e) => { if (!isDragging) return; spotifyDock.style.left = `${Math.max(0, Math.min(initialLeft + e.clientX - startX, window.innerWidth - spotifyDock.offsetWidth))}px`; spotifyDock.style.top = `${Math.max(0, Math.min(initialTop + e.clientY - startY, window.innerHeight - spotifyDock.offsetHeight))}px`; });
+  const stopDrag = (e) => { if (!isDragging) return; isDragging = false; spotifyDock.classList.remove('dragging'); if (spotifyBar.hasPointerCapture(e.pointerId)) spotifyBar.releasePointerCapture(e.pointerId); const rect = spotifyDock.getBoundingClientRect(); localStorage.setItem('spotify_pos', JSON.stringify({ left: rect.left, top: rect.top })); };
+  spotifyBar.addEventListener('pointerup', stopDrag); spotifyBar.addEventListener('pointercancel', stopDrag);
+  let isResizing = false, rStartX = 0, rStartY = 0, initialWidth = 0, initialHeight = 0;
+  spotifyResizeHandle.addEventListener('pointerdown', (e) => { e.stopPropagation(); isResizing = true; spotifyDock.classList.add('resizing'); spotifyResizeHandle.setPointerCapture(e.pointerId); const rect = spotifyDock.getBoundingClientRect(); initialWidth = rect.width; initialHeight = rect.height; rStartX = e.clientX; rStartY = e.clientY; spotifyDock.style.left = `${rect.left}px`; spotifyDock.style.top = `${rect.top}px`; spotifyDock.style.right = 'auto'; spotifyDock.style.bottom = 'auto'; });
+  spotifyResizeHandle.addEventListener('pointermove', (e) => { if (!isResizing) return; spotifyDock.style.width = `${Math.max(250, Math.min(initialWidth + e.clientX - rStartX, window.innerWidth * 0.92))}px`; spotifyDock.style.height = `${Math.max(120, Math.min(initialHeight + e.clientY - rStartY, window.innerHeight * 0.82))}px`; });
+  const stopResize = (e) => { if (!isResizing) return; isResizing = false; spotifyDock.classList.remove('resizing'); if (spotifyResizeHandle.hasPointerCapture(e.pointerId)) spotifyResizeHandle.releasePointerCapture(e.pointerId); localStorage.setItem('spotify_size', JSON.stringify({ width: spotifyDock.offsetWidth, height: spotifyDock.offsetHeight })); };
+  spotifyResizeHandle.addEventListener('pointerup', stopResize); spotifyResizeHandle.addEventListener('pointercancel', stopResize);
+}
 
-  // Exedra Calc
-  const btnCalc = document.getElementById('btnCalcDmg');
-  const calcRes = document.getElementById('calcResult');
-  if (btnCalc && calcRes) {
-    btnCalc.addEventListener('click', () => {
-      const atk = Number(document.getElementById('calcAtk')?.value || 0);
-      const skill = Number(document.getElementById('calcSkill')?.value || 0) / 100;
-      const crit = Number(document.getElementById('calcCrit')?.value || 100) / 100;
-      const def = Number(document.getElementById('calcDef')?.value || 0);
-      const base = Math.max(100, atk * skill - def * 0.45);
-      calcRes.textContent = `Sát thương ước tính: ~${Math.round(base).toLocaleString()} (Crit: ~${Math.round(base * crit).toLocaleString()})`;
-    });
-  }
+document.getElementById('resetAllBtn')?.addEventListener('click', () => {
+  if (!confirm('Xóa toàn bộ màu giao diện, trạng thái Soul Gem và vị trí/kích thước hộp Spotify về mặc định?')) return;
+  localStorage.clear();
+  location.reload();
 });
