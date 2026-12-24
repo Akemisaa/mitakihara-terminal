@@ -612,4 +612,21 @@ input[type="text"] {
     left: auto !important;
     right: 10px !important;
   }
+
+  .mobile-only-tab {
+    display: inline-block;
+  }
+
+  .spotify-dock {
+    display: none !important;
+  }
+
+  .container,
+  .container.wide-mode {
+    padding-bottom: 1rem;
+  }
+}
+
+.mobile-only-tab {
+  display: none;
 }
