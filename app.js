@@ -108,14 +108,21 @@ const handbookData = {
   },
   chouka: {
     name: 'Shi Chouka / Zi Ding Xiang (し・ちょうか / 紫・丁香)',
-    role: 'Điều ước: "..."',
-    age: '',
-    school: '',
-    soulGem: '',
-    personality: '',
-    variants: [],
-    combat: '',
-    relations: []
+    role: 'Điều ước: Khả năng cao liên quan đến cha cô',
+    age: 'Khoảng 15 tuổi (~15)',
+    school: 'Trường Trung học Mitakihara • Thành phố Mitakihara (đồng phục cổ đen) • Liên quan đến Nazukasokotsune',
+    soulGem: 'Chưa rõ chi tiết trên Wiki (Màu chủ đề: Xanh lá & Vàng)',
+    personality: 'Thanh lịch, điềm đạm và trưởng thành; thích hành động chậm rãi, chắc chắn và khó chịu khi sự việc chệch kế hoạch (từng mắng Wasu vì vội đánh Homura mà chưa phân tích điểm yếu). Dù vậy vẫn có mặt trẻ con và dễ ngượng khi ở cạnh bạn bè.',
+    variants: [
+      'Thường phục: Tóc xanh lá nhạt dài búi rối, mái bằng kèm vài lọn tóc xõa qua vai, mắt hổ phách đồng tử trắng và đeo kính xám (giữ nguyên cả khi biến hình). Mặc đồng phục Mitakihara cổ đen phối tất xanh navy dưới gối.',
+      'Ma Pháp Thiếu Nữ: Cổ choàng lông trắng nối cổ áo xanh lá có 3 cúc vàng, áo ống màu be phủ 2 lớp vải xanh đậm viền lông trắng. Váy bí ngô sọc xanh lá có 2 nơ vàng, găng tay dài xanh đậm viền trắng, bốt cao ngang đùi đế trắng viền vàng và nơ vàng buộc lỏng ở tay áo cùng cổ chân phải.',
+      'Tổ chức trực thuộc: Holy Quintet & Định luật Luân hồi (Law of Cycles).'
+    ],
+    combat: 'Sử dụng vũ khí là Gậy Vajra (Vajra-Stick). Có thói quen phân tích kỹ điểm yếu đối thủ trước khi ra tay thay vì hấp tấp tấn công.',
+    relations: [
+      'Kyoko Sakura: Khá hợp cạ nhờ xuất thân tương đồng, dù phần lớn ở đầu Walpurgisnacht Rising là do Ding Xiang cố gắng lấy lòng Kyoko.',
+      'Wasu: Từng nhắc nhở/mắng Wasu vì vội vàng gây chiến với Homura Akemi khi chưa phân tích kỹ điểm yếu.'
+    ]
   },
   wasu: {
     name: 'Wasu / Marguerite (ワス / マルグリート)',
@@ -220,7 +227,19 @@ const witchHandbookData = {
       'Tấn công dứt điểm để đánh bật lớp đầu Kyubey ngụy trang, để lộ và hạ gục hình thái thật bên trong.'
     ]
   },
-  chouka: { name: 'Shi Chouka (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
+  chouka: {
+    name: 'Paola (ゴムの魔女)',
+    role: 'Phù thủy Cao su (Rubber Witch) — Hình thái Witch của Zi Ding Xiang (Shi Chouka)',
+    nature: 'Đàn hồi / Bật lại (Rebounding — tên cũ: Entropic elasticity / Repulsion)',
+    danger: 'Cấp Độ: TRUNG BÌNH – CAO — Xuất hiện tại các bãi biển nghỉ dưỡng (ngủ đông vào mùa vắng khách). Bên trong kết giới là vùng đại dương bất tận khiến nạn nhân lạc vào rất dễ bị dìm chết đuối.',
+    cause: 'Hình thái mới sở hữu một chiếc chân gà duy nhất — được xem là ẩn dụ liên quan đến câu đùa "Why did the chicken cross the road?" (ám chỉ cái chết/tự tử), có thể gắn liền với bi kịch tự tử của cha cô.',
+    power: 'Có khả năng bật nảy tốc độ cao để thực hiện các cú húc toàn thân, dù thực tế thường bận bám chặt vào thuộc hạ để không bị chìm (do Paola hoàn toàn không biết bơi). Thuộc hạ Bona (đóng vai trò Độ nổi / Buoyancy) ngụy trang thành phao bơi, lướt trên mặt nước như bọ gọng vó và bắn bóng biển có khả năng lật ngược bất kỳ ai trúng đòn.',
+    defeat: [
+      'Cẩn thận các phao bơi trôi nổi trên mặt nước vì đó có thể là thuộc hạ Bona ngụy trang.',
+      'Dùng các vũ khí hoặc vật sắc nhọn tấn công thẳng vào Bona (chúng chứa đầy không khí nên cực kỳ sợ vật nhọn).',
+      'Khi Bona bị hạ gục, Paola sẽ mất chỗ bám và dễ dàng bị khống chế vì cô không hề biết bơi ngay trong chính kết giới của mình.'
+    ]
+  },
   wasu:   { name: 'Wasu / Marguerite (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
   kyubey: {
     name: 'Kyubey (インキュベーター)',
