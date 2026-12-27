@@ -253,7 +253,8 @@ function renderHandbook(themeKey) {
 
     const isNagisaWitch = themeKey === 'nagisa';
     const isKyubey = themeKey === 'kyubey';
-    const avatarSrc = isKyubey ? 'images/kyubey.jpg' : `images/doppel-${themeKey}.png`;
+    const noDoppel = ['kyubey', 'selema', 'chouka', 'wasu'];
+    const avatarSrc = noDoppel.includes(themeKey) ? `images/${themeKey}.jpg` : `images/doppel-${themeKey}.png`;
     const defeatTitle = isKyubey ? 'Mối quan hệ thật sự với Holy Quintet' : 'Cách đánh bại &amp; Khắc chế';
     const statusText = isKyubey ? 'Incubator (Lộ nguyên hình)' : 'Đã hóa Phù thủy (Witch)';
     const causeTitle = isKyubey ? 'Bí mật bị che giấu' : 'Nguyên nhân hóa Witch';
@@ -410,7 +411,8 @@ function updateSoulGem(delta) {
     const title = card.querySelector('strong');
     const sub = card.querySelector('small');
 
-    if (img) img.src = (isWitchMode && key !== 'kyubey') ? `images/doppel-${key}.png` : `images/${key}.jpg`;
+    const noDoppel = ['kyubey', 'selema', 'chouka', 'wasu'];
+    if (img) img.src = (isWitchMode && !noDoppel.includes(key)) ? `images/doppel-${key}.png` : `images/${key}.jpg`;
     if (title) title.textContent = isWitchMode ? meta.witchName : meta.normalName;
     if (sub) sub.textContent = isWitchMode ? meta.witchSub : meta.normalSub;
   });
