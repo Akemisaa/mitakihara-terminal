@@ -207,7 +207,19 @@ const witchHandbookData = {
       'Tránh để bị phân tâm bởi ảo ảnh bánh kẹo hoặc số lượng thuộc hạ bên trong kết giới.'
     ]
   },
-  selema: { name: 'Selema Terez (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
+  selema: {
+    name: 'Quitterie',
+    role: 'Phù thủy của những chiếc kim (Needle Witch) — Hình thái Witch của Selema Terez',
+    nature: 'Kính trọng / Tôn trọng (Respect)',
+    danger: 'Cấp Độ: TRUNG BÌNH – CAO — Ngụy trang bằng đầu Kyubey và các thuộc hạ (Familiars) đáng yêu đến mức khiến đối thủ khó lòng xuống tay tấn công.',
+    cause: 'Là tàn dư của một Ma Pháp Thiếu Nữ đã từ bỏ tất cả để chiến đấu vì vũ trụ. Ngay cả sau khi hóa Phù thủy, cô vẫn tin rằng bản thân đang cứu lấy vũ trụ.',
+    power: 'Áo khoác họa tiết thiên hà gắn liền với mục tiêu cứu vũ trụ của Kyubey; hình thái thật mang dáng dấp người cắm kim (Pincushion Man). Thuộc hạ (Familiars — Unknown, nhãn 33/3) là những linh vật trang phục thủ công có nhiệm vụ quyến rũ và làm mềm lòng kẻ địch.',
+    defeat: [
+      'Tuyệt đối không mất cảnh giác hoặc chùn tay trước lớp ngụy trang đầu Kyubey và vẻ đáng yêu của bầy thuộc hạ 33/3.',
+      'Chú ý quan sát bóng người (hình thái Ma Pháp Thiếu Nữ gốc) xuất hiện phía trước mỗi khi Phù thủy gồng đòn.',
+      'Tấn công dứt điểm để đánh bật lớp đầu Kyubey ngụy trang, để lộ và hạ gục hình thái thật bên trong.'
+    ]
+  },
   chouka: { name: 'Shi Chouka (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
   wasu:   { name: 'Wasu / Marguerite (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
   kyubey: {
