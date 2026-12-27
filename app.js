@@ -89,16 +89,17 @@ const handbookData = {
   },
   selema: {
     name: 'Selema Terez (セルマ・テレーゼ)',
-    role: 'Ma Pháp Thiếu Nữ chủ đề may vá • Debut: Magia Exedra • CV: Tomoyo Kurosawa (JP) / Anjali Kunapaneni (EN)',
-    age: 'Học sinh Trung học cơ sở (chưa rõ tuổi cụ thể)',
-    school: 'Trường Trung học Mitakihara • Thành phố Mitakihara (đồng phục cổ đen)',
-    soulGem: 'Chưa rõ chi tiết cụ thể',
+    role: 'Điều ước: Khả năng cao liên quan đến việc cứu thế giới / trở nên hữu ích',
+    age: 'Khoảng 14 tuổi (~14)',
+    school: 'Trường Trung học Mitakihara • Thành phố Mitakihara (đồng phục cổ đen) • Liên quan đến Nazukasokotsune',
+    soulGem: 'Chưa rõ chi tiết trên Wiki (Màu chủ đề: Vàng & Hồng Magenta)',
     personality: 'Ban đầu thể hiện tính cách rất trẻ con, dễ gần và tràn đầy năng lượng nhằm nhanh chóng trở nên thân thiết hơn với Holy Quintet.',
     variants: [
       'Thường phục: Tóc vàng dâu dài qua vai buộc 2 bím xoăn ở đuôi, mắt tím có đồng tử trắng cùng mi trên/dưới rõ nét. Mặc đồng phục Mitakihara cổ đen phối áo len vàng nhạt, tất cổ chân sọc xám và giày chạy bộ đỏ–trắng không dây.',
-      'Ma Pháp Thiếu Nữ (Chủ đề may vá / gối kim): Áo choàng ngắn sọc trắng–vàng–hồng viền lông trắng khâu bằng chỉ đỏ dày. Váy vàng không tay đính cúc chữ X cỡ lớn, chân váy bí ngô chắp vá cắm đầy kim khâu và sợi chỉ đỏ. Đi bốt vàng đế nâu hình ống chỉ rỗng và kẹp tóc xám hình kim chữ V.'
+      'Ma Pháp Thiếu Nữ (Chủ đề may vá / gối kim): Áo choàng ngắn sọc trắng–vàng–hồng viền lông trắng khâu bằng chỉ đỏ dày. Váy vàng không tay đính cúc chữ X cỡ lớn, chân váy bí ngô chắp vá cắm đầy kim khâu và sợi chỉ đỏ. Đi bốt vàng đế nâu hình ống chỉ rỗng và kẹp tóc xám hình kim chữ V.',
+      'Tổ chức trực thuộc: Holy Quintet & Định luật Luân hồi (Law of Cycles).'
     ],
-    combat: 'Có thể triệu hồi các thuộc hạ (Familiars) dạng ống chỉ mắt vàng phát sáng và điều khiển rời các cây kim trên váy bay xung quanh (có thể cưỡi lên kim như cưỡi chổi). Năng lực độc đáo là "khâu" ký ức hoặc danh tính lên người khác (từng khâu Kriemhild Gretchen lên Madoka).',
+    combat: 'Sử dụng vũ khí là Gậy gấu bông (Teddy Bear-Stick). Có thể triệu hồi thuộc hạ (Familiars) dạng ống chỉ mắt vàng phát sáng và điều khiển rời các cây kim trên váy bay xung quanh (có thể cưỡi lên kim như cưỡi chổi). Năng lực độc đáo là "khâu" ký ức hoặc danh tính lên người khác (từng khâu Kriemhild Gretchen lên Madoka).',
     relations: [
       'Mami Tomoe & Nagisa Momoe: Rất hợp cạ và thân thiết với cả hai nhờ tính cách trẻ con, năng động.',
       'Madoka Kaname: Từng dùng năng lực khâu Kriemhild Gretchen lên Madoka để tái biến đổi cô thành hình thái này.',
