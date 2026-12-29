@@ -264,7 +264,19 @@ const witchHandbookData = {
       'Khi Bona bị hạ gục, Paola sẽ mất chỗ bám và dễ dàng bị khống chế vì cô không hề biết bơi ngay trong chính kết giới của mình.'
     ]
   },
-  wasu:   { name: 'Wasu / Marguerite (Witch)', role: 'Phù thủy của ...', nature: '', danger: '', cause: '', power: '', defeat: [] },
+  wasu: {
+    name: 'Walpurgisnacht (舞台装置の魔女)',
+    role: 'Phù thủy Sân Khấu (Stage-constructing Witch) — Hình thái Witch của Wasu / Marguerite',
+    nature: 'Vô định / Bất lực (Helplessness)',
+    danger: 'Cấp Độ: THẢM HỌA — Quá mạnh đến mức không cần ẩn mình trong Kết giới (Labyrinth). Mỗi khi xuất hiện sẽ gây ra cuồng phong san phẳng nền văn minh và cướp đi sinh mạng của hàng nghìn người.',
+    cause: 'Vốn là một Phù thủy đơn lẻ, sau đó hợp nhất với vô số Phù thủy khác để tạo thành hình thái hiện tại. Tên thật không rõ; "Walpurgisnacht" là cái tên do các Ma Pháp Thiếu Nữ đặt.',
+    power: 'Dáng dấp búp bê khổng lồ mặc váy xanh thời Phục Hưng, tay áo đính hồng ngọc đỏ và thân dưới là bánh răng khổng lồ. Khi phần búp bê treo ngược xoay lên đỉnh, cô tạo ra gió bão cuốn phăng mọi thứ. Thuộc hạ (Clowns) là vô số linh hồn Ma Pháp Thiếu Nữ đã ngã xuống bị ma lực của cô thu hút.',
+    defeat: [
+      'Không cần xâm nhập Kết giới vì Walpurgisnacht xuất hiện trực tiếp ngoài thực tại, nhưng cần hỏa lực quy mô lớn mới có thể cản lại.',
+      'Chú ý quan sát hướng xoay của búp bê: khoảnh khắc phần búp bê lật ngược lên đỉnh cũng là lúc đòn cuồng phong hủy diệt được kích hoạt.',
+      'Lưu ý: Hình bóng của Walpurgisnacht và Kriemhild Gretchen hợp thành hai nửa của một chiếc đồng hồ cát; nếu Walpurgisnacht bị hạ, một Ma Pháp Thiếu Nữ khác sẽ có nguy cơ hóa thành Phù thủy còn mạnh hơn cả cô.'
+    ]
+  },
   kyubey: {
     name: 'Kyubey (インキュベーター)',
     role: 'Kẻ Thu Hoạch Năng Lượng — "Dù cô có chết đi, chỉ cần một bản thể khác bước ra là đủ."',
