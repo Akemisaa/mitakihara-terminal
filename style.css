@@ -13,9 +13,18 @@
 [data-theme="nagisa"] { --accent: #ef7c58; --gem: #d95d39; }
 [data-theme="selema"] { --accent: #ebc146; --gem: #c99d24; }
 [data-theme="chouka"] { --accent: #668040; --gem: #4a6029; }
-[data-theme="wasu"] {
-  --accent: #a60084;
-  --gem: linear-gradient(90deg, #a60084, #e3b593);
+[data-theme="wasu"][data-wasu-form="marguerite"] {
+  --accent: #e3b593;
+  --gem: linear-gradient(90deg, #e3b593, #a60084);
+}
+
+.hb-avatar.toggleable {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hb-avatar.toggleable:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 18px var(--accent);
 }
 [data-theme="kyubey"] { --accent: #e5e5e5; --gem: #ff4d6d; }
 
