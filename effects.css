@@ -1,0 +1,166 @@
+/* =====================================================
+   MITAKIHARA TERMINAL — EFFECTS.CSS (VIBE MA PHÁP)
+   Tách riêng hiệu ứng để dễ bật/tắt & chỉnh sửa
+   ===================================================== */
+
+/* 1. NỀN ÁNH SÁNG MÔI TRƯỜNG (ĐỔI MÀU THEO NHÂN VẬT) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 42%),
+    radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--accent) 12%, transparent) 0%, transparent 45%);
+  transition: background 0.5s ease;
+}
+
+/* Chế độ Witch Mode: đường quét CRT mờ */
+body.witch-mode::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 42, 85, 0.03) 0px,
+    rgba(255, 42, 85, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* 2. CHUYỂN TAB MƯỢT (FADE + TRƯỢT NHẸ) */
+@keyframes tabReveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.tab-panel.active {
+  animation: tabReveal 0.28s ease-out;
+}
+
+/* 3. LOGO SOUL GEM LƠ LỬNG */
+@keyframes gemFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+.brand-icon {
+  animation: gemFloat 3.4s ease-in-out infinite;
+}
+
+.brand-icon:hover {
+  animation-play-state: paused;
+}
+
+/* 4. THANH SOUL GEM TRƯỢT MƯỢT & RUNG CẢNH BÁO */
+.progress-fill {
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease !important;
+  will-change: width;
+}
+
+@keyframes gemDangerShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20%      { transform: translate3d(-2px, 0, 0); }
+  40%      { transform: translate3d(2px, 0, 0); }
+  60%      { transform: translate3d(-2px, 0, 0); }
+  80%      { transform: translate3d(2px, 0, 0); }
+}
+
+.soul-status.danger .progress-bar {
+  animation: gemDangerShake 0.35s ease-in-out infinite;
+  will-change: transform;
+  box-shadow: 0 0 12px #ff2a55;
+}
+
+/* 5. PHÁT SÁNG & VỆT SÁNG CHO THẺ NHÂN VẬT */
+@keyframes selectedPulse {
+  0%, 100% {
+    box-shadow: 0 0 12px color-mix(in srgb, var(--swatch, var(--accent)) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 22px color-mix(in srgb, var(--swatch, var(--accent)) 75%, transparent);
+  }
+}
+
+.theme-card.selected {
+  animation: selectedPulse 2.6s ease-in-out infinite;
+}
+
+.theme-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent,
+    rgba(255, 255, 255, 0.14),
+    transparent
+  );
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.theme-card:hover::after {
+  left: 140%;
+}
+
+/* 6. ÁNH SÁNG NHẸ CHO KHUNG HỒ SƠ & ẢNH MINH HỌA */
+.handbook-card {
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 14%, transparent);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.hb-full-img {
+  filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--accent) 28%, transparent));
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.hb-full-img:hover {
+  transform: scale(1.025);
+}
+
+/* 7. Ô RUNE & THẺ PHÙ THỦY */
+.rune-output {
+  text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.witch-card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.witch-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* 8. GIỮ HIỆU NĂNG MƯỢT TRÊN MOBILE & MÁY YẾU */
+@media (max-width: 768px) {
+  .theme-card::after {
+    display: none;
+  }
+  .hb-full-img {
+    filter: none;
+  }
+  body.witch-mode::after {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-icon,
+  .theme-card.selected {
+    animation: none !important;
+  }
+}
