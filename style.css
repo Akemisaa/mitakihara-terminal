@@ -465,26 +465,60 @@ input[type="text"] {
 .spotify-dock.minimized { width: 210px !important; height: auto !important; min-width: 0; min-height: 0; }
 
 /* =====================================================
-   MOBILE RESPONSIVE NÂNG CẤP (<= 768px)
+   MOBILE RESPONSIVE TOÀN DIỆN (<= 768px)
    ===================================================== */
 @media (max-width: 768px) {
-  .hud {
-    padding: 0.85rem 1rem;
-    gap: 0.7rem;
+  html,
+  body {
+    overflow-x: hidden;
   }
 
-  .brand {
+  button,
+  .theme-card,
+  .witch-card,
+  .rune-key,
+  .hb-avatar.toggleable {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* Chặn dính trạng thái hover trên màn hình cảm ứng */
+  button:hover {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: normal;
+  }
+  button.active:hover,
+  .tab-btn.active:hover,
+  .mode-btn.active:hover {
+    background: var(--accent);
+    color: #121016;
+    font-weight: 700;
+  }
+
+  /* GLOBAL HUD */
+  .hud {
+    padding: 0.75rem 0.9rem;
     gap: 0.6rem;
   }
 
+  .brand {
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
   .brand-icon {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
   }
 
   .brand h1 {
-    font-size: 1.05rem;
-    letter-spacing: 0.8px;
+    font-size: 1rem;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .soul-status {
@@ -493,23 +527,24 @@ input[type="text"] {
   }
 
   .meter-info {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     flex-wrap: wrap;
     gap: 6px;
   }
 
   .meter-info button {
-    padding: 0.4rem 0.7rem;
-    font-size: 0.82rem;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.8rem;
   }
 
+  /* TABS BAR */
   .tabs {
-    padding: 0.65rem 0.75rem 0;
+    padding: 0.6rem 0.65rem 0;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    gap: 0.45rem;
+    gap: 0.4rem;
   }
 
   .tabs::-webkit-scrollbar {
@@ -519,8 +554,9 @@ input[type="text"] {
   .tab-btn {
     white-space: nowrap;
     flex-shrink: 0;
-    font-size: 0.88rem;
-    padding: 0.5rem 0.85rem;
+    font-size: 0.85rem;
+    padding: 0.48rem 0.8rem;
+    border-radius: 8px 8px 0 0;
   }
 
   /* Hiện Tab 6 Spotify & ẩn cửa sổ nổi trên Mobile */
@@ -532,116 +568,356 @@ input[type="text"] {
     display: none !important;
   }
 
+  /* MAIN CONTAINER */
   .container,
   .container.wide-mode {
     max-width: 100%;
-    margin: 0.75rem auto;
-    padding: 0 0.6rem 1rem;
+    margin: 0.65rem auto;
+    padding: 0 0.5rem 1.2rem;
   }
 
   .tab-panel {
-    padding: 1rem;
+    padding: 0.9rem;
     border-radius: 10px;
   }
 
-  /* 5 thẻ chọn nhân vật: 2 cột đều, thẻ thứ 5 căn giữa */
+  /* TAB 1: LƯỚI 10 NHÂN VẬT (2 CỘT x 5 HÀNG GỌN GÀNG) */
   .theme-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.65rem;
+    gap: 0.55rem;
+    margin-top: 0.75rem;
   }
 
   .theme-card {
-    padding: 0.8rem 0.5rem;
+    padding: 0.65rem 0.45rem;
+    gap: 0.25rem;
+    border-radius: 9px;
   }
 
-  .theme-card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    max-width: 60%;
-    width: 100%;
-    justify-self: center;
+  .theme-card strong {
+    font-size: 0.86rem;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .theme-card small {
+    font-size: 0.74rem;
+    text-align: center;
   }
 
   .theme-avatar {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 0.15rem;
+  }
+
+  /* TAB 1: KHUNG TIỂU SỬ & ẢNH MINH HỌA */
+  .handbook-card {
+    margin-top: 0.95rem;
+    padding: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .hb-header {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.65rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .hb-title-group {
+    min-width: 0;
+    gap: 0.65rem;
+  }
+
+  .hb-avatar {
     width: 56px;
     height: 56px;
   }
 
-  /* Khung tiểu sử & ảnh toàn thân / witch */
-  .handbook-card {
-    padding: 1rem;
-  }
-
-  .hb-header {
-    gap: 0.75rem;
-    padding-bottom: 0.85rem;
-  }
-
-  .hb-avatar {
-    width: 60px;
-    height: 60px;
-  }
-
   .hb-title-group h3 {
-    font-size: 1.1rem;
+    font-size: 1.02rem;
+    line-height: 1.25;
+    word-break: break-word;
   }
 
   .hb-title-group small {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     display: block;
-    line-height: 1.35;
+    line-height: 1.3;
+    margin-top: 0.15rem;
   }
 
   .hb-soulgem-img {
-    width: 54px;
-    height: 54px;
+    width: 48px;
+    height: 48px;
+    padding: 4px;
   }
 
-  .hb-main-layout,
-  .hb-info-left,
-  .witch-grid {
+  .hb-main-layout {
     grid-template-columns: 1fr;
-    gap: 0.75rem;
+    gap: 0.7rem;
   }
 
+  /* Đưa ảnh toàn thân / Witch lên ngay dưới Header trên mobile */
   .hb-char-right {
+    order: -1;
     padding: 0.5rem;
   }
 
   .hb-full-img {
-    max-height: 320px;
+    max-height: 290px;
   }
 
-  /* Tab 2: Rune Translator */
-  .rune-box {
+  .hb-info-left {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .hb-box {
+    padding: 0.8rem 0.85rem;
+    font-size: 0.86rem;
+  }
+
+  .hb-box h4 {
+    font-size: 0.9rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .hb-relations {
+    margin-top: 0.7rem;
+  }
+
+  /* TAB 2: RUNE TRANSLATOR & WITCH ARCHIVE */
+  .rune-header,
+  .archive-header {
     flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+  }
+
+  .rune-header h2,
+  .archive-header h3 {
+    font-size: 1.08rem;
+  }
+
+  .rune-mode-toggle {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .rune-mode-toggle .mode-btn {
+    flex: 1 1 calc(50% - 0.2rem);
+    text-align: center;
+    padding: 0.45rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .rune-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+    margin: 0.65rem 0;
+  }
+
+  .rune-box input {
+    grid-column: 1 / -1;
+    width: 100%;
+    font-size: 0.9rem;
   }
 
   .rune-output {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     letter-spacing: 2px;
     min-height: 54px;
+    padding: 0.8rem;
+  }
+
+  .rune-dict {
+    padding: 0.65rem 0.75rem;
   }
 
   .rune-dict-grid {
-    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: 0.35rem;
   }
 
-  /* Tab 4 & 5: Wiki / Toolbox */
+  .archive-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0.45rem;
+  }
+
+  .archive-header input,
+  .archive-actions input,
+  .archive-actions button {
+    width: 100%;
+    min-width: 0;
+    font-size: 0.86rem;
+  }
+
+  .witch-grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+    margin-top: 0.8rem;
+  }
+
+  .witch-card {
+    min-height: 120px;
+    padding: 0.95rem;
+  }
+
+  .witch-rune {
+    font-size: 1.25rem;
+  }
+
+  /* TAB 3: QUIZ 35 CÂU (MPTN & WITCH) */
+  .quiz-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+  }
+
+  .quiz-header h2 {
+    font-size: 1.08rem;
+    line-height: 1.3;
+  }
+
+  .quiz-counter {
+    align-self: flex-start;
+    font-size: 0.82rem;
+    padding: 0.25rem 0.65rem;
+  }
+
+  .quiz-progress {
+    margin: 0.75rem 0 0.9rem;
+  }
+
+  .quiz-card {
+    padding: 0.95rem;
+  }
+
+  .quiz-card h3 {
+    font-size: 0.98rem;
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .quiz-options {
+    gap: 0.55rem;
+  }
+
+  .quiz-option-btn {
+    padding: 0.72rem 0.85rem;
+    font-size: 0.88rem;
+    line-height: 1.38;
+  }
+
+  .quiz-nav {
+    gap: 0.5rem;
+    margin-top: 0.95rem;
+    padding-top: 0.75rem;
+  }
+
+  .quiz-nav button {
+    flex: 1;
+    font-size: 0.84rem;
+    padding: 0.5rem 0.6rem;
+    text-align: center;
+  }
+
+  .quiz-result {
+    padding: 0.95rem;
+    font-size: 0.88rem;
+  }
+
+  .result-banner {
+    flex-direction: column;
+    text-align: center;
+    border-left: 0;
+    border-top: 4px solid var(--accent);
+    padding-left: 0;
+    padding-top: 0.85rem;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+
+  .result-avatar {
+    width: 72px;
+    height: 72px;
+  }
+
+  .score-row {
+    grid-template-columns: 92px 1fr 38px;
+    font-size: 0.78rem;
+    gap: 0.4rem;
+  }
+
+  .result-actions {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .result-actions button {
+    width: 100%;
+    text-align: center;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.86rem;
+  }
+
+  /* TAB 4 & 5: WIKI / TOOLBOX */
   .calc-panel {
-    padding: 0.5rem;
+    padding: 0.45rem;
   }
 
   .calc-toolbar {
     flex-direction: column;
     align-items: stretch;
+    gap: 0.5rem;
   }
 
   .wiki-search {
     max-width: 100%;
   }
 
+  .wiki-search input {
+    min-width: 0;
+  }
+
   .calc-frame {
-    height: 70vh;
+    height: 68vh;
+    height: 68dvh;
+  }
+}
+
+/* MÀN HÌNH RẤT NHỎ (<= 420px) */
+@media (max-width: 420px) {
+  .brand h1 {
+    font-size: 0.92rem;
+  }
+
+  .theme-avatar {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hb-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hb-soulgem-img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .score-row {
+    grid-template-columns: 80px 1fr 34px;
+    font-size: 0.74rem;
   }
 }
 
