@@ -142,6 +142,21 @@ const handbookData = {
       'Homura Akemi: Wasu mượn ngoại hình của Homura (chính xác là kết hợp cả nét concept gốc) vì cả hai đều bị thu hút sâu sắc bởi Madoka.'
     ]
   },
+  marguerite: {
+    name: 'Marguerite (マルグリート)',
+    role: 'Điều ước: "..."',
+    age: '...',
+    school: '...',
+    soulGem: '...',
+    personality: '...',
+    variants: [
+      '...'
+    ],
+    combat: '...',
+    relations: [
+      '...'
+    ]
+  },
   kyubey: {
     name: 'Kyubey (キュゥべえ)',
     role: 'Sứ giả của Ma Pháp — Ban tặng điều ước và dẫn dắt các cô gái trở thành Ma Pháp Thiếu Nữ để bảo vệ thế giới khỏi Phù thủy.',
