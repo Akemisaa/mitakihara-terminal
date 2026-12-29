@@ -275,6 +275,8 @@ function toRuneText(str) {
   return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split('').map(c => map[c] || c).join('');
 }
 
+let wasuForm = localStorage.getItem('wasu_form') || 'wasu';
+document.body.setAttribute('data-wasu-form', wasuForm);
 function renderHandbook(themeKey) {
   const box = document.getElementById('handbookContainer');
   if (!box) return;
@@ -345,15 +347,27 @@ function renderHandbook(themeKey) {
     return;
   }
 
-  const d = handbookData[themeKey];
+  const isWasu = themeKey === 'wasu';
+  const activeKey = (isWasu && wasuForm === 'marguerite') ? 'marguerite' : themeKey;
+  const d = handbookData[activeKey] || handbookData[themeKey];
   if (!d) return;
+
+  const avatarFile = isWasu ? `images/${activeKey}.jpg` : `images/${themeKey}.jpg`;
+  const avatarExtraClass = isWasu ? ' toggleable' : '';
+  const avatarTitle = isWasu
+    ? `Bấm để đổi sang ${wasuForm === 'wasu' ? 'Marguerite' : 'Wasu'}`
+    : d.name;
+
   box.innerHTML = `
     <div class="hb-header">
       <div class="hb-title-group">
-        <img src="images/${themeKey}.jpg" alt="${d.name}" class="hb-avatar" onerror="this.style.display='none';" />
-        <div><h3>${d.name}</h3><small>${d.role}</small></div>
+        <img src="${avatarFile}" alt="${d.name}" id="hbAvatarImg" class="hb-avatar${avatarExtraClass}" title="${avatarTitle}" onerror="this.onerror=null; this.src='images/${themeKey}.jpg';" />
+        <div>
+          <h3>${d.name}</h3>
+          <small>${d.role}${isWasu ? ' • <em>(Bấm vào avatar để đổi Wasu ⇄ Marguerite)</em>' : ''}</small>
+        </div>
       </div>
-      <img src="images/soulgem-${themeKey}.png" alt="Soul Gem ${themeKey}" class="hb-soulgem-img" title="Soul Gem của ${d.name}" onerror="this.onerror=null; this.src='images/sorry-madoka.webp'; this.title='Chưa có dữ liệu Soul Gem';" />
+      <img src="images/soulgem-${activeKey}.png" alt="Soul Gem ${activeKey}" class="hb-soulgem-img" title="Soul Gem của ${d.name}" onerror="this.onerror=null; this.src='images/sorry-madoka.webp'; this.title='Chưa có dữ liệu Soul Gem';" />
     </div>
     <div class="hb-main-layout">
       <div class="hb-info-left">
@@ -362,11 +376,20 @@ function renderHandbook(themeKey) {
         <div class="hb-box"><h4>Các biến thể &amp; Hình thái</h4><ul>${d.variants.map(v => `<li>${v}</li>`).join('')}</ul></div>
         <div class="hb-box"><h4>Sức mạnh thực chiến</h4><p>${d.combat}</p></div>
       </div>
-      <div class="hb-char-right"><img src="images/full-${themeKey}.webp" alt="Minh họa ${d.name}" class="hb-full-img" onerror="this.onerror=null; this.src='images/sorry-madoka.webp';" /></div>
+      <div class="hb-char-right"><img src="images/full-${activeKey}.webp" alt="Minh họa ${d.name}" class="hb-full-img" onerror="this.onerror=null; this.src='images/sorry-madoka.webp';" /></div>
     </div>
     <div class="hb-box hb-relations"><h4>Mối quan hệ đối với Holy Quintet</h4><ul>${d.relations.map(r => `<li>${r}</li>`).join('')}</ul></div>
   `;
-}
+
+  if (isWasu) {
+    document.getElementById('hbAvatarImg')?.addEventListener('click', () => {
+      wasuForm = wasuForm === 'wasu' ? 'marguerite' : 'wasu';
+      localStorage.setItem('wasu_form', wasuForm);
+      document.body.setAttribute('data-wasu-form', wasuForm);
+      playTone(wasuForm === 'marguerite' ? 680 : 520, 0.08, 'triangle', 0.06);
+      renderHandbook('wasu');
+    });
+  }
 
 const themeCardMeta = {
   madoka: {
