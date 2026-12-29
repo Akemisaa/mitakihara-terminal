@@ -144,9 +144,12 @@
       <div class="archive-header">
         <div>
           <h3>Hồ Sơ Phù Thủy (Witch Archive)</h3>
-          <small>Bấm vào từng thẻ để giải mã tên thật & thông tin</small>
+          <small>Bấm vào từng thẻ để giải mã tên thật &amp; thông tin • <strong id="witchCount">0 / 10 đã giải mã</strong></small>
         </div>
-        <input type="text" id="witchSearch" placeholder="Tìm Phù thủy (vd: Charlotte, Hoa hồng...)" />
+        <div class="archive-actions">
+          <input type="text" id="witchSearch" placeholder="Tìm Phù thủy (vd: Paola, Quitterie...)" />
+          <button id="revealAllWitchesBtn" type="button">Mở / Ẩn tất cả</button>
+        </div>
       </div>
 
       <div class="witch-grid" id="witchGrid"></div>
