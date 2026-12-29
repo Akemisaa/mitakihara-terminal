@@ -607,36 +607,70 @@ if (runeDictGrid) {
 
 const witchData = [
   { rune: 'ᚷᛖᚱᛏᚱᚢᛞ', name: 'GERTRUD', title: 'Phù thủy Vườn Hồng', nature: 'Hoài nghi (Distrust)', desc: 'Rất coi trọng khu vườn hoa hồng của mình.' },
-  { rune: 'ᚲᚺᚨᚱᛚᛟᛏᛏᛖ', name: 'CHARLOTTE', title: 'Phù thủy Đồ Ngọt', nature: 'Cố chấp (Tenacity)', desc: 'Ẩn sau hình dáng búp bê dễ thương là sinh vật tham lam bánh kẹo.' },
-  { rune: 'ᛟᚴᛏᚨᚡᛁᚨ', name: 'OKTAVIA VON SECKENDORFF', title: 'Phù thủy Nhân Ngư', nature: 'Lụy tình (Love)', desc: 'Hình thái phù thủy của Sayaka Miki.' },
-  { rune: 'ᚹᚨᛚᛈᚢᚱᚷᛁᛊ', name: 'WALPURGISNACHT', title: 'Phù thủy Sân Khấu', nature: 'Vô định (Helplessness)', desc: 'Bão phù thủy khổng lồ xoay vòng trên bầu trời Mitakihara.' },
-  { rune: 'ᚴᚱᛁᛖᛗᚺᛁᛚᛞ', name: 'KRIEMHILD GRETCHEN', title: 'Phù thủy Cứu Rỗi', nature: 'Từ bi (Mercy)', desc: 'Hấp thụ toàn bộ tuyệt vọng của nhân loại.' },
-  { rune: 'ᚺᛟᛗᚢᛚᛁᛚᛚᛦ', name: 'HOMULILLY', title: 'Phù thủy Quả Hạch', nature: 'Tự phủ định (Self-sufficiency)', desc: 'Phù thủy gắn liền với vòng lặp thời gian của Homura.' }
+  { rune: 'ᚲᚺᚨᚱᛚᛟᛏᛏᛖ', name: 'CHARLOTTE', title: 'Phù thủy Đồ Ngọt', nature: 'Cố chấp (Tenacity)', desc: 'Hình thái phù thủy của Nagisa Momoe. Ẩn sau dáng vẻ búp bê dễ thương là thực thể khổng lồ.' },
+  { rune: 'ᚲᚨᚾᛞᛖᛚᛟᚱᛟ', name: 'CANDELORO', title: 'Phù thủy Đón Tiếp', nature: 'Tốt bụng cố chấp (Goodwill)', desc: 'Hình thái phù thủy của Mami Tomoe. Luôn giữ chặt khách lại trong tiệc trà vì sợ cô độc.' },
+  { rune: 'ᛟᚴᛏᚨᚡᛁᚨ', name: 'OKTAVIA VON SECKENDORFF', title: 'Phù thủy Nhân Ngư', nature: 'Lụy tình (Love)', desc: 'Hình thái phù thủy của Sayaka Miki. Chiến đấu trong khán phòng ngập tràn giai điệu violin buồn.' },
+  { rune: 'ᛟᛈᚺᛖᛚᛁᚨ', name: 'OPHELIA', title: 'Phù thủy Vũ Công', nature: 'Tự mâu thuẫn (Emptiness)', desc: 'Hình thái phù thủy của Kyoko Sakura. Lao đi với tốc độ cao cùng ngọn giáo giữa biển lửa.' },
+  { rune: 'ᛩᚢᛁᛏᛏᛖᚱᛁᛖ', name: 'QUITTERIE', title: 'Phù thủy Những Chiếc Kim', nature: 'Kính trọng (Respect)', desc: 'Hình thái phù thủy của Selema Terez. Ngụy trang bằng đầu Kyubey và các thuộc hạ 33/3.' },
+  { rune: 'ᛈᚨᛟᛚᚨ', name: 'PAOLA', title: 'Phù thủy Cao Su', nature: 'Đàn hồi (Rebounding)', desc: 'Hình thái phù thủy của Zi Ding Xiang (Shi Chouka). Bật nảy tốc độ cao nhưng không biết bơi.' },
+  { rune: 'ᚹᚨᛚᛈᚢᚱᚷᛁᛊ', name: 'WALPURGISNACHT', title: 'Phù thủy Sân Khấu', nature: 'Vô định (Helplessness)', desc: 'Hình thái phù thủy của Wasu / Marguerite. Bão phù thủy khổng lồ xoay vòng trên bầu trời Mitakihara.' },
+  { rune: 'ᚴᚱᛁᛖᛗᚺᛁᛚᛞ', name: 'KRIEMHILD GRETCHEN', title: 'Phù thủy Cứu Rỗi', nature: 'Từ bi (Mercy)', desc: 'Hình thái phù thủy của Madoka Kaname. Hấp thụ toàn bộ tuyệt vọng của nhân loại.' },
+  { rune: 'ᚺᛟᛗᚢᛚᛁᛚᛚᛦ', name: 'HOMULILLY', title: 'Phù thủy Quả Hạch', nature: 'Tự phủ định (Self-sufficiency)', desc: 'Hình thái phù thủy của Homura Akemi. Giam giữ thực tại trong đoàn rước đám tang vĩnh cửu.' }
 ];
+
 const witchGrid = document.getElementById('witchGrid');
 const witchSearch = document.getElementById('witchSearch');
+const witchCount = document.getElementById('witchCount');
+
+function updateWitchCount() {
+  if (!witchCount || !witchGrid) return;
+  const total = witchGrid.querySelectorAll('.witch-card').length;
+  const opened = witchGrid.querySelectorAll('.witch-card.revealed').length;
+  witchCount.textContent = `${opened} / ${total} đã giải mã`;
+}
+
 function renderWitches(filter = '') {
   if (!witchGrid) return;
   const q = filter.trim().toLowerCase();
-  const list = witchData.filter(w => w.name.toLowerCase().includes(q) || w.title.toLowerCase().includes(q) || w.nature.toLowerCase().includes(q) || w.desc.toLowerCase().includes(q));
+  const list = witchData.filter(w =>
+    w.name.toLowerCase().includes(q) ||
+    w.title.toLowerCase().includes(q) ||
+    w.nature.toLowerCase().includes(q) ||
+    w.desc.toLowerCase().includes(q) ||
+    w.rune.toLowerCase().includes(q)
+  );
   witchGrid.innerHTML = '';
+  if (list.length === 0) {
+    witchGrid.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:#9e95b0; padding:1.5rem;">Không tìm thấy hồ sơ Phù thủy phù hợp...</div>';
+    updateWitchCount();
+    return;
+  }
   list.forEach(w => {
     const card = document.createElement('div');
     card.className = 'witch-card';
     card.innerHTML = `<div class="witch-front"><div class="witch-rune">${w.rune}</div><div class="witch-sub-hint">Bấm để giải mã hồ sơ</div></div><div class="witch-info"><span class="witch-tag">${w.nature}</span><strong>${w.name}</strong><span><em>${w.title}</em></span><span style="color:#d8d1e6;">${w.desc}</span></div>`;
-    card.addEventListener('click', () => { card.classList.toggle('revealed'); playTone(460, 0.06, 'sine', 0.05); updateSoulGem(3); });
+    card.addEventListener('click', () => {
+      card.classList.toggle('revealed');
+      playTone(460, 0.06, 'sine', 0.05);
+      updateSoulGem(3);
+      updateWitchCount();
+    });
     witchGrid.appendChild(card);
   });
+  updateWitchCount();
 }
+
+document.getElementById('revealAllWitchesBtn')?.addEventListener('click', () => {
+  if (!witchGrid) return;
+  const cards = witchGrid.querySelectorAll('.witch-card');
+  const allRevealed = Array.from(cards).every(c => c.classList.contains('revealed'));
+  cards.forEach(c => c.classList.toggle('revealed', !allRevealed));
+  playTone(allRevealed ? 380 : 620, 0.08, 'triangle', 0.06);
+  updateWitchCount();
+});
+
 if (witchSearch) witchSearch.addEventListener('input', (e) => renderWitches(e.target.value));
 renderWitches();
-
-document.getElementById('wikiSearchForm')?.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const q = document.getElementById('wikiQuery').value.trim();
-  if (!q) return;
-  window.open(`https://exedra.wiki/w/index.php?search=${encodeURIComponent(q)}`, '_blank', 'noopener');
-});
 
 const spotifyDock = document.getElementById('spotifyDock');
 const spotifyBar = document.getElementById('spotifyBar');
