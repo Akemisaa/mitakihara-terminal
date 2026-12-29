@@ -667,3 +667,10 @@ input[type="text"] {
   opacity: 0.85;
   text-align: center;
 }
+
+/* Đổi icon của Selema & Zi Ding Xiang sang đen trắng khi 100% Witch Curse */
+body.witch-mode .theme-card[data-theme-pick="selema"] .theme-avatar,
+body.witch-mode .theme-card[data-theme-pick="chouka"] .theme-avatar,
+body.witch-mode .hb-avatar.bw-witch {
+  filter: grayscale(100%) contrast(1.1);
+}
