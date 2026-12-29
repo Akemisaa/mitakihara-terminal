@@ -430,10 +430,9 @@ function renderHandbook(themeKey) {
       localStorage.setItem('wasu_form', wasuForm);
       document.body.setAttribute('data-wasu-form', wasuForm);
       playTone(wasuForm === 'marguerite' ? 680 : 520, 0.08, 'triangle', 0.06);
-      renderHandbook('wasu');
+      updateSoulGem(0);
     });
   }
-}
 const themeCardMeta = {
   madoka: {
     normalName: 'Madoka Kaname', normalSub: 'Hồng Tinh Khiết',
@@ -517,9 +516,11 @@ function updateSoulGem(delta) {
             ? `images/${key}.jpg`
             : `images/doppel-${key}.png`;
       } else {
-        img.src = `images/${key}.jpg`;
+        img.src = (key === 'wasu' && wasuForm === 'marguerite')
+          ? 'images/marguerite.jpg'
+          : `images/${key}.jpg`;
       }
-    }
+    }  
     if (title) title.textContent = isWitchMode ? meta.witchName : meta.normalName;
     if (sub) sub.textContent = isWitchMode ? meta.witchSub : meta.normalSub;
   });
