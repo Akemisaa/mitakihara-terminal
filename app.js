@@ -390,7 +390,7 @@ function renderHandbook(themeKey) {
       renderHandbook('wasu');
     });
   }
-
+}
 const themeCardMeta = {
   madoka: {
     normalName: 'Madoka Kaname', normalSub: 'Hồng Tinh Khiết',
