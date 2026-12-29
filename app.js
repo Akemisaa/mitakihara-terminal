@@ -666,3 +666,252 @@ document.getElementById('resetAllBtn')?.addEventListener('click', () => {
   localStorage.clear();
   location.reload();
 });
+
+/* =====================================================
+   TAB 3: QUIZ 35 CÂU POV (2 CHẾ ĐỘ: MPTN & WITCH)
+   ===================================================== */
+const quizMeta = {
+  mptn: {
+    madoka: { name: 'Madoka Kaname', color: '#ff7aa2', img: 'images/madoka.jpg', desc: 'Bạn có trái tim dịu dàng, luôn đặt hạnh phúc của người khác lên trước và sẵn sàng hy sinh thầm lặng để cứu lấy mọi người.' },
+    homura: { name: 'Homura Akemi', color: '#9d65ff', img: 'images/homura.jpg', desc: 'Bạn lý trí, kín đáo nhưng lại chung thủy và kiên định đến mức sẵn sàng gánh mọi cô độc vì một người quan trọng nhất.' },
+    mami:   { name: 'Mami Tomoe', color: '#ffd166', img: 'images/mami.jpg', desc: 'Bạn luôn tỏ ra trưởng thành, đáng tin cậy và chu đáo trước mặt mọi người, dù sâu bên trong rất sợ cảm giác cô đơn.' },
+    sayaka: { name: 'Sayaka Miki', color: '#4cc9f0', img: 'images/sayaka.jpg', desc: 'Bạn sống hết mình bằng cảm xúc, trọng nghĩa khí và đôi khi tự đặt áp lực lý tưởng quá lớn lên đôi vai của mình.' },
+    kyoko:  { name: 'Kyoko Sakura', color: '#ff4d6d', img: 'images/kyoko.jpg', desc: 'Bạn thực tế, độc lập, thẳng tính và vẻ ngoài bất cần — nhưng một khi đã tin tưởng ai thì cực kỳ trung thành.' },
+    nagisa: { name: 'Nagisa Momoe', color: '#ef7c58', img: 'images/nagisa.jpg', desc: 'Bạn lém lỉnh, giàu năng lượng và hay pha trò, nhưng thật ra lại tinh tế và hiểu chuyện hơn vẻ ngoài rất nhiều.' },
+    selema: { name: 'Selema Terez', color: '#ebc146', img: 'images/selema.jpg', desc: 'Bạn nhiệt tình, dễ gần và luôn biết cách kết nối mọi người lại gần nhau để tạo ra cảm giác thuộc về.' },
+    chouka: { name: 'Zi Ding Xiang', color: '#668040', img: 'images/chouka.jpg', desc: 'Bạn điềm tĩnh, thích quan sát và phân tích kỹ trước khi hành động; hơi khó chịu khi mọi thứ chệch khỏi kế hoạch.' },
+    wasu:   { name: 'Wasu / Marguerite', color: '#a60084', img: 'images/wasu.jpg', desc: 'Bạn bí ẩn, khác biệt và luôn khao khát tìm ra bản ngã thực sự của chính mình giữa thế giới đầy hỗn loạn.' },
+    kyubey: { name: 'Kyubey', color: '#e5e5e5', img: 'images/kyubey.jpg', desc: 'Bạn cực kỳ logic, bình tĩnh và luôn ưu tiên hiệu suất tối đa thay vì để cảm xúc chi phối các quyết định.' }
+  },
+  witch: {
+    madoka: { name: 'Kriemhild Gretchen', color: '#ff5c8d', img: 'images/doppel-madoka.png', desc: 'Sự đồng cảm vô hạn của bạn có thể trở thành khao khát xóa sạch mọi nỗi đau trên thế giới, dù phải nuốt chửng cả hiện thực.' },
+    homura: { name: 'Homulilly', color: '#9d65ff', img: 'images/doppel-homura.png', desc: 'Khi bị dồn vào đường cùng, bạn dễ tự đóng kín thế giới nội tâm và tự phủ định chính bản thân để bảo vệ điều mình trân quý.' },
+    mami:   { name: 'Candeloro', color: '#ffd166', img: 'images/doppel-mami.png', desc: 'Nỗi sợ bị bỏ lại một mình khiến bạn muốn giữ chặt mọi người ở bên trong không gian ấm áp do chính mình tạo ra.' },
+    sayaka: { name: 'Oktavia von Seckendorff', color: '#4cc9f0', img: 'images/doppel-sayaka.png', desc: 'Bạn yêu và tin rất sâu đậm; khi lý tưởng sụp đổ, nỗi buồn sẽ hóa thành cơn sóng dữ không thể quay đầu.' },
+    kyoko:  { name: 'Ophelia', color: '#ff4d6d', img: 'images/doppel-kyoko.png', desc: 'Đằng sau sự mạnh mẽ và bộc trực là cảm giác trống rỗng khi bạn cảm thấy mọi nỗ lực của mình đều trở nên vô nghĩa.' },
+    nagisa: { name: 'Charlotte / Bebe', color: '#ef7c58', img: 'images/doppel-nagisa.png', desc: 'Bạn mang sự cố chấp trẻ con trước những điều đã bỏ lỡ — vẻ ngoài vô hại nhưng ẩn chứa sức bật cực lớn khi cảm xúc bùng nổ.' },
+    selema: { name: 'Quitterie', color: '#ebc146', img: 'images/selema.jpg', desc: 'Ngay cả khi sụp đổ, bạn vẫn giữ lớp vỏ đáng mến và tin rằng mình đang làm điều tốt đẹp nhất cho tất cả mọi người.' },
+    chouka: { name: 'Paola', color: '#668040', img: 'images/chouka.jpg', desc: 'Bạn luôn bật ngược lại trước áp lực bên ngoài, nhưng lại che giấu nỗi sợ chìm nghỉm khi không còn điểm tựa quen thuộc.' },
+    wasu:   { name: 'Walpurgisnacht', color: '#a60084', img: 'images/wasu-witch.webp', desc: 'Bạn là cơn bão của những mảnh ký ức và cảm xúc dồn nén — xoay vòng vô định nhưng đủ sức làm thay đổi cả một thế giới.' },
+    kyubey: { name: 'Incubator (Kyubey)', color: '#e5e5e5', img: 'images/kyubey.jpg', desc: 'Bạn không bị bóng tối nuốt chửng; ngược lại, bạn đứng ngoài quan sát mọi bi kịch bằng con mắt lạnh lùng và tính toán tuyệt đối.' }
+  }
+};
+
+const quizQuestions = {
+  mptn: [
+    { q: 'Bạn thức dậy và thấy mình đang đứng ở một hành lang xa lạ lúc nửa đêm. Phản xạ đầu tiên của bạn là?', opts: [['Gọi khẽ xem có ai đang bị kẹt ở đây không.', 'madoka'], ['Đứng im quan sát lối thoát và đếm bước chân.', 'homura'], ['Trấn an bản thân rồi bước chậm ra phía có ánh sáng.', 'mami'], ['Lao thẳng tới cửa cuối hành lang để xem chuyện gì.', 'sayaka']] },
+    { q: 'Một người bạn đột nhiên nổi giận và nói lời tổn thương bạn trước đám đông. Bạn làm gì?', opts: [['Im lặng chịu đựng, nghĩ chắc bạn ấy đang rất mệt mỏi.', 'madoka'], ['Rời đi ngay, không giải thích nhưng tự khắc ghi vào lòng.', 'kyoko'], ['Cãi lại ngay tại chỗ vì thấy điều đó quá bất công.', 'sayaka'], ['Phân tích lý do vì sao họ lại mất bình tĩnh đến thế.', 'kyubey']] },
+    { q: 'Nhóm bạn chuẩn bị đi dã ngoại nhưng kế hoạch phút chót bị hỏng hoàn toàn. Bạn sẽ?', opts: [['Cười xòa và nghĩ ra một trò vui ngớ ngẩn để đỡ chán.', 'nagisa'], ['Tự động nhận lo hết đồ ăn và lịch trình dự phòng.', 'mami'], ['Khó chịu nhẹ vì mọi thứ bị đảo lộn ngoài dự tính.', 'chouka'], ['Vẫn đi theo cảm hứng, thấy đâu hay thì ghé đó.', 'wasu']] },
+    { q: 'Nếu được tặng một chiếc đồng hồ có thể làm một việc duy nhất, bạn chọn?', opts: [['Quay lại một ngày bạn muốn bảo vệ một người quan trọng.', 'homura'], ['Dừng lại ở buổi tối vui vẻ nhất bên những người thân yêu.', 'nagisa'], ['Cho bạn thêm thời gian suy nghĩ kỹ trước mọi quyết định.', 'chouka'], ['Đo lường chính xác kết quả trước khi bỏ công sức.', 'kyubey']] },
+    { q: 'Bạn bước vào một lớp học mới nơi chẳng ai quen biết bạn. Cách bạn hòa nhập là?', opts: [['Chủ động bắt chuyện rôm rả để nhanh chóng thân thiết.', 'selema'], ['Ngồi ở góc lớp, chỉ để ý xem ai thực sự đáng tin.', 'homura'], ['Giữ khoảng cách vừa phải và tỏ ra lịch thiệp, chín chắn.', 'mami'], ['Mặc kệ ánh nhìn xung quanh, muốn nói chuyện thì tự tới.', 'kyoko']] },
+    { q: 'Ai đó nhờ bạn giữ một bí mật có thể làm sứt mẻ cả nhóm. Bạn chọn cách nào?', opts: [['Giữ kín một mình dù rất mệt mỏi và cô độc.', 'homura'], ['Nói thẳng sự thật nếu thấy việc giấu giếm là sai trái.', 'sayaka'], ['Khéo léo sắp xếp mọi chuyện để mọi người không cãi nhau.', 'selema'], ['Cân nhắc lợi ích chung: cái nào ít thiệt hại nhất thì làm.', 'kyubey']] },
+    { q: 'Trên đường về nhà trời bất chợt đổ mưa to, bạn chỉ có đúng một chiếc ô. Bạn sẽ?', opts: [['Nhường phần lớn ô cho người đi cạnh dù vai mình ướt hết.', 'madoka'], ['Hỏi xem họ có nhà gần đây không rồi cùng chạy về.', 'mami'], ['Bực mình vì quên xem dự báo thời tiết trước khi ra ngoài.', 'chouka'], ['Không che nữa, đội mưa đi luôn cho mát.', 'kyoko']] },
+    { q: 'Bạn bắt gặp một con vật nhỏ đi lạc có vẻ đang sợ hãi. Bạn làm gì?', opts: [['Lấy chút đồ ăn đang cầm ra chia cho nó ăn ngay.', 'kyoko'], ['Lại gần nhẹ nhàng dỗ dành và tìm xem chủ nó ở đâu.', 'madoka'], ['Bày đủ trò làm mặt hài để chọc nó bớt sợ.', 'nagisa'], ['Quan sát từ xa xem nó có thực sự vô hại không.', 'chouka']] },
+    { q: 'Khi phải làm việc nhóm với người cực kỳ bốc đồng, bạn thường?', opts: [['Nhắc thẳng rằng họ nên phân tích kỹ trước khi làm liều.', 'chouka'], ['Vui vẻ cổ vũ và cố gắng kéo tinh thần cả đội lên.', 'selema'], ['Chịu không nổi nên tự mình nhảy vào gánh luôn phần khó.', 'sayaka'], ['Kệ họ làm gì thì làm miễn đừng ảnh hưởng phần của mình.', 'kyoko']] },
+    { q: 'Nếu có ai hỏi "Điều gì khiến bạn thấy mình thực sự tồn tại?", bạn nghĩ đến?', opts: [['Khi mình mang lại nụ cười hoặc giúp ích cho người khác.', 'madoka'], ['Khi ở cạnh một người khiến mình muốn bảo vệ mãi mãi.', 'homura'], ['Khi có ai đó gọi tên mình bằng sự chân thành.', 'wasu'], ['Khi mình vẫn còn cảm thấy hào hứng với những điều nhỏ bé.', 'nagisa']] },
+    { q: 'Một ngày cuối tuần hoàn toàn rảnh rỗi, bạn thích làm gì nhất?', opts: [['Ở nhà pha đồ uống ngon, đọc sách trong không gian yên tĩnh.', 'mami'], ['Ăn vặt thả ga, lăn lộn xem thứ gì vui vui cả ngày.', 'nagisa'], ['Đi dạo một mình đến nơi chẳng ai biết mình là ai.', 'wasu'], ['Lên kế hoạch chỉnh chu cho cả tuần sắp tới.', 'chouka']] },
+    { q: 'Bạn nhìn thấy một món đồ mà bạn đã muốn rất lâu nhưng giá lại hơi cao. Bạn sẽ?', opts: [['Cân nhắc kỹ công dụng và độ bền rồi mới quyết định.', 'kyubey'], ['Chần chừ mãi rồi thôi, để dành tiền cho lúc cần hơn.', 'homura'], ['Nhờ bạn bè góp ý xem có hợp với mình không.', 'selema'], ['Thích quá thì cố gắng tiết kiệm bằng được để mua.', 'sayaka']] },
+    { q: 'Trong một trò chơi sinh tồn cùng nhóm bạn, vai trò bạn dễ nhận nhất là?', opts: [['Người dẫn đường và giữ tinh thần đoàn kết cho cả đội.', 'mami'], ['Người trinh sát đi trước, tính toán bẫy và đường lui.', 'homura'], ['Người xông pha tuyến đầu để che chắn cho đồng đội.', 'sayaka'], ['Người giữ túi đồ ăn và tìm cách sống sót thực tế nhất.', 'kyoko']] },
+    { q: 'Bạn vô tình phát hiện người mình ngưỡng mộ cũng có mặt yếu đuối. Phản ứng của bạn?', opts: [['Thấy thương hơn và muốn ở bên chia sẻ với họ.', 'madoka'], ['Ngạc nhiên chút thôi, vì ai chẳng có lúc mệt mỏi.', 'kyoko'], ['Lẳng lặng hỗ trợ mà không nói ra để họ khỏi ngại.', 'chouka'], ['Tò mò không biết điều gì khiến họ thay đổi như vậy.', 'wasu']] },
+    { q: 'Khi bị hiểu lầm nhưng giải thích lúc này chỉ làm mọi thứ rối hơn, bạn chọn?', opts: [['Im lặng chịu đựng, miễn kết quả cuối cùng ổn là được.', 'homura'], ['Vẫn cố nói cho bằng rõ vì ghét bị oan ức.', 'sayaka'], ['Đợi mọi người bình tĩnh lại rồi mới phân tích từng điểm.', 'chouka'], ['Không quan tâm lắm, ai tin thì tin không tin thì thôi.', 'kyoko']] },
+    { q: 'Bạn mơ thấy mình đứng giữa một thành phố không có bóng người nào. Cảm giác đầu tiên là?', opts: [['Sợ sự cô độc và muốn chạy đi tìm một tiếng nói quen thuộc.', 'mami'], ['Thấy nhẹ nhõm lạ kỳ vì không còn phải lo lắng cho ai.', 'homura'], ['Hào hứng khám phá xem mình có thể làm gì ở nơi này.', 'nagisa'], ['Tự hỏi mình thực sự là ai trong thế giới trống rỗng này.', 'wasu']] },
+    { q: 'Khi một người lạ khen bạn rất dễ thương và đáng mến, bạn thường?', opts: [['Cười tươi cảm ơn và nhanh chóng làm quen với họ.', 'selema'], ['Ngượng chín mặt và lúng túng không biết đáp sao.', 'chouka'], ['Nghi ngờ xem họ có đang muốn nhờ vả gì không.', 'kyubey'], ['Mỉm cười lịch sự nhưng trong lòng thấy hơi xa cách.', 'mami']] },
+    { q: 'Nếu được chọn một món quà tặng bất kỳ cho người bạn thân nhất, bạn sẽ?', opts: [['Món đồ thủ công bạn tự tay làm dù mất nhiều thời gian.', 'selema'], ['Một bữa ăn thật ngon hai đứa thích ăn nhất.', 'kyoko'], ['Thứ họ đang cần nhất mà họ ngại không dám mua.', 'madoka'], ['Món quà mang ý nghĩa gợi nhớ kỷ niệm chung của cả hai.', 'wasu']] },
+    { q: 'Khi nghe một bản nhạc buồn lúc đêm khuya, bạn thường nghĩ gì?', opts: [['Nhớ về những lời hứa và quyết định trong quá khứ.', 'homura'], ['Tưởng tượng ra đủ thứ viễn cảnh lãng mạn hoặc bi tráng.', 'sayaka'], ['Thấy lòng dịu lại và muốn ngủ một giấc thật sâu.', 'nagisa'], ['Chỉ phân tích giai điệu xem sao nó lại gây cảm xúc như vậy.', 'kyubey']] },
+    { q: 'Bạn vô tình làm hỏng đồ dùng của người khác. Cách bạn xử lý?', opts: [['Lập tức xin lỗi rối rít và đề nghị đền lại bằng được.', 'madoka'], ['Ngại ngùng nhận lỗi rồi nghĩ cách sửa lại khéo léo nhất.', 'selema'], ['Nói thẳng và mua ngay món mới tương đương trả lại.', 'kyoko'], ['Đánh giá mức độ thiệt hại trước khi đưa ra phương án.', 'kyubey']] },
+    { q: 'Mọi người đang tranh cãi rất căng về hai hướng giải quyết. Bạn đứng ở đâu?', opts: [['Cố hòa giải để đôi bên lắng nghe cảm xúc của nhau.', 'madoka'], ['Chọn phương án mang lại hiệu quả thực tế cao nhất.', 'kyubey'], ['Bảo vệ phương án mà bạn tin là công bằng và đúng đắn.', 'sayaka'], ['Đứng ngoài nghe hết rồi mới chỉ ra lỗ hổng của cả hai.', 'chouka']] },
+    { q: 'Một ngày nọ bạn phát hiện ai cũng nhìn mình như người quen, nhưng không ai nhớ rõ tên bạn. Bạn?', opts: [['Thấy buồn cười và thấy bản thân thật kỳ lạ.', 'wasu'], ['Cảm thấy hụt hẫng vì sợ mình không hề quan trọng.', 'mami'], ['Lập tức đi tìm hiểu xem nguyên nhân bất thường từ đâu.', 'homura'], ['Nhún vai bỏ qua, miễn được sống tự do là ổn.', 'kyoko']] },
+    { q: 'Nếu phải gạt bỏ một thứ để đạt được mục tiêu lớn hơn, bạn thấy khó bỏ nhất là?', opts: [['Niềm tin và sự ấm áp giữa người với người.', 'madoka'], ['Kỷ niệm gắn với người mình không thể quên.', 'homura'], ['Sự công nhận của những người xung quanh.', 'mami'], ['Cảm giác tự hào về nguyên tắc của bản thân.', 'sayaka']] },
+    { q: 'Khi bị ép làm một việc mà bạn chẳng hiểu ý nghĩa là gì, bạn sẽ?', opts: [['Hỏi thẳng mục đích cuối cùng rồi mới chịu bắt tay làm.', 'kyubey'], ['Làm theo qua loa cho xong rồi đi tìm thứ thú vị hơn.', 'nagisa'], ['Cố tìm cách biến nó thành việc hữu ích cho cả nhóm.', 'selema'], ['Từ chối thẳng nếu thấy việc đó vô nghĩa.', 'kyoko']] },
+    { q: 'Trong buổi tiệc đông người, bạn thường ở vị trí nào?', opts: [['Khu bàn đồ ăn, vừa nhâm nhi vừa trò chuyện rôm rả.', 'nagisa'], ['Chăm chút xem khách khứa có thiếu thứ gì không.', 'mami'], ['Góc khuất yên tĩnh, quan sát xem mọi người đang làm gì.', 'wasu'], ['Đứng cạnh một người thân duy nhất suốt cả buổi.', 'homura']] },
+    { q: 'Bạn đang giữ một cơ hội rất hiếm nhưng chỉ có thể nhường cho một người khác hoặc tự dùng. Bạn sẽ?', opts: [['Nhường cho người đang cần nó hơn mình.', 'madoka'], ['Tự dùng nếu mình chắc chắn làm tốt hơn ai hết.', 'kyubey'], ['Phân vân mãi vì sợ làm người kia thất vọng.', 'mami'], ['Chia sẻ hoặc tìm cách để cả hai đều không bị thiệt.', 'selema']] },
+    { q: 'Điều gì khiến bạn dễ mất kiên nhẫn nhất ở người khác?', opts: [['Hành động hấp tấp mà chẳng chịu suy nghĩ trước sau.', 'chouka'], ['Sự giả tạo, nói một đằng làm một nẻo.', 'sayaka'], ['Sự lãng phí đồ ăn hoặc công sức của người khác.', 'kyoko'], ['Cứ mãi chần chừ không chịu đưa ra quyết định hợp lý.', 'kyubey']] },
+    { q: 'Khi gặp lại một người bạn cũ đã rất lâu không liên lạc, bạn sẽ?', opts: [['Ríu rít kể đủ chuyện trên trời dưới biển như chưa từng xa.', 'nagisa'], ['Hỏi han nhẹ nhàng và tinh tế về cuộc sống hiện tại của họ.', 'mami'], ['Hơi bối rối nhưng vẫn cố tỏ ra điềm đạm, tự nhiên.', 'chouka'], ['Tự hỏi không biết họ còn nhớ mình của trước đây không.', 'wasu']] },
+    { q: 'Nếu cuộc đời bạn là một cuốn truyện, thể loại bạn muốn nhất là?', opts: [['Một câu chuyện ấm áp nơi ai cũng được hạnh phúc.', 'madoka'], ['Một vòng lặp kịch tính nơi bạn làm chủ được kết cục.', 'homura'], ['Một chuyến phiêu lưu vui nhộn đầy màu sắc bất ngờ.', 'nagisa'], ['Một tác phẩm bí ẩn khiến người đọc phải đoán mãi.', 'wasu']] },
+    { q: 'Bạn nhận ra mình đang đứng trước một lựa chọn mà bên nào cũng có người bị tổn thương. Bạn sẽ?', opts: [['Tự gánh phần thiệt về phía mình.', 'madoka'], ['Chọn con đường giữ an toàn cho người quan trọng nhất.', 'homura'], ['Chọn phương án ít tổn thất tổng thể nhất dù bị ghét.', 'kyubey'], ['Cố chấp đi tìm một con đường thứ ba không ai nghĩ tới.', 'sayaka']] },
+    { q: 'Thứ gì thường khiến bạn thấy tự ti hoặc ngại ngùng nhất?', opts: [['Khi thấy mình quá vụng về hoặc dễ xúc động trước bạn bè.', 'chouka'], ['Khi bị ai đó nhìn thấu nỗi sợ cô đơn bên trong.', 'mami'], ['Khi không chắc bản thân có thực sự thuộc về nhóm không.', 'selema'], ['Khi chẳng biết mình thực sự muốn gì cho tương lai.', 'wasu']] },
+    { q: 'Bạn vừa hoàn thành xong một dự án rất khó. Việc đầu tiên bạn làm là?', opts: [['Tự thưởng cho mình một món ngon thật đã.', 'kyoko'], ['Chụp lại hoặc kể ngay cho cả nhóm cùng ăn mừng.', 'selema'], ['Thở phào rồi kiểm tra lại xem còn sót lỗi nào không.', 'chouka'], ['Ăn mừng nhẹ rồi bắt tay luôn vào mục tiêu kế tiếp.', 'kyubey']] },
+    { q: 'Khi ai đó khóc ngay trước mặt bạn, phản ứng tự nhiên của bạn là?', opts: [['Ôm họ hoặc ngồi cạnh im lặng cho tới khi họ nguôi ngoai.', 'madoka'], ['Lúng túng đi mua đồ ăn hoặc khăn giấy đưa cho họ.', 'nagisa'], ['An ủi nhẹ nhàng và nói rằng họ không cần gồng nữa.', 'mami'], ['Muốn hỏi rõ ai đã làm họ ra nông nỗi này.', 'sayaka']] },
+    { q: 'Nếu phải rời đi khỏi thành phố hiện tại mà chỉ mang được 1 thứ, bạn chọn?', opts: [['Món kỷ vật của người mình thương nhớ nhất.', 'homura'], ['Cuốn sổ tay ghi lại những kỷ niệm cùng bạn bè.', 'selema'], ['Một ít đồ thiết yếu gọn nhẹ, đi đâu cũng sống được.', 'kyoko'], ['Chẳng mang gì cả, bắt đầu lại một danh tính hoàn toàn mới.', 'wasu']] },
+    { q: 'Ngay lúc này, một giọng nói thì thầm hỏi bạn có muốn thay đổi hiện tại không. Bạn đáp?', opts: [['"Có, nếu điều đó giúp mọi người không còn đau khổ nữa."', 'madoka'], ['"Có, miễn là tôi có thể giữ lấy người ấy an toàn."', 'homura'], ['"Chưa vội, tôi cần nghe rõ toàn bộ điều kiện trước đã."', 'kyubey'], ['"Không cần phép màu, tôi tự giải quyết được cuộc đời mình."', 'kyoko']] }
+  ],
+  witch: [
+    { q: 'Khi bạn rơi vào khoảnh khắc tuyệt vọng nhất, thế giới xung quanh trong mắt bạn biến thành?', opts: [['Một vùng trời trắng xóa lặng ngắt, chẳng còn tiếng khóc.', 'madoka'], ['Một đoàn rước lặng lẽ lặp đi lặp lại trong bóng tối.', 'homura'], ['Một bàn tiệc trà ấm áp nhưng không có chiếc ghế nào có khách.', 'mami'], ['Một khán phòng ngập nước vang vọng tiếng nhạc buồn.', 'sayaka']] },
+    { q: 'Nỗi sợ nào âm thầm bám lấy bạn nhiều nhất khi màn đêm buông xuống?', opts: [['Sợ bị bỏ lại hoàn toàn một mình không ai nhớ tới.', 'mami'], ['Sợ mất đi chỗ dựa duy nhất và bị nhấn chìm.', 'chouka'], ['Sợ mọi cố gắng và lý tưởng của mình đều là vô nghĩa.', 'kyoko'], ['Sợ mình đang đánh mất chính bản thân, không còn là ai cả.', 'wasu']] },
+    { q: 'Nếu cảm xúc tiêu cực của bạn mang một hình dáng, nó giống thứ gì nhất?', opts: [['Một cơn bão lớn cuốn phăng mọi thứ trên đường đi.', 'wasu'], ['Một món đồ chơi dễ thương nhưng bên trong đầy răng sắc.', 'nagisa'], ['Một chiếc gối cắm đầy kim nhưng được khâu bằng chỉ đẹp.', 'selema'], ['Một ngọn lửa cháy âm ỉ trong không gian trống rỗng.', 'kyoko']] },
+    { q: 'Bạn muốn đối mặt với những người đã từng làm tổn thương mình như thế nào?', opts: [['Tha thứ cho tất cả bằng cách xóa sạch mọi nỗi đau.', 'madoka'], ['Đóng cửa thế giới lại, tự giam mình để không ai chạm tới.', 'homura'], ['Cho họ thấy nỗi đau của mình qua từng giai điệu không lời.', 'sayaka'], ['Phớt lờ cảm xúc đó — điều gì đã qua không còn giá trị.', 'kyubey']] },
+    { q: 'Khi mất kiểm soát hoàn toàn, điều gì thường kích hoạt cơn giận hoặc nỗi buồn của bạn?', opts: [['Sự phản bội từ người hoặc lý tưởng mà bạn tin tuyệt đối.', 'sayaka'], ['Cảm giác bị hối tiếc vì một điều ước quá nhỏ bé trong quá khứ.', 'nagisa'], ['Bị người khác nhìn thấu lớp mặt nạ vui vẻ bạn luôn cố giữ.', 'selema'], ['Nhận ra mình đã làm sai dù đã cố kiểm soát mọi thứ.', 'chouka']] },
+    { q: 'Một không gian trú ẩn an toàn trong tâm trí bạn sẽ trông như thế nào?', opts: [['Biển rộng bất tận nhưng bạn chỉ nổi được nhờ một chiếc phao.', 'chouka'], ['Căn phòng đầy bánh kẹo và đồ ngọt phủ kín mọi ngóc ngách.', 'nagisa'], ['Rạp hát khổng lồ với những ánh đèn quay cuồng không ngừng.', 'wasu'], ['Khu vườn tĩnh lặng nơi bạn không còn phải nghe thấy điều gì.', 'homura']] },
+    { q: 'Khi có ai đó tiến quá gần đến vết thương lòng của bạn, bạn sẽ?', opts: [['Dùng nụ cười dịu dàng che đi để họ khỏi lo lắng hay nghi ngờ.', 'selema'], ['Tạo ra khoảng cách lạnh lùng và tự phủ định sự quan tâm đó.', 'homura'], ['Phản ứng gay gắt để đẩy họ ra xa trước khi bị tổn thương.', 'kyoko'], ['Níu giữ họ lại vì sợ nếu họ đi mất thì mình sẽ lại cô độc.', 'mami']] },
+    { q: 'Bạn thường nghĩ gì về khái niệm "hy sinh vì người khác"?', opts: [['Nếu một lần đánh đổi cứu được tất cả, mình sẵn sàng làm.', 'madoka'], ['Chỉ có thể hy sinh vì duy nhất một người xứng đáng.', 'homura'], ['Đó là sự trao đổi năng lượng cần thiết để duy trì cân bằng.', 'kyubey'], ['Mình đã cố giúp mà, sao cuối cùng lại chẳng còn ai bên cạnh?', 'mami']] },
+    { q: 'Một món đồ bị vỡ tan trước mặt bạn. Cảm xúc thoáng qua đầu tiên là?', opts: [['Nhớ về những thứ mình từng ước nhưng đã lỡ tay đánh mất.', 'nagisa'], ['Tự nhủ có cố nhặt lại cũng chẳng còn như xưa nữa.', 'kyoko'], ['Thấy đau nhói như chính niềm tin của mình vừa rạn nứt.', 'sayaka'], ['Ngồi xuống cẩn thận khâu vá lại, cố giữ dáng vẻ hoàn hảo.', 'selema']] },
+    { q: 'Nếu phải mang một "bản chất" gắn liền với linh hồn mình, bạn chọn?', opts: [['Từ bi — gánh hết đau khổ thay cho thế gian.', 'madoka'], ['Cố chấp — bám lấy điều mình khao khát đến tận cùng.', 'nagisa'], ['Si tình — sống chết trọn vẹn cho một cảm xúc sâu nặng.', 'sayaka'], ['Vô định — xoay vòng mãi không tìm được điểm dừng.', 'wasu']] },
+    { q: 'Bạn bước vào một căn phòng toàn gương soi. Thứ bạn ngại nhìn thấy nhất là?', opts: [['Sự trống rỗng trong ánh mắt khi không còn mục tiêu nào.', 'kyoko'], ['Hình ảnh một kẻ luôn phải giả vờ mạnh mẽ để không bị bỏ rơi.', 'mami'], ['Một bản sao vô hồn không còn nhớ tên thật của chính mình.', 'wasu'], ['Cái giá thực sự mình phải trả để giữ mọi người bên cạnh.', 'homura']] },
+    { q: 'Trong giấc mơ lặp đi lặp lại, bạn thường làm gì?', opts: [['Cứ chạy mãi về phía trước nhưng sân khấu dưới chân cứ quay ngược.', 'wasu'], ['Ngồi chờ ở bàn trà mà chẳng bao giờ nghe tiếng gõ cửa.', 'mami'], ['Cố giữ chặt mặt nước để không bị kéo ngược xuống đáy.', 'chouka'], ['Đứng nhìn cả thế giới vỡ vụn từ một nơi rất xa và lạnh.', 'kyubey']] },
+    { q: 'Điều gì khiến bạn dễ bật cười cay đắng nhất?', opts: [['Nghe ai đó nói "mọi chuyện rồi sẽ tự ổn thôi".', 'kyoko'], ['Nhận ra mình đã trao quá nhiều cho một lời hứa mong manh.', 'sayaka'], ['Bị người ta hiểu lầm là hoàn toàn bình thường và vô hại.', 'nagisa'], ['Thấy mọi người cứ lặp đi lặp lại cùng một sai lầm.', 'kyubey']] },
+    { q: 'Nếu bạn có thể xóa bỏ một cảm xúc khỏi con người mình, đó là?', opts: [['Nỗi sợ cô độc dai dẳng mỗi khi ở một mình.', 'mami'], ['Cảm giác bất lực khi không bảo vệ được điều mình muốn.', 'homura'], ['Sự hối hận muộn màng về một lựa chọn quá ngây thơ.', 'nagisa'], ['Tất cả cảm xúc — vì không có cảm xúc thì sẽ chẳng đau nữa.', 'kyubey']] },
+    { q: 'Khi đứng trước ranh giới sụp đổ, câu nói nào giống tiếng lòng của bạn nhất?', opts: [['"Giá như mình đừng bao giờ tin rằng ai cũng sẽ thấu hiểu."', 'sayaka'], ['"Giá như ngay từ đầu mình đã tham lam hơn một chút."', 'nagisa'], ['"Làm ơn, đừng rời đi... hãy ở lại đây mãi mãi đi."', 'mami'], ['"Nếu chẳng còn cách nào khác, mình sẽ tự kết thúc tất cả."', 'madoka']] },
+    { q: 'Thứ vũ khí phòng vệ thầm lặng của bạn trước cuộc sống khắc nghiệt là?', opts: [['Sự hài hước và vẻ ngoài ngây ngô khiến ai cũng hạ cảnh giác.', 'nagisa'], ['Tấm khiên lạnh lùng khiến chẳng ai dám lại gần.', 'homura'], ['Khả năng bật nảy lại ngay khi vừa bị đánh trúng.', 'chouka'], ['Lớp vỏ dễ mến khiến đối thủ khó lòng xuống tay.', 'selema']] },
+    { q: 'Bạn nhìn thấy một đàn bướm đang bay về phía ngọn lửa. Bạn nghĩ gì?', opts: [['Thương chúng quá, giá có thể dập tắt mọi ngọn lửa trên đời.', 'madoka'], ['Giống hệt mình khi cố lao vào thứ biết rõ sẽ làm mình đau.', 'sayaka'], ['Quy luật tự nhiên thôi, cái gì rồi cũng sẽ tan biến.', 'kyubey'], ['Ít ra chúng còn có một mục tiêu để hướng tới.', 'wasu']] },
+    { q: 'Khi mọi thứ xung quanh bạn sụp đổ cùng lúc, bạn có xu hướng?', opts: [['Tự rút lui và dựng một bức tường cao không ai bước vào nổi.', 'homura'], ['Vẫn mỉm cười bảo mọi người đừng lo, mình đang cứu lấy tất cả.', 'selema'], ['Bùng nổ như một cơn gió lốc quét qua tất cả mọi người.', 'wasu'], ['Lặng lẽ buông xuôi, để bản thân trôi theo cảm giác trống rỗng.', 'kyoko']] },
+    { q: 'Đâu là "chiếc phao" tinh thần mà bạn sợ bị đâm thủng nhất?', opts: [['Niềm tin rằng mình đang làm điều đúng cho cả thế giới.', 'selema'], ['Sự bình tĩnh bề ngoài để che đi nỗi hoảng loạn bên trong.', 'chouka'], ['Kỷ niệm về những ngày còn được ở bên người mình thương.', 'mami'], ['Ý nghĩ rằng sự tồn tại của mình vẫn còn mang lại ý nghĩa.', 'kyoko']] },
+    { q: 'Nếu phải nhốt mình trong một khung cảnh nghệ thuật, bạn chọn?', opts: [['Bức tranh cắt dán đầy kim chỉ và hoa văn thủ công.', 'selema'], ['Mái vòm khổng lồ bao phủ cả bầu trời đen kịt.', 'madoka'], ['Sân khấu xoay với những bánh răng cũ kỹ và con rối.', 'wasu'], ['Đoàn tàu cô độc chạy mãi dưới đại dương sâu thẳm.', 'sayaka']] },
+    { q: 'Khi bạn nói dối để tự bảo vệ mình, bạn thường nói gì?', opts: [['"Mình ổn mà, tự làm một mình quen rồi."', 'mami'], ['"Chẳng sao đâu, thứ đó mình cũng không cần nữa."', 'kyoko'], ['"Không phải mình đau buồn đâu, chỉ là đang tính toán thôi."', 'kyubey'], ['"Chỉ cần giữ nụ cười này là mọi người sẽ vui thôi."', 'selema']] },
+    { q: 'Ai đó bất ngờ ôm bạn thật chặt khi bạn đang gồng mình. Phản ứng của bạn?', opts: [['Bật khóc nức nở vì cuối cùng cũng có người ở lại.', 'mami'], ['Cứng đờ người vì lâu rồi không quen được quan tâm như vậy.', 'homura'], ['Cười gượng rồi nhẹ nhàng gỡ ra vì ngại để lộ điểm yếu.', 'chouka'], ['Hỏi khẽ xem họ có thực sự biết mình là ai không.', 'wasu']] },
+    { q: 'Trong mắt người ngoài, điều gì ở bạn dễ bị hiểu lầm nhất?', opts: [['Tưởng bạn lạnh lùng vô cảm, nhưng thật ra chỉ đang cố chịu đựng.', 'homura'], ['Tưởng bạn vô tư chẳng biết buồn, nhưng thật ra hối hận rất nhiều.', 'nagisa'], ['Tưởng bạn cứng cỏi chẳng biết sợ, nhưng thật ra rất cô đơn.', 'kyoko'], ['Tưởng bạn tốt bụng vô điều kiện, nhưng thật ra luôn có mục đích.', 'kyubey']] },
+    { q: 'Khi phải đánh đổi một điều rất quý để thoát khỏi nỗi đau, bạn sẽ?', opts: [['Chịu đựng thêm chút nữa, biết đâu vẫn có thể cứu được ai đó.', 'madoka'], ['Chấp nhận đánh đổi để bảo vệ thứ duy nhất không thể mất.', 'homura'], ['Tự hỏi liệu có thứ gì xứng đáng với nỗi đau đó không.', 'kyoko'], ['Lạnh lùng cân đo giữa chi phí và kết quả đạt được.', 'kyubey']] },
+    { q: 'Nếu cuộc đời có nút "Tua lại", bạn sợ điều gì nhất khi bấm vào?', opts: [['Sợ lại lặp lại đúng những nỗi đau cũ mà không đổi được gì.', 'wasu'], ['Sợ lại phải nhìn người mình yêu thương rời đi lần nữa.', 'homura'], ['Sợ bản thân vẫn yếu lòng và ước đúng điều ngây thơ ấy.', 'nagisa'], ['Sợ sẽ đánh mất những ký ức đau nhưng rất thật.', 'sayaka']] },
+    { q: 'Bạn đang lạc giữa một biển sương mù trắng xóa. Thứ gì kéo bạn lại mặt đất?', opts: [['Một giọng nói dịu dàng gọi tên mình từ xa.', 'madoka'], ['Một miếng bánh ngọt hay thứ gì gợi cảm giác ấm áp.', 'nagisa'], ['Một tiếng đàn buồn vang lên giữa không trung.', 'sayaka'], ['Một điểm tựa chắc chắn giúp mình không bị chìm xuống.', 'chouka']] },
+    { q: 'Điều gì khiến bạn thấy khó tha thứ cho chính bản thân mình nhất?', opts: [['Đã quá tin tưởng và đặt hết trái tim vào một người không đáng.', 'sayaka'], ['Đã không đủ dũng khí nói ra điều mình thực sự muốn.', 'nagisa'], ['Đã vô tình làm tổn thương người khác chỉ vì cố gắng giúp họ.', 'selema'], ['Đã đánh mất sự kiểm soát và để cảm xúc kéo mình đi xa.', 'chouka']] },
+    { q: 'Khi nghe người khác gọi bạn là "người tốt", bạn cảm thấy thế nào?', opts: [['Vui nhưng cũng thấy nặng nề vì phải luôn cố làm tốt hơn.', 'madoka'], ['Thấy hơi buồn cười vì bên trong mình chẳng hoàn hảo thế.', 'selema'], ['Thấy mình như đang lừa dối họ bằng một lớp vỏ đẹp.', 'mami'], ['Thấy khái niệm tốt hay xấu thật ra chẳng có ý nghĩa gì.', 'kyubey']] },
+    { q: 'Nếu nỗi buồn của bạn có âm thanh, nó sẽ nghe giống gì?', opts: [['Tiếng bánh răng rít lên chậm rãi giữa cơn gió mạnh.', 'wasu'], ['Tiếng violin ngân dài đơn độc trong hội trường vắng.', 'sayaka'], ['Tiếng nước vỗ đều đều vào một chiếc phao trôi vô định.', 'chouka'], ['Sự im lặng tuyệt đối không còn bất kỳ tạp âm nào.', 'madoka']] },
+    { q: 'Bạn cảm thấy mình dễ "tổn thương" nhất khi ở trong tình huống nào?', opts: [['Phải đứng nhìn người khác đau khổ mà chẳng làm gì được.', 'madoka'], ['Khi mọi người quay lưng và để mình ở lại một mình.', 'mami'], ['Khi kế hoạch mình dựng công phu bị phá vỡ bất ngờ.', 'chouka'], ['Khi bị ép buộc phải nhìn thẳng vào sự vô nghĩa của mọi thứ.', 'kyoko']] },
+    { q: 'Thứ ánh sáng nào vẫn còn le lói trong bạn ngay cả lúc đen tối nhất?', opts: [['Hy vọng rằng ai đó sẽ mỉm cười khi nhớ tới mình.', 'selema'], ['Quyết tâm không bao giờ để người ấy phải khóc nữa.', 'homura'], ['Khao khát được sống thật tự do không bị ràng buộc.', 'kyoko'], ['Sự tò mò về câu trả lời cuối cùng của vũ trụ.', 'kyubey']] },
+    { q: 'Nếu ai đó đến phá vỡ "kết giới" an toàn mà bạn tự dựng lên, bạn sẽ?', opts: [['Hoang mang và phản kháng dữ dội vì sợ lại bị tổn thương.', 'chouka'], ['Lặng lẽ buông tay, để họ nhìn thấy sự thật phía sau.', 'homura'], ['Đón chào họ như một vị khách quý không muốn cho về.', 'mami'], ['Nhìn thẳng vào họ xem họ có chịu nổi sức nóng của cơn bão.', 'wasu']] },
+    { q: 'Bạn nghĩ bi kịch lớn nhất của con người là gì?', opts: [['Có quá nhiều hy vọng rồi lại sụp đổ vì chính hy vọng đó.', 'kyubey'], ['Yêu thương quá sâu đậm đến mức tự hủy hoại chính mình.', 'sayaka'], ['Sống cả đời mà chẳng bao giờ biết mình thực sự là ai.', 'wasu'], ['Nhận ra sự cố gắng bao lâu nay đều chỉ là vô nghĩa.', 'kyoko']] },
+    { q: 'Nếu phải rời bỏ thế giới này, bạn muốn để lại điều gì phía sau?', opts: [['Một thế giới nhẹ nhàng hơn, nơi không ai phải khóc nữa.', 'madoka'], ['Một dấu ấn đủ lớn để không ai có thể quên mất mình.', 'wasu'], ['Sự an toàn trọn vẹn cho người mà mình trân quý nhất.', 'homura'], ['Một lời nhắc rằng những điều nhỏ bé cũng rất quý giá.', 'nagisa']] },
+    { q: 'Cuối cùng, nếu bóng tối đang hỏi "Bạn có muốn nghỉ ngơi mãi mãi không?", bạn đáp?', opts: [['"Có, nếu nó giúp xóa sạch mọi gánh nặng cho tất cả."', 'madoka'], ['"Không, tôi vẫn còn một lời hứa chưa thể buông tay."', 'homura'], ['"Không đời nào, tôi vẫn chưa chịu chìm xuống đâu."', 'chouka'], ['"Câu hỏi thật vô nghĩa — tôi vẫn còn việc phải hoàn tất."', 'kyubey']] }
+  ]
+};
+
+let quizMode = 'mptn';
+let quizIndex = 0;
+let quizAnswers = [];
+
+const quizModeMptnBtn = document.getElementById('quizModeMptnBtn');
+const quizModeWitchBtn = document.getElementById('quizModeWitchBtn');
+const quizTitle = document.getElementById('quizTitle');
+const quizCounter = document.getElementById('quizCounter');
+const quizProgressBar = document.getElementById('quizProgressBar');
+const quizCard = document.getElementById('quizCard');
+const quizQuestionText = document.getElementById('quizQuestionText');
+const quizOptions = document.getElementById('quizOptions');
+const quizPrevBtn = document.getElementById('quizPrevBtn');
+const quizRestartBtn = document.getElementById('quizRestartBtn');
+const quizResult = document.getElementById('quizResult');
+
+function setQuizMode(mode) {
+  quizMode = mode;
+  quizIndex = 0;
+  quizAnswers = [];
+  if (quizModeMptnBtn) quizModeMptnBtn.classList.toggle('active', mode === 'mptn');
+  if (quizModeWitchBtn) quizModeWitchBtn.classList.toggle('active', mode === 'witch');
+  if (quizTitle) {
+    quizTitle.textContent = mode === 'mptn'
+      ? 'Bạn Sẽ Là Ma Pháp Thiếu Nữ Nào?'
+      : 'Bạn Sẽ Hóa Thành Phù Thủy (Witch) Nào?';
+  }
+  if (quizCard) quizCard.style.display = 'block';
+  if (quizResult) quizResult.style.display = 'none';
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const list = quizQuestions[quizMode];
+  if (!list || !quizQuestionText || !quizOptions) return;
+
+  const current = list[quizIndex];
+  const total = list.length;
+  if (quizCounter) quizCounter.textContent = `Câu ${quizIndex + 1} / ${total}`;
+  if (quizProgressBar) quizProgressBar.style.width = `${((quizIndex + 1) / total) * 100}%`;
+  if (quizPrevBtn) quizPrevBtn.disabled = quizIndex === 0;
+
+  quizQuestionText.textContent = `${quizIndex + 1}. ${current.q}`;
+  quizOptions.innerHTML = '';
+
+  current.opts.forEach(([label, targetKey], optIdx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'quiz-option-btn' + (quizAnswers[quizIndex] === optIdx ? ' selected' : '');
+    btn.textContent = label;
+    btn.addEventListener('click', () => {
+      quizAnswers[quizIndex] = optIdx;
+      playTone(540, 0.05, 'sine', 0.05);
+      if (quizIndex < total - 1) {
+        quizIndex++;
+        renderQuizQuestion();
+      } else {
+        showQuizResult();
+      }
+    });
+    quizOptions.appendChild(btn);
+  });
+}
+
+function showQuizResult() {
+  const list = quizQuestions[quizMode];
+  const metaGroup = quizMeta[quizMode];
+  const scores = {};
+  Object.keys(metaGroup).forEach(k => scores[k] = 0);
+
+  list.forEach((item, idx) => {
+    const chosen = quizAnswers[idx];
+    if (chosen !== undefined && item.opts[chosen]) {
+      const key = item.opts[chosen][1];
+      if (scores[key] !== undefined) scores[key]++;
+    }
+  });
+
+  const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const [winnerKey, winnerScore] = sorted[0];
+  const winner = metaGroup[winnerKey];
+  const maxScore = Math.max(winnerScore, 1);
+
+  if (quizCard) quizCard.style.display = 'none';
+  if (quizResult) {
+    quizResult.style.display = 'block';
+    const bwStyle = (quizMode === 'witch' && (winnerKey === 'selema' || winnerKey === 'chouka'))
+      ? 'filter: grayscale(100%) contrast(1.1);'
+      : '';
+    const rowsHtml = sorted.map(([k, sc]) => {
+      const info = metaGroup[k];
+      const pct = Math.round((sc / maxScore) * 100);
+      return `
+        <div class="score-row">
+          <span>${info.name}</span>
+          <div class="score-bar-bg"><div class="score-bar-fill" style="width:${pct}%; background:${info.color};"></div></div>
+          <span style="text-align:right;">${sc} đ</span>
+        </div>
+      `;
+    }).join('');
+
+    quizResult.innerHTML = `
+      <div class="result-banner" style="border-color:${winner.color};">
+        <img src="${winner.img}" alt="${winner.name}" class="result-avatar" style="border-color:${winner.color}; ${bwStyle}" onerror="this.onerror=null; this.src='images/${winnerKey}.jpg';" />
+        <div>
+          <small style="color:#b8b0c8;">${quizMode === 'mptn' ? 'Kết quả Ma Pháp Thiếu Nữ' : 'Kết quả Phù Thủy (Witch)'}</small>
+          <h3 style="margin:0.2rem 0; color:${winner.color};">${winner.name}</h3>
+          <p style="margin:0;">${winner.desc}</p>
+        </div>
+      </div>
+      <div class="score-breakdown">${rowsHtml}</div>
+      <div class="result-actions">
+        <button id="quizRetryBtn" type="button">↻ Làm lại bài này</button>
+        <button id="quizSwitchModeBtn" type="button">${quizMode === 'mptn' ? '☾ Thử chế độ Witch (35 câu)' : '✦ Thử chế độ Ma Pháp Thiếu Nữ (35 câu)'}</button>
+        <button id="quizApplyThemeBtn" type="button">Xem hồ sơ &amp; đổi màu sang ${winner.name}</button>
+      </div>
+    `;
+
+    document.getElementById('quizRetryBtn')?.addEventListener('click', () => setQuizMode(quizMode));
+    document.getElementById('quizSwitchModeBtn')?.addEventListener('click', () => setQuizMode(quizMode === 'mptn' ? 'witch' : 'mptn'));
+    document.getElementById('quizApplyThemeBtn')?.addEventListener('click', () => {
+      if (quizMode === 'witch' && corruption < 100) updateSoulGem(100 - corruption);
+      if (quizMode === 'mptn' && corruption >= 100) updateSoulGem(-100);
+      applyTheme(winnerKey);
+      document.querySelector('.tab-btn[data-tab="timeline"]')?.click();
+    });
+  }
+}
+
+quizModeMptnBtn?.addEventListener('click', () => setQuizMode('mptn'));
+quizModeWitchBtn?.addEventListener('click', () => setQuizMode('witch'));
+quizPrevBtn?.addEventListener('click', () => {
+  if (quizIndex > 0) {
+    quizIndex--;
+    renderQuizQuestion();
+  }
+});
+quizRestartBtn?.addEventListener('click', () => setQuizMode(quizMode));
+
+// Khởi chạy mặc định ở chế độ MPTN
+setQuizMode('mptn');
