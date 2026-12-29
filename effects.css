@@ -1,7 +1,15 @@
 /* =====================================================
-   MITAKIHARA TERMINAL — EFFECTS.CSS (VIBE MA PHÁP)
-   Tách riêng hiệu ứng để dễ bật/tắt & chỉnh sửa
+   MITAKIHARA TERMINAL — EFFECTS.CSS (FULL V2)
+   Hiệu ứng Intro, Tựa đề, Hào quang Avatar, Witch Glitch
    ===================================================== */
+
+/* Giữ nội dung nổi lên trên lớp bụi phép thuật */
+.hud,
+.tabs,
+.container {
+  position: relative;
+  z-index: 1;
+}
 
 /* 1. NỀN ÁNH SÁNG MÔI TRƯỜNG (ĐỔI MÀU THEO NHÂN VẬT) */
 body::before {
@@ -9,11 +17,21 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: -1;
+  z-index: -2;
   background:
     radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 42%),
     radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--accent) 12%, transparent) 0%, transparent 45%);
   transition: background 0.5s ease;
+}
+
+/* Canvas bụi phép thuật nằm giữa nền và nội dung */
+#magicParticles {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* Chế độ Witch Mode: đường quét CRT mờ */
@@ -25,14 +43,100 @@ body.witch-mode::after {
   z-index: 9998;
   background: repeating-linear-gradient(
     0deg,
-    rgba(255, 42, 85, 0.03) 0px,
-    rgba(255, 42, 85, 0.03) 1px,
+    rgba(255, 42, 85, 0.035) 0px,
+    rgba(255, 42, 85, 0.035) 1px,
     transparent 1px,
     transparent 3px
   );
 }
 
-/* 2. CHUYỂN TAB MƯỢT (FADE + TRƯỢT NHẸ) */
+/* 2. TỰA ĐỀ "MITAKIHARA // TERMINAL" (INTRO + XUYÊN SUỐT) */
+@keyframes titleIntro {
+  0% {
+    opacity: 0;
+    letter-spacing: 8px;
+    filter: blur(8px);
+    transform: translateY(-6px);
+  }
+  65% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 1.5px;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes titleShimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes titleBreath {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 45%, transparent));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 85%, transparent));
+  }
+}
+
+@keyframes witchTitleGlitch {
+  0%, 88%, 100% {
+    transform: translate(0, 0);
+    text-shadow:
+      1.5px 0 0 rgba(255, 0, 85, 0.85),
+      -1.5px 0 0 rgba(0, 255, 255, 0.65),
+      0 0 14px rgba(255, 42, 85, 0.7);
+  }
+  90% {
+    transform: translate(-2px, 1px) skewX(-2deg);
+    text-shadow:
+      3px 0 0 rgba(255, 0, 85, 1),
+      -3px 0 0 rgba(0, 255, 255, 0.9);
+  }
+  92% {
+    transform: translate(2px, -1px) skewX(2deg);
+    text-shadow:
+      -2px 0 0 rgba(255, 0, 85, 0.95),
+      2px 0 0 rgba(0, 255, 255, 0.9);
+  }
+  94% {
+    transform: translate(-1px, 0);
+  }
+}
+
+.brand h1 {
+  background: linear-gradient(
+    90deg,
+    var(--text) 0%,
+    var(--accent) 40%,
+    #ffffff 50%,
+    var(--accent) 60%,
+    var(--text) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation:
+    titleIntro 0.95s cubic-bezier(0.22, 1, 0.36, 1) both,
+    titleShimmer 5.5s linear 0.95s infinite,
+    titleBreath 3s ease-in-out 0.95s infinite;
+}
+
+/* Khi bật 100% Witch Mode: tựa đề chuyển sang Glitch đỏ–cyan */
+body.witch-mode .brand h1 {
+  background: none;
+  -webkit-text-fill-color: #ffe8ee;
+  color: #ffe8ee;
+  animation: witchTitleGlitch 2.4s infinite;
+}
+
+/* 3. CHUYỂN TAB MƯỢT (FADE + TRƯỢT NHẸ) */
 @keyframes tabReveal {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -42,7 +146,7 @@ body.witch-mode::after {
   animation: tabReveal 0.28s ease-out;
 }
 
-/* 3. LOGO SOUL GEM LƠ LỬNG */
+/* 4. LOGO SOUL GEM LƠ LỬNG */
 @keyframes gemFloat {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-4px); }
@@ -56,7 +160,7 @@ body.witch-mode::after {
   animation-play-state: paused;
 }
 
-/* 4. THANH SOUL GEM TRƯỢT MƯỢT & RUNG CẢNH BÁO */
+/* 5. THANH SOUL GEM TRƯỢT MƯỢT & RUNG CẢNH BÁO */
 .progress-fill {
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease !important;
   will-change: width;
@@ -76,7 +180,31 @@ body.witch-mode::after {
   box-shadow: 0 0 12px #ff2a55;
 }
 
-/* 5. PHÁT SÁNG & VỆT SÁNG CHO THẺ NHÂN VẬT */
+/* 6. HÀO QUANG (AURA) QUANH AVATAR */
+@keyframes avatarHalo {
+  0%, 100% {
+    box-shadow:
+      0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent),
+      0 0 14px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 6px color-mix(in srgb, var(--accent) 18%, transparent),
+      0 0 26px color-mix(in srgb, var(--accent) 85%, transparent);
+  }
+}
+
+.hb-avatar,
+.theme-card.selected .theme-avatar {
+  animation: avatarHalo 2.6s ease-in-out infinite;
+}
+
+body.witch-mode .hb-avatar,
+body.witch-mode .theme-card.selected .theme-avatar {
+  animation: avatarHalo 1.3s ease-in-out infinite;
+}
+
+/* 7. PHÁT SÁNG & VỆT SÁNG CHO THẺ NHÂN VẬT */
 @keyframes selectedPulse {
   0%, 100% {
     box-shadow: 0 0 12px color-mix(in srgb, var(--swatch, var(--accent)) 45%, transparent);
@@ -116,7 +244,7 @@ body.witch-mode::after {
   left: 140%;
 }
 
-/* 6. ÁNH SÁNG NHẸ CHO KHUNG HỒ SƠ & ẢNH MINH HỌA */
+/* 8. ÁNH SÁNG NHẸ CHO KHUNG HỒ SƠ & ẢNH MINH HỌA */
 .handbook-card {
   box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 14%, transparent);
   transition: border-color 0.35s ease, box-shadow 0.35s ease;
@@ -131,7 +259,7 @@ body.witch-mode::after {
   transform: scale(1.025);
 }
 
-/* 7. Ô RUNE & THẺ PHÙ THỦY */
+/* 9. Ô RUNE & THẺ PHÙ THỦY */
 .rune-output {
   text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent);
 }
@@ -145,7 +273,7 @@ body.witch-mode::after {
   box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
-/* 8. GIỮ HIỆU NĂNG MƯỢT TRÊN MOBILE & MÁY YẾU */
+/* 10. GIỮ HIỆU NĂNG MƯỢT TRÊN MOBILE & MÁY YẾU */
 @media (max-width: 768px) {
   .theme-card::after {
     display: none;
@@ -154,13 +282,14 @@ body.witch-mode::after {
     filter: none;
   }
   body.witch-mode::after {
-    opacity: 0.5;
+    opacity: 0.45;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .brand-icon,
-  .theme-card.selected {
+  .theme-card.selected,
+  .hb-avatar {
     animation: none !important;
   }
 }
