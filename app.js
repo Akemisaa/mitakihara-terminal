@@ -124,16 +124,23 @@ const handbookData = {
       'Wasu: Từng nhắc nhở/mắng Wasu vì vội vàng gây chiến với Homura Akemi khi chưa phân tích kỹ điểm yếu.'
     ]
   },
-  wasu: {
-    name: 'Wasu / Marguerite (ワス / マルグリート)',
-    role: 'Điều ước: "..."',
-    age: '',
-    school: '',
-    soulGem: '',
-    personality: '',
-    variants: [],
-    combat: '',
-    relations: []
+ wasu: {
+    name: 'Wasu (ワス)',
+    role: 'Tên viết tắt của Walpurgis • Điều ước: Xem hồ sơ Marguerite',
+    age: 'Không rõ (Unknown)',
+    school: 'Trường Trung học Mitakihara • Liên quan đến Nazukasokotsune',
+    soulGem: 'Chữ Rune khắc trên Soul Gem đọc là "Anonymous" (Màu chủ đề: Trắng, Đen, Magenta)',
+    personality: 'Kỳ quặc, vô tư và nổi tiếng khắp trường nhưng không ai nhớ rõ tên; nói chuyện kiểu tiểu thư (ojou-sama). Thực chất là tập hợp các linh hồn tạo nên Walpurgisnacht trở về từ Nazukasokotsune nên không có bản ngã riêng, mượn ngoại hình Homura vì cùng say mê Madoka và luôn tìm kiếm danh tính mà không biết chính mình là Marguerite.',
+    variants: [
+      'Thường phục: Ngoại hình gần giống Homura nhưng tóc tím đậm gợn sóng, mắt đỏ đồng tử trắng và đeo băng đô đen chữ thập. Mặc đồng phục Mitakihara phối legging xám ngang gối và giày cao gót xám đính pha lê vàng hình thoi.',
+      'Ma Pháp Thiếu Nữ (Lấy cảm hứng từ concept gốc của Homura): Áo ống xám đậm viền vàng, áo khoác trắng dài chạm gót giống áo bác sĩ, vải trắng quấn cổ và ngực kèm chữ thập vải xám. Tất xám cộc lệch (một bên ngang đùi có bèo, một bên rách ngang gối), bốt trắng gót đen và mũ vòng hào quang tâm màu Magenta.',
+      'Sau khi lộ danh tính Walpurgisnacht: Đổi áo khoác trắng sang mũ hề xanh navy mang dáng dấp phần đầu của Walpurgisnacht.'
+    ],
+    combat: 'Sử dụng vũ khí là Gậy Thiên Thần (Angel-Stick). Thuộc phe Định luật Luân hồi (Law of Cycles) và có hình thái Phù thủy là Walpurgisnacht.',
+    relations: [
+      'Madoka Kaname: Bám riết và tìm đến tận nhà Madoka chỉ để nói chuyện; luôn gọi Madoka là "Marguerite" nhằm tìm kiếm bản ngã cho chính mình.',
+      'Homura Akemi: Wasu mượn ngoại hình của Homura (chính xác là kết hợp cả nét concept gốc) vì cả hai đều bị thu hút sâu sắc bởi Madoka.'
+    ]
   },
   kyubey: {
     name: 'Kyubey (キュゥべえ)',
