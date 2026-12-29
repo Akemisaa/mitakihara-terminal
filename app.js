@@ -144,17 +144,19 @@ const handbookData = {
   },
   marguerite: {
     name: 'Marguerite (マルグリート)',
-    role: 'Điều ước: "..."',
-    age: '...',
-    school: '...',
-    soulGem: '...',
-    personality: '...',
+    role: 'Điều ước: "Tôi ước có thể cứu lấy tất cả các Ma Pháp Thiếu Nữ."',
+    age: 'Không rõ (Unknown)',
+    school: 'Không rõ (Nghề nghiệp: Con người, Ma Pháp Thiếu Nữ, Nữ tu)',
+    soulGem: 'Hình bầu dục màu vàng kim, nằm ở vùng cổ / ngực (Màu chủ đề: Trắng & Vàng kim)',
+    personality: 'Chưa có mô tả chi tiết trên Wiki. Bản thân từng xuất hiện từ rất sớm trong Concept Movie và gắn liền với tên gọi gốc Marguerita (ngọc trai / hoa cúc trắng vàng).',
     variants: [
-      '...'
+      'Ma Pháp Thiếu Nữ (Chủ đề Giáo sĩ / Nữ tu): Tóc vàng sáng (trắng–vàng), mắt vàng nhạt. Mặc trang phục tông trắng–vàng phản ánh năng lực chữa lành / thanh tẩy, đội mũ trùm trắng (cofia) và đeo Soul Gem bầu dục vàng kim ở cổ/ngực.',
+      'Tên gốc trong concept art là Marguerita (マルグリータ). Thuộc phe Định luật Luân hồi (Law of Cycles).'
     ],
-    combat: '...',
+    combat: 'Vũ khí: Chưa rõ (Unknown). Gắn liền với năng lực chữa lành và thanh tẩy (healing/purification). Hình thái Phù thủy: Walpurgisnacht.',
     relations: [
-      '...'
+      'Wasu: Wasu thực chất là tập hợp các linh hồn tạo nên Walpurgisnacht, luôn khao khát tìm lại danh tính của Marguerite mà không hay biết chính mình từng là Marguerite.',
+      'Madoka Kaname: Trong hình thái Wasu, cô luôn bám lấy và gọi Madoka là "Marguerite".'
     ]
   },
   kyubey: {
