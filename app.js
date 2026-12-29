@@ -310,8 +310,15 @@ function renderHandbook(themeKey) {
 
     const isNagisaWitch = themeKey === 'nagisa';
     const isKyubey = themeKey === 'kyubey';
-    const noDoppel = ['kyubey', 'selema', 'chouka', 'wasu'];
-    const avatarSrc = noDoppel.includes(themeKey) ? `images/${themeKey}.jpg` : `images/doppel-${themeKey}.png`;
+    const bwWitch = ['selema', 'chouka'];
+    const avatarSrc = isKyubey
+      ? 'images/kyubey.jpg'
+      : themeKey === 'wasu'
+        ? 'images/wasu-witch.webp'
+        : bwWitch.includes(themeKey)
+          ? `images/${themeKey}.jpg`
+          : `images/doppel-${themeKey}.png`;
+    const bwClass = bwWitch.includes(themeKey) ? ' bw-witch' : '';
     const defeatTitle = isKyubey ? 'Mối quan hệ thật sự với Holy Quintet' : 'Cách đánh bại &amp; Khắc chế';
     const statusText = isKyubey ? 'Incubator (Lộ nguyên hình)' : 'Đã hóa Phù thủy (Witch)';
     const causeTitle = isKyubey ? 'Bí mật bị che giấu' : 'Nguyên nhân hóa Witch';
@@ -331,7 +338,7 @@ function renderHandbook(themeKey) {
     box.innerHTML = `
       <div class="hb-header">
         <div class="hb-title-group">
-          <img src="${avatarSrc}" alt="${w.name}" class="hb-avatar" onerror="this.style.display='none';" />
+          <img src="${avatarSrc}" alt="${w.name}" class="hb-avatar${bwClass}" onerror="this.onerror=null; this.src='images/${themeKey}.jpg';" />
           <div><h3>${w.name}</h3><small>${w.role}</small></div>
         </div>
         <img src="images/exedra-icon.png" alt="Grief Seed" class="hb-soulgem-img" title="Grief Seed" onerror="this.style.display='none';" />
@@ -437,9 +444,9 @@ const themeCardMeta = {
     witchName: 'Ophelia', witchSub: 'Đỏ Tự Mâu Thuẫn'
   },
   nagisa: { normalName: 'Nagisa Momoe', normalSub: 'Cam San Hô', witchName: 'Charlotte', witchSub: 'Cam Cố Chấp' },
-  selema: { normalName: 'Selema Terez', normalSub: 'Vàng Nghệ', witchName: 'Selema Terez', witchSub: 'Vàng Nghệ' },
-  chouka: { normalName: 'Zi Ding Xiang', normalSub: 'Xanh Rêu', witchName: 'Zi Ding Xiang', witchSub: 'Xanh Rêu' },
-  wasu:   { normalName: 'Wasu / Marguerite', normalSub: 'Tím Hồng – Cam Đào', witchName: 'Wasu / Marguerite', witchSub: 'Tím Hồng – Cam Đào' },
+  selema: { normalName: 'Selema Terez', normalSub: 'Vàng Nghệ', witchName: 'Quitterie', witchSub: 'Vàng Kính Trọng' },
+  chouka: { normalName: 'Zi Ding Xiang', normalSub: 'Xanh Rêu', witchName: 'Paola', witchSub: 'Xanh Đàn Hồi' },
+  wasu:   { normalName: 'Wasu / Marguerite', normalSub: 'Tím Hồng – Cam Đào', witchName: 'Walpurgisnacht', witchSub: 'Tím Hồng – Vô Định' },
   kyubey: { normalName: 'Kyubey', normalSub: 'Trắng Khế Ước', witchName: 'Kyubey', witchSub: 'Trắng Khế Ước' }
 };
 
@@ -489,8 +496,18 @@ function updateSoulGem(delta) {
     const title = card.querySelector('strong');
     const sub = card.querySelector('small');
 
-    const noDoppel = ['kyubey', 'selema', 'chouka', 'wasu'];
-    if (img) img.src = (isWitchMode && !noDoppel.includes(key)) ? `images/doppel-${key}.png` : `images/${key}.jpg`;
+   const noDoppel = ['kyubey', 'selema', 'chouka'];
+    if (img) {
+      if (isWitchMode) {
+        img.src = key === 'wasu'
+          ? 'images/wasu-witch.webp'
+          : noDoppel.includes(key)
+            ? `images/${key}.jpg`
+            : `images/doppel-${key}.png`;
+      } else {
+        img.src = `images/${key}.jpg`;
+      }
+    }
     if (title) title.textContent = isWitchMode ? meta.witchName : meta.normalName;
     if (sub) sub.textContent = isWitchMode ? meta.witchSub : meta.normalSub;
   });
