@@ -164,17 +164,18 @@
 
   /* 5. VÒNG TRÒN MA PHÁP XOAY MỜ PHÍA SAU AVATAR */
   function attachMagicCircle() {
-    const group = document.querySelector('#handbookContainer .hb-title-group');
-    if (group && !group.querySelector('.magic-circle-bg')) {
-      const circle = document.createElement('span');
-      circle.className = 'magic-circle-bg';
-      group.prepend(circle);
-    }
-  }
-  const hbContainer = document.getElementById('handbookContainer');
-  if (hbContainer) {
-    attachMagicCircle();
-    new MutationObserver(attachMagicCircle).observe(hbContainer, { childList: true, subtree: true });
+    const avatar = document.querySelector('#handbookContainer .hb-avatar');
+    if (!avatar || avatar.closest('.hb-avatar-wrap')) return;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'hb-avatar-wrap';
+
+    const circle = document.createElement('span');
+    circle.className = 'magic-circle-bg';
+
+    avatar.parentNode.insertBefore(wrap, avatar);
+    wrap.appendChild(circle);
+    wrap.appendChild(avatar);
   }
 
   /* 6. GIẢI MÃ CHỮ KIỂU RUNE KHI MỞ THẺ PHÙ THỦY */
