@@ -1,6 +1,7 @@
 /* =====================================================
-   MITAKIHARA TERMINAL — EFFECTS.CSS (FULL V3)
+   MITAKIHARA TERMINAL — EFFECTS.CSS (FULL V4)
    Đầy đủ 3 cụm: Transition • Tương tác chuột • Chi tiết Tab
+   Đã fix căn giữa Magic Circle trên cả PC & Mobile
    ===================================================== */
 
 /* Giữ nội dung nổi trên nền sáng */
@@ -213,12 +214,20 @@ body.witch-mode .cursor-spark {
   position: relative;
 }
 
+.hb-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
 .magic-circle-bg {
   position: absolute;
-  left: 34px;
+  left: 50%;
   top: 50%;
-  width: 96px;
-  height: 96px;
+  width: calc(100% + 22px);
+  height: calc(100% + 22px);
   border-radius: 50%;
   border: 1.5px dashed color-mix(in srgb, var(--accent) 55%, transparent);
   box-shadow: inset 0 0 12px color-mix(in srgb, var(--accent) 22%, transparent);
@@ -410,10 +419,6 @@ body.witch-mode .theme-card.selected .theme-avatar {
   }
   body.witch-mode::after {
     opacity: 0.45;
-  }
-  .magic-circle-bg {
-    width: 82px;
-    height: 82px;
   }
 }
 
