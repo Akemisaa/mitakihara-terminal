@@ -31,7 +31,7 @@ body::before {
   width: 100vw;
   height: 100vh;
   pointer-events: none;
-  z-index: 0;
+  z-index: 9997;
 }
 
 /* Chế độ Witch Mode: đường quét CRT mờ */
