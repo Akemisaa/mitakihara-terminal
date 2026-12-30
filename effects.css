@@ -1,9 +1,9 @@
 /* =====================================================
-   MITAKIHARA TERMINAL — EFFECTS.CSS (FULL V2)
-   Hiệu ứng Intro, Tựa đề, Hào quang Avatar, Witch Glitch
+   MITAKIHARA TERMINAL — EFFECTS.CSS (FULL V3)
+   Đầy đủ 3 cụm: Transition • Tương tác chuột • Chi tiết Tab
    ===================================================== */
 
-/* Giữ nội dung nổi lên trên lớp bụi phép thuật */
+/* Giữ nội dung nổi trên nền sáng */
 .hud,
 .tabs,
 .container {
@@ -24,7 +24,7 @@ body::before {
   transition: background 0.5s ease;
 }
 
-/* Canvas bụi phép thuật nằm giữa nền và nội dung */
+/* Canvas bụi phép thuật / tro tàn */
 #magicParticles {
   position: fixed;
   inset: 0;
@@ -34,7 +34,7 @@ body::before {
   z-index: 9997;
 }
 
-/* Chế độ Witch Mode: đường quét CRT mờ */
+/* Witch Mode: đường quét CRT mờ */
 body.witch-mode::after {
   content: "";
   position: fixed;
@@ -52,22 +52,9 @@ body.witch-mode::after {
 
 /* 2. TỰA ĐỀ "MITAKIHARA // TERMINAL" (INTRO + XUYÊN SUỐT) */
 @keyframes titleIntro {
-  0% {
-    opacity: 0;
-    letter-spacing: 8px;
-    filter: blur(8px);
-    transform: translateY(-6px);
-  }
-  65% {
-    opacity: 1;
-    filter: blur(0);
-  }
-  100% {
-    opacity: 1;
-    letter-spacing: 1.5px;
-    filter: blur(0);
-    transform: translateY(0);
-  }
+  0%   { opacity: 0; letter-spacing: 8px; filter: blur(8px); transform: translateY(-6px); }
+  65%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; letter-spacing: 1.5px; filter: blur(0); transform: translateY(0); }
 }
 
 @keyframes titleShimmer {
@@ -76,48 +63,22 @@ body.witch-mode::after {
 }
 
 @keyframes titleBreath {
-  0%, 100% {
-    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 45%, transparent));
-  }
-  50% {
-    filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 85%, transparent));
-  }
+  0%, 100% { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 45%, transparent)); }
+  50%      { filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 85%, transparent)); }
 }
 
 @keyframes witchTitleGlitch {
   0%, 88%, 100% {
     transform: translate(0, 0);
-    text-shadow:
-      1.5px 0 0 rgba(255, 0, 85, 0.85),
-      -1.5px 0 0 rgba(0, 255, 255, 0.65),
-      0 0 14px rgba(255, 42, 85, 0.7);
+    text-shadow: 1.5px 0 0 rgba(255, 0, 85, 0.85), -1.5px 0 0 rgba(0, 255, 255, 0.65), 0 0 14px rgba(255, 42, 85, 0.7);
   }
-  90% {
-    transform: translate(-2px, 1px) skewX(-2deg);
-    text-shadow:
-      3px 0 0 rgba(255, 0, 85, 1),
-      -3px 0 0 rgba(0, 255, 255, 0.9);
-  }
-  92% {
-    transform: translate(2px, -1px) skewX(2deg);
-    text-shadow:
-      -2px 0 0 rgba(255, 0, 85, 0.95),
-      2px 0 0 rgba(0, 255, 255, 0.9);
-  }
-  94% {
-    transform: translate(-1px, 0);
-  }
+  90% { transform: translate(-2px, 1px) skewX(-2deg); text-shadow: 3px 0 0 #ff0055, -3px 0 0 #00ffff; }
+  92% { transform: translate(2px, -1px) skewX(2deg); text-shadow: -2px 0 0 #ff0055, 2px 0 0 #00ffff; }
+  94% { transform: translate(-1px, 0); }
 }
 
 .brand h1 {
-  background: linear-gradient(
-    90deg,
-    var(--text) 0%,
-    var(--accent) 40%,
-    #ffffff 50%,
-    var(--accent) 60%,
-    var(--text) 100%
-  );
+  background: linear-gradient(90deg, var(--text) 0%, var(--accent) 40%, #fff 50%, var(--accent) 60%, var(--text) 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -128,7 +89,6 @@ body.witch-mode::after {
     titleBreath 3s ease-in-out 0.95s infinite;
 }
 
-/* Khi bật 100% Witch Mode: tựa đề chuyển sang Glitch đỏ–cyan */
 body.witch-mode .brand h1 {
   background: none;
   -webkit-text-fill-color: #ffe8ee;
@@ -136,7 +96,192 @@ body.witch-mode .brand h1 {
   animation: witchTitleGlitch 2.4s infinite;
 }
 
-/* 3. CHUYỂN TAB MƯỢT (FADE + TRƯỢT NHẸ) */
+/* 3. CỤM 1: CHUYỂN TRẠNG THÁI (WITCH FLASH • GRIEF WAVE • ĐỔI NHÂN VẬT) */
+@keyframes witchFlashAnim {
+  0%   { opacity: 0; }
+  20%  { opacity: 0.78; }
+  45%  { opacity: 0.25; }
+  65%  { opacity: 0.62; }
+  100% { opacity: 0; }
+}
+
+@keyframes witchScreenShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-6px, 3px, 0); }
+  30% { transform: translate3d(6px, -3px, 0); }
+  45% { transform: translate3d(-5px, -2px, 0); }
+  60% { transform: translate3d(5px, 2px, 0); }
+  80% { transform: translate3d(-3px, 1px, 0); }
+}
+
+.witch-flash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 42, 85, 0.55) 0%, rgba(15, 0, 8, 0.92) 75%);
+  animation: witchFlashAnim 0.48s ease-out forwards;
+}
+
+body.witch-shaking {
+  animation: witchScreenShake 0.42s ease-out;
+}
+
+/* Sóng thanh tẩy Grief Seed */
+@keyframes griefWaveExpand {
+  0%   { transform: translate(-50%, -50%) scale(0.05); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(22); opacity: 0; }
+}
+
+.grief-wave-ring {
+  position: fixed;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  border: 3px solid color-mix(in srgb, var(--accent) 90%, #fff);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 28%, #fff) 0%, transparent 70%);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 75%, #fff);
+  animation: griefWaveExpand 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Đổi nhân vật: nháy sáng & trượt nhẹ hồ sơ */
+@keyframes handbookSwitch {
+  0%   { opacity: 0.35; transform: translateY(8px); box-shadow: 0 0 36px color-mix(in srgb, var(--accent) 55%, transparent); }
+  100% { opacity: 1; transform: translateY(0); box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 14%, transparent); }
+}
+
+.handbook-card.fx-switching {
+  animation: handbookSwitch 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 4. CỤM 2: TƯƠNG TÁC CHUỘT (TILT 3D • RIPPLE • ĐUÔI BỤI SAO) */
+.fx-ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes fxRippleAnim {
+  to { transform: scale(3.2); opacity: 0; }
+}
+
+.fx-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: scale(0);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 55%, #fff) 0%, transparent 72%);
+  animation: fxRippleAnim 0.55s ease-out forwards;
+}
+
+@keyframes trailSpark {
+  0%   { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -18px) scale(0.15); }
+}
+
+.cursor-spark {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9996;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: trailSpark 0.55s ease-out forwards;
+}
+
+body.witch-mode .cursor-spark {
+  background: #ff2a55;
+  box-shadow: 0 0 8px #ff2a55;
+}
+
+.theme-card.fx-tilting,
+.hb-full-img.fx-tilting {
+  transition: transform 0.08s ease-out !important;
+  will-change: transform;
+}
+
+/* 5. CỤM 3: CHI TIẾT TAB (MAGIC CIRCLE • QUIZ BAR • EQUALIZER) */
+@keyframes magicCircleSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.hb-title-group {
+  position: relative;
+}
+
+.magic-circle-bg {
+  position: absolute;
+  left: 34px;
+  top: 50%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--accent) 22%, transparent);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  animation: magicCircleSpin 18s linear infinite;
+}
+
+.magic-circle-bg::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  border: 1px dotted color-mix(in srgb, var(--accent) 65%, transparent);
+}
+
+body.witch-mode .magic-circle-bg {
+  border-color: rgba(255, 42, 85, 0.7);
+  animation-direction: reverse;
+  animation-duration: 9s;
+}
+
+.hb-avatar {
+  position: relative;
+  z-index: 1;
+}
+
+/* Thanh điểm Quiz chạy từ 0% lên */
+.score-bar-fill {
+  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Cột sóng nhạc Equalizer nhỏ cạnh tiêu đề Spotify */
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(0.28); }
+  50%      { transform: scaleY(1); }
+}
+
+.fx-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.fx-eq i {
+  display: block;
+  width: 2.5px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  transform-origin: bottom;
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
+
+.fx-eq i:nth-child(2) { animation-delay: 0.2s; animation-duration: 0.72s; }
+.fx-eq i:nth-child(3) { animation-delay: 0.35s; animation-duration: 1.05s; }
+.fx-eq i:nth-child(4) { animation-delay: 0.1s; animation-duration: 0.8s; }
+
+/* 6. HIỆU ỨNG CƠ BẢN GIỮ NGUYÊN (TAB • GEM • THẺ • RUNE) */
 @keyframes tabReveal {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -146,7 +291,6 @@ body.witch-mode .brand h1 {
   animation: tabReveal 0.28s ease-out;
 }
 
-/* 4. LOGO SOUL GEM LƠ LỬNG */
 @keyframes gemFloat {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-4px); }
@@ -160,7 +304,6 @@ body.witch-mode .brand h1 {
   animation-play-state: paused;
 }
 
-/* 5. THANH SOUL GEM TRƯỢT MƯỢT & RUNG CẢNH BÁO */
 .progress-fill {
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease !important;
   will-change: width;
@@ -180,7 +323,6 @@ body.witch-mode .brand h1 {
   box-shadow: 0 0 12px #ff2a55;
 }
 
-/* 6. HÀO QUANG (AURA) QUANH AVATAR */
 @keyframes avatarHalo {
   0%, 100% {
     box-shadow:
@@ -204,14 +346,9 @@ body.witch-mode .theme-card.selected .theme-avatar {
   animation: avatarHalo 1.3s ease-in-out infinite;
 }
 
-/* 7. PHÁT SÁNG & VỆT SÁNG CHO THẺ NHÂN VẬT */
 @keyframes selectedPulse {
-  0%, 100% {
-    box-shadow: 0 0 12px color-mix(in srgb, var(--swatch, var(--accent)) 45%, transparent);
-  }
-  50% {
-    box-shadow: 0 0 22px color-mix(in srgb, var(--swatch, var(--accent)) 75%, transparent);
-  }
+  0%, 100% { box-shadow: 0 0 12px color-mix(in srgb, var(--swatch, var(--accent)) 45%, transparent); }
+  50%      { box-shadow: 0 0 22px color-mix(in srgb, var(--swatch, var(--accent)) 75%, transparent); }
 }
 
 .theme-card.selected {
@@ -230,12 +367,7 @@ body.witch-mode .theme-card.selected .theme-avatar {
   left: -120%;
   width: 60%;
   height: 100%;
-  background: linear-gradient(
-    115deg,
-    transparent,
-    rgba(255, 255, 255, 0.14),
-    transparent
-  );
+  background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.14), transparent);
   transition: left 0.55s ease;
   pointer-events: none;
 }
@@ -244,7 +376,6 @@ body.witch-mode .theme-card.selected .theme-avatar {
   left: 140%;
 }
 
-/* 8. ÁNH SÁNG NHẸ CHO KHUNG HỒ SƠ & ẢNH MINH HỌA */
 .handbook-card {
   box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 14%, transparent);
   transition: border-color 0.35s ease, box-shadow 0.35s ease;
@@ -255,11 +386,6 @@ body.witch-mode .theme-card.selected .theme-avatar {
   transition: transform 0.35s ease, filter 0.35s ease;
 }
 
-.hb-full-img:hover {
-  transform: scale(1.025);
-}
-
-/* 9. Ô RUNE & THẺ PHÙ THỦY */
 .rune-output {
   text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent);
 }
@@ -273,9 +399,10 @@ body.witch-mode .theme-card.selected .theme-avatar {
   box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
-/* 10. GIỮ HIỆU NĂNG MƯỢT TRÊN MOBILE & MÁY YẾU */
+/* 7. TỐI ƯU MOBILE */
 @media (max-width: 768px) {
-  .theme-card::after {
+  .theme-card::after,
+  .cursor-spark {
     display: none;
   }
   .hb-full-img {
@@ -284,12 +411,17 @@ body.witch-mode .theme-card.selected .theme-avatar {
   body.witch-mode::after {
     opacity: 0.45;
   }
+  .magic-circle-bg {
+    width: 82px;
+    height: 82px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .brand-icon,
   .theme-card.selected,
-  .hb-avatar {
+  .hb-avatar,
+  .magic-circle-bg {
     animation: none !important;
   }
 }
