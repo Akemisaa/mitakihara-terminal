@@ -430,3 +430,8 @@ body.witch-mode .theme-card.selected .theme-avatar {
     animation: none !important;
   }
 }
+
+body.witch-mode .theme-card.selected {
+  --swatch: #ff2a55;
+  border-color: #ff2a55 !important;
+}
