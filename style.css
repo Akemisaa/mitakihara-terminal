@@ -37,6 +37,10 @@
   background: linear-gradient(135deg, #a60084 0%, #e3b593 100%);
   box-shadow: 0 0 10px rgba(166, 0, 132, 0.7), 0 0 14px rgba(227, 181, 147, 0.55);
 }
+body.witch-mode .theme-card[data-theme-pick="wasu"] .swatch {
+  background: #ff2a55;
+  box-shadow: 0 0 12px rgba(255, 42, 85, 0.75);
+}
 
 body:not(.witch-mode) .theme-card[data-theme-pick="wasu"].selected {
   border: 2px solid transparent;
