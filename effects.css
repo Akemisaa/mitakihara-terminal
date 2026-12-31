@@ -435,3 +435,14 @@ body.witch-mode .theme-card.selected {
   --swatch: #ff2a55;
   border-color: #ff2a55 !important;
 }
+
+/* Trả lại viền tròn sắc nét cho avatar Wasu / Walpurgisnacht */
+.theme-card[data-theme-pick="wasu"] .theme-avatar {
+  border: 2px solid #d97cb0 !important;
+  box-shadow: 0 0 10px rgba(166, 0, 132, 0.75), 0 0 14px rgba(227, 181, 147, 0.55);
+}
+
+body.witch-mode .theme-card[data-theme-pick="wasu"] .theme-avatar {
+  border: 2px solid #ff2a55 !important;
+  box-shadow: 0 0 12px rgba(255, 42, 85, 0.75);
+}
