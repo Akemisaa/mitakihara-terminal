@@ -13,11 +13,11 @@
 [data-theme="nagisa"] { --accent: #ef7c58; --gem: #d95d39; }
 [data-theme="selema"] { --accent: #ebc146; --gem: #c99d24; }
 [data-theme="chouka"] { --accent: #668040; --gem: #4a6029; }
-[data-theme="wasu"] {
+[data-theme="wasu"]:not(.witch-mode) {
   --accent: #a60084;
   --gem: linear-gradient(90deg, #a60084, #e3b593);
 }
-[data-theme="wasu"][data-wasu-form="marguerite"] {
+[data-theme="wasu"][data-wasu-form="marguerite"]:not(.witch-mode) {
   --accent: #e3b593;
   --gem: linear-gradient(90deg, #e3b593, #a60084);
 }
@@ -38,7 +38,7 @@
   box-shadow: 0 0 10px rgba(166, 0, 132, 0.7), 0 0 14px rgba(227, 181, 147, 0.55);
 }
 
-.theme-card[data-theme-pick="wasu"].selected {
+body:not(.witch-mode) .theme-card[data-theme-pick="wasu"].selected {
   border: 2px solid transparent;
   background:
     linear-gradient(#17131e, #17131e) padding-box,
@@ -46,7 +46,8 @@
   box-shadow: 0 0 12px rgba(166, 0, 132, 0.5), 0 0 16px rgba(227, 181, 147, 0.4);
 }
 
-body.witch-mode {
+body.witch-mode,
+body[data-theme].witch-mode {
   --bg: #08040a;
   --surface: #1a0912;
   --accent: #ff2a55;
